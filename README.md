@@ -101,3 +101,38 @@ Do not modify INITIAL.md or begin implementation.
 Wait for the subagent to complete and report its deliverables.
 Relay any questions to me without conducting discovery yourself.
 ```
+
+# Wireframes
+
+With product discovery complete, establish the application layout before
+making visual design or implementation decisions.
+
+From within Codex,
+```
+Delegate this task to a fresh subagent using gpt-6.2-astra
+with low reasoning effort.
+
+Have the subagent follow these instructions:
+
+Using INITIAL.md and any discovery documentation, create a standalone
+HTML document containing responsive, low-fidelity wireframes for
+Chesscape.
+
+Include all four pages, showing both the Agent roster and an active
+Agent game on the Agents page.
+
+Demonstrate desktop and mobile layouts, including the placement of
+the chess board, navigation, controls, and relevant information.
+
+Use grayscale, simple shapes, and placeholders. Focus exclusively
+on layout, hierarchy, and usability rather than visual styling.
+
+Save the wireframes to docs/design/wireframes.html.
+
+Do not introduce application dependencies, implement chess
+functionality, or begin building the application itself.
+
+Wait for the subagent to complete and report its deliverables.
+```
+
+Open the wireframes in a browser and review them at desktop and mobile sizes.
