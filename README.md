@@ -136,3 +136,39 @@ Wait for the subagent to complete and report its deliverables.
 ```
 
 Open the wireframes in a browser and review them at desktop and mobile sizes.
+
+# Visual mockups
+
+Using the approved wireframes, establish the visual identity of Chesscape
+before application development begins.
+
+From within Codex,
+```
+Delegate this task to a fresh subagent using gpt-6.2-astra
+with medium reasoning effort.
+
+Have the subagent follow these instructions:
+
+Read INITIAL.md and docs/design/wireframes.html.
+
+Create responsive, high-fidelity visual mockups based on the
+approved wireframes.
+
+Establish a cohesive visual identity, including colors, typography,
+spacing, navigation, controls, and chess board styling.
+
+Design and showcase all six chess piece types in both colors.
+Demonstrate move evaluation indicators on light and dark squares.
+
+Preserve the approved layout and follow the visual direction
+established in INITIAL.md.
+
+Save the mockups to docs/design/mockups.html.
+
+Do not implement chess functionality, introduce application
+dependencies, or modify the approved wireframes.
+
+Wait for the subagent to complete and report its deliverables.
+```
+
+Open the mockups in a browser and review them at desktop and mobile sizes.
