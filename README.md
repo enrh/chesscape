@@ -207,3 +207,45 @@ Wait for the subagent to complete and report its deliverables.
 ```
 
 Open the roster in a browser and review them at desktop and mobile sizes.
+
+# Technical architecture
+
+With the product requirements and visual designs established, define the
+technical architecture for Chesscape.
+
+From within Codex,
+```
+Delegate this task to a fresh subagent using gpt-6.2-astra
+with medium reasoning effort.
+
+Have the subagent follow these instructions:
+
+Review INITIAL.md and the approved design artifacts in docs/design/.
+
+Produce a concise technical architecture covering:
+
+- Technology stack and repository structure.
+- Frontend and backend responsibilities.
+- Chess logic and Stockfish integration.
+- Offline functionality and browser-local persistence.
+- Agent orchestration, tools, and stateless API contracts.
+- Public demonstration and self-hosted deployment.
+- Automated testing and validation strategy.
+
+Prefer established technologies, simple architectural boundaries,
+and minimal dependencies.
+
+Verify the feasibility of consequential technology choices.
+Make reasonable, reversible decisions independently.
+
+Keep the document under 800 words. Avoid duplicating product
+requirements or prematurely specifying implementation details.
+
+Save the architecture to docs/architecture.md.
+
+Do not begin implementation or create implementation tickets.
+
+Wait for the subagent to complete and report its deliverables.
+```
+
+Review and approve the technical architecture before proceeding to planning.
