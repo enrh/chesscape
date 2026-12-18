@@ -341,3 +341,35 @@ release validation and final approval.
 ```
 
 Review integrated application and validation before proceeding to release.
+
+# Release acceptance
+
+Before committing the implementation, independently validate the integrated
+release candidate.
+
+From within Codex,
+```
+Delegate this task to a fresh subagent using gpt-6.2-astra
+with low reasoning effort.
+
+Have the subagent locate the integrated Chesscape release candidate
+and verify the production build and complete automated test suite.
+
+Validate the public static application and self-hosted application,
+including offline functionality and desktop and mobile browser tests.
+
+Ensure validation does not depend on previously generated build
+artifacts.
+
+Report the exact release candidate path, commands executed, and
+validation results. Distinguish passed, failed, and unexecuted checks.
+
+Provide commands for any remaining validation that must be performed
+outside the Codex sandbox.
+
+Do not modify application code or create commits.
+
+Wait for the subagent to complete and report its findings.
+```
+
+Resolve outstanding release validation issues before accepting implementation.
