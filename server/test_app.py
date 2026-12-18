@@ -26,6 +26,34 @@ def test_model_retries_once_then_returns_typed_failure():
         assert client(*script).post("/api/v1/agent-move",json=PAYLOAD).json() == expected
 
 
+def test_provider_error_is_diagnosable_without_logging_provider_body(caplog):
+    from pydantic_ai.exceptions import ModelHTTPError
+
+    def rejected(messages, info):
+        raise ModelHTTPError(401, "test-model", "sensitive provider detail")
+
+    response = TestClient(create_app(True, FunctionModel(rejected))).post(
+        "/api/v1/agent-move", json=PAYLOAD
+    )
+    assert response.json() == {"type": "failure", "code": "provider_auth"}
+    assert "ModelHTTPError" in caplog.text and "401" in caplog.text
+    assert "sensitive provider detail" not in caplog.text
+
+
+def test_bad_request_logs_provider_fields(caplog):
+    from pydantic_ai.exceptions import ModelHTTPError
+
+    def rejected(messages, info):
+        raise ModelHTTPError(400, "test-model", {"error": {
+            "code": "unsupported_parameter", "param": "tools",
+            "type": "invalid_request_error", "message": "private detail",
+        }})
+
+    TestClient(create_app(True, FunctionModel(rejected))).post("/api/v1/agent-move", json=PAYLOAD)
+    assert "code=unsupported_parameter, param=tools, type=invalid_request_error" in caplog.text
+    assert "private detail" not in caplog.text
+
+
 def test_invalid_requests():
     for changes in [
         {"agent_id":"unknown"}, {"agent_color":"green"}, {"agent_color":"white"},
@@ -106,3 +134,30 @@ def test_missing_model_disables_hosted_play(tmp_path):
     client = TestClient(create_app(True, dist=tmp_path))
     assert "chesscape-agent-play" not in client.get("/").text
     assert client.post("/api/v1/agent-move",json=PAYLOAD).status_code == 403
+
+
+def test_reasoning_effort_reaches_chat_request(monkeypatch):
+    import httpx
+    from openai import AsyncOpenAI
+    from pydantic_ai.models.openai import OpenAIChatModel
+    from pydantic_ai.providers.openai import OpenAIProvider
+
+    sent = []
+    def answer(request):
+        sent.append(json.loads(request.content))
+        return httpx.Response(200, json={
+            "id": "chat-test", "object": "chat.completion", "created": 1,
+            "model": "gpt-6-luna", "choices": [{"index": 0, "finish_reason": "stop",
+                "message": {"role": "assistant", "content": "e7e5"}}],
+        })
+
+    http = httpx.AsyncClient(transport=httpx.MockTransport(answer))
+    sdk = AsyncOpenAI(api_key="test", http_client=http)
+    model = OpenAIChatModel("gpt-6-luna", provider=OpenAIProvider(openai_client=sdk))
+    client = TestClient(create_app(True, model))
+    monkeypatch.delenv("CHESSCAPE_REASONING_EFFORT", raising=False)
+    assert client.post("/api/v1/agent-move", json=PAYLOAD).json()["uci"] == "e7e5"
+    assert "reasoning_effort" not in sent[-1]
+    monkeypatch.setenv("CHESSCAPE_REASONING_EFFORT", "low")
+    assert client.post("/api/v1/agent-move", json=PAYLOAD).json()["uci"] == "e7e5"
+    assert sent[-1]["reasoning_effort"] == "low"

@@ -431,6 +431,8 @@ repository root, use Python 3.11 or newer in a virtual environment and run:
 python -m pip install -r server/requirements.txt
 export CHESSCAPE_AGENT_PLAY=1
 export CHESSCAPE_MODEL=openai:gpt-4o-mini
+# Optional for OpenAI models: set CHESSCAPE_REASONING_EFFORT to a value
+# supported by the configured model, such as low.
 # Supply OPENAI_API_KEY through the server environment.
 python -m uvicorn server.app:app
 ```

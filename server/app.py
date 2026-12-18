@@ -2,7 +2,9 @@ from functools import wraps
 from dataclasses import dataclass
 import asyncio
 import json
+import logging
 import os
+import re
 from pathlib import Path
 from typing import Literal
 
@@ -13,7 +15,7 @@ from fastapi.responses import HTMLResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from pydantic_ai import Agent
-from pydantic_ai.exceptions import UnexpectedModelBehavior
+from pydantic_ai.exceptions import UnexpectedModelBehavior, UsageLimitExceeded
 from pydantic_ai.usage import RunUsage, UsageLimits
 
 
@@ -80,8 +82,30 @@ def create_app(enabled=False, model=None, dist=Path(__file__).resolve().parents[
                 try:
                     async with asyncio.timeout(45):
                         result = await choose_move(model, board, opponent, emit)
-                except Exception:
-                    result = {"type":"failure", "code":"model_unavailable"}
+                except Exception as exc:
+                    status = getattr(exc, "status_code", None)
+                    code = {
+                        401: "provider_auth", 403: "provider_access",
+                        404: "model_not_found", 429: "provider_limit",
+                    }.get(status, "model_unavailable")
+                    if isinstance(exc, TimeoutError):
+                        code = "model_timeout"
+                    elif isinstance(exc, UsageLimitExceeded):
+                        code = "turn_limit"
+                    details = getattr(exc, "body", None)
+                    if isinstance(details, dict):
+                        details = details.get("error", details)
+                    fields = []
+                    if isinstance(details, dict):
+                        for key in ("code", "param", "type"):
+                            value = details.get(key)
+                            if isinstance(value, str) and re.fullmatch(r"[a-zA-Z0-9_.\[\]-]{1,96}", value):
+                                fields.append(f"{key}={value}")
+                    logging.getLogger(__name__).warning(
+                        "Agent %s turn failed: %s (exception=%s, status=%s%s)",
+                        opponent["id"], code, type(exc).__name__, status, "".join(", " + field for field in fields),
+                    )
+                    result = {"type": "failure", "code": code}
                 queue.put_nowait(result)
 
             task = asyncio.create_task(produce())
@@ -126,7 +150,9 @@ async def choose_move(model, board, opponent, emit):
 
     rating = opponent["elo"]
     policy = next(tier for tier in DIFFICULTIES if rating >= tier.minimum_rating)
-    agent = Agent(model, retries=0, instructions=(
+    effort = os.environ.get("CHESSCAPE_REASONING_EFFORT", "").strip()
+    settings = {"openai_reasoning_effort": effort} if effort else None
+    agent = Agent(model, retries=0, model_settings=settings, instructions=(
         f"You are {opponent['name']}, a chess player rated {rating}. "
         f"{opponent['personality']} {opponent['tactics']} {opponent['weakness']} "
         "Return exactly one legal UCI move, with no commentary."

@@ -7,6 +7,17 @@ import {defaults,replay,restore,status,type Activity} from './game'
 import {useMoveGrade} from './useMoveGrade'
 import roster from '../../shared/agents.json'
 
+const turnFailures: Record<string, string> = {
+  provider_auth: 'The model provider rejected the server credentials.',
+  provider_access: 'The model provider denied access. Check permissions for the configured model.',
+  model_not_found: 'The provider could not find the configured model or endpoint. Check CHESSCAPE_MODEL.',
+  provider_limit: 'The model provider reported a rate or quota limit.',
+  model_timeout: 'The model timed out. Retry the turn.',
+  turn_limit: 'The Agent reached its turn budget. Retry the turn.',
+  invalid_choice: 'The Agent did not choose a legal move. Retry the turn.',
+  model_unavailable: 'The model request failed. Check the server console for details.',
+}
+
 export type AgentActivity = Activity & {agentId:string,gameId:string,showTools?:boolean}
 export const gameKey='chesscape.agent-game'
 export function newGameId(){
@@ -110,6 +121,10 @@ export function AgentGame({initial,onClear,onRoster,initialSaved}:{initial:Agent
             if (['Move validation','Move options','Position analysis'].includes(record.tool) &&
                 ['started','complete'].includes(record.phase))
               setToolEvents(events=>[...events,record.tool+' '+record.phase])
+          } else if (record.type==='failure') {
+            setError(Object.prototype.hasOwnProperty.call(turnFailures, record.code)
+              ? turnFailures[record.code] : 'The Agent could not complete the turn.')
+            return
           } else if (record.type==='move' && typeof record.uci==='string') {
             moves=[...history,record.uci]
             replay(moves)

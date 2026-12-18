@@ -22,6 +22,33 @@ There will be no server-side persistent state, user profiles, authentication,
 nor role-based access of any kind. Each mode should retain its current
 activity locally in the browser, with an option to clear that data.
 
+## Self-hosted model compatibility
+
+Agent play requires a provider, API endpoint, model ID, and reasoning effort
+that work together with function tools enabled. Make the endpoint explicit
+in deployment examples. For `gpt-6-luna` on OpenAI Chat Completions, the
+provider specifies these settings for tool use:
+
+```sh
+export CHESSCAPE_MODEL=openai-chat:gpt-6-luna
+export CHESSCAPE_REASONING_EFFORT=none
+```
+
+Here `none` is an explicit value. The provider rejected `low` with Pip's tools
+on this endpoint and identified the Responses API as an alternative. Verify
+each endpoint and model combination used for deployment with its own settings.
+
+After changing the model settings, restart the self-hosted server and play
+`e2e4` against Pip in a new game. The live smoke test passes when the request
+includes Pip's tools and the browser commits the provider's legal reply.
+Record this result separately from scripted-model tests. An HTTP 200 only
+confirms that the turn stream opened.
+
+If the provider rejects the request, preserve the position for retry. Tell
+the player that the model request failed and give the operator the provider
+status, rejected parameter, and actionable reason in the server log. Keep
+credentials, prompts, and raw provider payloads out of diagnostics.
+
 ## Design
 
 The application should have a clean, geometric, subtly cyberpunk aesthetic
