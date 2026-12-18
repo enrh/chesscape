@@ -70,3 +70,34 @@ for the skills to operate.
 
 Wait for the subagent to complete and report its deliverables.
 ```
+
+# Product discovery
+
+Initial product vision is captured in `INITIAL.md`. Discovery should resolve
+consequential ambiguities without prematurely defining implementation details.
+
+From within Codex,
+```
+Delegate this task to a fresh subagent using gpt-6.2-astra
+with low reasoning effort.
+
+Have the subagent use $mattpocock-skills:grill-with-docs
+and follow these instructions:
+
+Read INITIAL.md and conduct a lightweight product discovery session.
+
+Ask at most five questions in a single round, and only if the answers are
+necessary to proceed with design or architecture. If no questions are
+necessary, conclude discovery immediately.
+
+Make reasonable decisions independently where they are easily reversible.
+Defer implementation details until implementation.
+
+Document only consequential decisions and assumptions. Do not restate
+existing requirements or unnecessarily create documents.
+
+Do not modify INITIAL.md or begin implementation.
+
+Wait for the subagent to complete and report its deliverables.
+Relay any questions to me without conducting discovery yourself.
+```
