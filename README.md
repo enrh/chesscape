@@ -249,3 +249,44 @@ Wait for the subagent to complete and report its deliverables.
 ```
 
 Review and approve the technical architecture before proceeding to planning.
+
+# Implementation planning
+
+With product requirements, designs, and technical architecture approved,
+decompose the project into independently verifiable implementation tickets.
+
+From within Codex,
+```
+Delegate this task to a fresh subagent using gpt-6.2-astra
+with medium reasoning effort.
+
+Have the subagent use $mattpocock-skills:to-tickets and follow
+these instructions:
+
+Use INITIAL.md, docs/architecture.md, and the approved design
+artifacts to create an implementation plan.
+
+Organize the work into vertical slices that deliver independently
+testable functionality.
+
+Each ticket should include:
+- Objective and scope.
+- Acceptance criteria.
+- Testing and validation requirements.
+- Dependencies.
+- Whether human involvement is required.
+
+Aim for 8 to 12 tickets. Avoid unnecessary decomposition,
+documentation duplication, and isolated horizontal layer tasks.
+
+Ensure the first ticket produces a minimal, working application
+rather than infrastructure alone.
+
+Save the tickets to the configured local issue tracker.
+
+Do not begin implementation.
+
+Wait for the subagent to complete and report its deliverables.
+```
+
+Review tickets and dependencies, and implementation plan before execution.
