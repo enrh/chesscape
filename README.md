@@ -172,3 +172,38 @@ Wait for the subagent to complete and report its deliverables.
 ```
 
 Open the mockups in a browser and review them at desktop and mobile sizes.
+
+# Agent character design
+
+With the application mockups approved, establish a consistent visual identity
+for the Agent roster.
+
+From within Codex,
+```
+Delegate this task to a fresh subagent using gpt-6.2-astra
+with medium reasoning effort.
+
+Have the subagent follow these instructions:
+
+Read the Agent descriptions in INITIAL.md and the approved visual
+design in docs/design/mockups.html.
+
+Create original pixel-art avatars and full-body character icons
+for all twelve Agents.
+
+Maintain consistent proportions, perspective, rendering style,
+and color palette while preserving each Agent's distinctive
+visual characteristics.
+
+Save the individual reusable assets under docs/design/assets/agents/.
+
+Create docs/design/agents.html to showcase the complete roster with
+each Agent's name, target rating, avatar, and full-body icon.
+
+Do not modify the approved application mockups or begin application
+development.
+
+Wait for the subagent to complete and report its deliverables.
+```
+
+Open the roster in a browser and review them at desktop and mobile sizes.
