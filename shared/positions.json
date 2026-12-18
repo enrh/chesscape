@@ -1,0 +1,8 @@
+[
+ {"name":"castling","fen":"r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1","moves":["e1g1"],"last":"O-O"},
+ {"name":"en passant","moves":["e2e4","a7a6","e4e5","d7d5","e5d6"],"last":"exd6"},
+ {"name":"promotion","fen":"7k/P7/8/8/8/8/8/7K w - - 0 1","moves":["a7a8n"],"last":"a8=N","outcome":"Draw · Insufficient material"},
+ {"name":"repetition","moves":["g1f3","g8f6","f3g1","f6g8","g1f3","g8f6","f3g1","f6g8"],"outcome":"Draw · Threefold repetition"},
+ {"name":"checkmate","moves":["f2f3","e7e5","g2g4","d8h4"],"outcome":"Checkmate · Black wins"},
+ {"name":"stalemate","fen":"7k/5Q2/6K1/8/8/8/8/8 b - - 0 1","moves":[],"outcome":"Draw · Stalemate"}
+]

@@ -373,3 +373,74 @@ Wait for the subagent to complete and report its findings.
 ```
 
 Resolve outstanding release validation issues before accepting implementation.
+
+# Final integration
+
+With release acceptance complete, integrate the validated application into the
+original repository while preserving its engineering history.
+
+From within Codex,
+```
+Delegate this task to a fresh subagent using gpt-6.2-astra
+with medium reasoning effort.
+
+Have the subagent locate the original Chesscape repository and
+the validated implementation in the integration workspace.
+
+Verify that the original repository retains its existing Git
+history and is on the intended branch.
+
+Transfer the validated implementation, including application source,
+tests, assets, dependency manifests, configuration, and relevant
+documentation and ticket status updates.
+
+Preserve the existing engineering documentation and approved design
+artifacts.
+
+Exclude Git metadata, dependency caches, generated build artifacts,
+temporary files, test output, and secrets.
+
+Verify that the transferred implementation matches the validated
+release candidate. Review the resulting Git diff for unintended
+changes and run git diff --check.
+
+Stage all intended changes and create a single commit with the
+message "Implement Chesscape".
+
+Do not initialize another repository, rewrite existing history,
+merge unrelated histories, or push to a remote.
+
+If Git permissions prevent staging or committing, report the exact
+commands to execute from the host terminal.
+
+Wait for the subagent to complete and report the final commit hash,
+branch, change summary, and working tree status.
+```
+
+Verify the resulting commit and confirm that the repository contains complete
+engineering history followed by a single application implementation commit.
+
+## Self-hosted Agent play
+
+The following was written by Codex and may be updated by Codex in the future.
+
+Build the browser from `web/` with `npm ci && npm run build`. From the
+repository root, use Python 3.11 or newer in a virtual environment and run:
+
+```sh
+python -m pip install -r server/requirements.txt
+export CHESSCAPE_AGENT_PLAY=1
+export CHESSCAPE_MODEL=openai:gpt-4o-mini
+# Supply OPENAI_API_KEY through the server environment.
+python -m uvicorn server.app:app
+```
+
+Open http://127.0.0.1:8000/ and select Agents, then Play Pip. FastAPI serves
+the built browser and the Agent API from the same origin and Uvicorn listens on
+loopback by default. Supply model credentials only in the server environment.
+A reverse proxy can forward the same origin to this listener for a shared
+deployment. Agent play requires both the enable flag and a nonempty model
+setting. Static hosting and deployments without those settings expose roster
+browsing. After the browser shows Ready offline, local modes can reopen without
+the server. Agent turns require a connection. The service reconstructs every
+turn from the browser’s committed UCI history and uses no database or sessions.

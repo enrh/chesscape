@@ -1,6 +1,7 @@
 # 09 Play the full Agent roster
 
 Status: ready-for-agent
+State: closed
 
 Blocked by: 08 Play a self-hosted game against Pip
 
@@ -10,8 +11,8 @@ Allow self-hosted players to choose any roster member and face its specified sty
 
 ## Acceptance criteria
 
-- [ ] Bind every roster identity to its documented personality, favored tactics and weaknesses. Configure difficulty-specific access to legality, move options and optional native Stockfish analysis, with bounded option counts and search budgets.
-- [ ] Enforce the selected policy on the server for each turn. The model chooses the final move even when an analysis tool is available. Preserve the selected opponent across reload.
+- [x] Bind every roster identity to its documented personality, favored tactics and weaknesses. Configure difficulty-specific access to legality, move options and optional native Stockfish analysis, with bounded option counts and search budgets.
+- [x] Enforce the selected policy on the server for each turn. The model chooses the final move even when an analysis tool is available. Preserve the selected opponent across reload.
 
 ## Tests and validation
 
@@ -21,3 +22,7 @@ Allow self-hosted players to choose any roster member and face its specified sty
 ## Human involvement
 
 Automated acceptance uses a scripted model. The listed ratings are targets. Empirical Elo calibration is outside this ticket.
+
+## Comments
+
+Integrated after review. All 13 server tests, 15 unit tests, 24 public browser tests and 10 hosted browser tests passed.

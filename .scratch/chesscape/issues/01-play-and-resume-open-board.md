@@ -1,6 +1,7 @@
 # 01 Play and resume Open Board
 
 Status: ready-for-agent
+State: closed
 
 Blocked by: None (can start immediately)
 
@@ -10,9 +11,9 @@ Deliver a runnable React, TypeScript and Vite application where a player can pla
 
 ## Acceptance criteria
 
-- [ ] Render the approved twelve piece variants and square-based board, with the controls alongside it on desktop and in the approved mobile arrangement.
-- [ ] Use chess.js for legal moves, side to move, castling, en passant, promotion, history and terminal outcomes. A rejected move preserves the position.
-- [ ] Flip the board, toggle coordinates and reset the game. Restore a valid versioned Open Board snapshot after reload and recover from unreadable data. Clear local activity returns this mode to its defaults.
+- [x] Render the approved twelve piece variants and square-based board, with the controls alongside it on desktop and in the approved mobile arrangement.
+- [x] Use chess.js for legal moves, side to move, castling, en passant, promotion, history and terminal outcomes. A rejected move preserves the position.
+- [x] Flip the board, toggle coordinates and reset the game. Restore a valid versioned Open Board snapshot after reload and recover from unreadable data. Clear local activity returns this mode to its defaults.
 
 ## Tests and validation
 
@@ -22,3 +23,7 @@ Deliver a runnable React, TypeScript and Vite application where a player can pla
 ## Human involvement
 
 No human input required. The approved designs and roster are the acceptance references.
+
+## Comments
+
+Integrated after review. TypeScript, seven Vitest checks, the production build, and desktop and mobile Playwright checks passed.

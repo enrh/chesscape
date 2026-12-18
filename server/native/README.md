@@ -1,0 +1,1 @@
+The packaged executable is Stockfish 12 from Debian stockfish 12-2 for Linux x86-64. COPYRIGHT and COPYING.txt contain the attribution and license. The Debian source package alongside the executable includes the corresponding source and packaging instructions. On other platforms set CHESSCAPE_STOCKFISH to the path of a native UCI Stockfish executable.

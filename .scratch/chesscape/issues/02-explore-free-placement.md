@@ -1,6 +1,7 @@
 # 02 Explore free placement
 
 Status: ready-for-agent
+State: closed
 
 Blocked by: 01 Play and resume Open Board
 
@@ -10,8 +11,8 @@ Let a player switch off move validation, rearrange the position and return to th
 
 ## Acceptance criteria
 
-- [ ] Entering free placement preserves the last legal position and history. Any piece can relocate to any empty square irrespective of turn or movement rules. Occupied destinations leave both pieces in place.
-- [ ] Reload restores the free arrangement, orientation and preserved legal game. Switching validation back on restores the legal game and its side to move. Clearing Open Board removes both histories.
+- [x] Entering free placement preserves the last legal position and history. Any piece can relocate to any empty square irrespective of turn or movement rules. Occupied destinations leave both pieces in place.
+- [x] Reload restores the free arrangement, orientation and preserved legal game. Switching validation back on restores the legal game and its side to move. Clearing Open Board removes both histories.
 
 ## Tests and validation
 
@@ -20,3 +21,7 @@ Let a player switch off move validation, rearrange the position and return to th
 ## Human involvement
 
 No human input required. The approved designs and roster are the acceptance references.
+
+## Comments
+
+Integrated after review. The production build, unit tests and all eight desktop and mobile browser tests passed.

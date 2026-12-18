@@ -1,6 +1,7 @@
 # 06 Browse all 12 Agents
 
 Status: ready-for-agent
+State: closed
 
 Blocked by: 01 Play and resume Open Board
 
@@ -10,9 +11,9 @@ Deliver the public roster as a standalone browsing experience with all twelve Ag
 
 ## Acceptance criteria
 
-- [ ] Display Pip through Axiom with their specified names and target Elo ratings, avatars, full-body icons, personalities, preferred tactics and weaknesses from a shared roster.
-- [ ] Selecting an Agent displays its details in the approved roster layout without a board. Explain that playing requires a configured self-hosted instance.
-- [ ] Restore the selected Agent on reload and clear Agents activity independently. The public roster makes no Agent API requests.
+- [x] Display Pip through Axiom with their specified names and target Elo ratings, avatars, full-body icons, personalities, preferred tactics and weaknesses from a shared roster.
+- [x] Selecting an Agent displays its details in the approved roster layout without a board. Explain that playing requires a configured self-hosted instance.
+- [x] Restore the selected Agent on reload and clear Agents activity independently. The public roster makes no Agent API requests.
 
 ## Tests and validation
 
@@ -21,3 +22,7 @@ Deliver the public roster as a standalone browsing experience with all twelve Ag
 ## Human involvement
 
 No human input required. The approved designs and roster are the acceptance references.
+
+## Comments
+
+Validation: Production build passed. Four desktop and mobile roster and artwork checks passed.
