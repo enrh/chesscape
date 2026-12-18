@@ -43,3 +43,30 @@ and reasoning effort.
 
 The primary agent coordinates execution, verifies deliverables, and reports
 results. It must not perform the delegated engineering work itself.
+
+# Pocock skills and Codex
+
+From your command line,
+```shell
+codex plugin marketplace add mattpocock/skills
+codex plugin add mattpocock-skills@mattpocock
+```
+
+Once you are in Codex,
+```
+Delegate this task to a fresh subagent using gpt-6.2-astra
+with low reasoning effort.
+
+Have the subagent use $mattpocock-skills:setup-matt-pocock-skills
+with the following configuration:
+
+- AGENTS.md as the root agent instruction file.
+- Local Markdown issue tracking under .scratch/.
+- Default triage labels.
+- Single domain context with GLOSSARY.md and docs/adr/.
+
+Do not introduce additional configuration beyond what is necessary
+for the skills to operate.
+
+Wait for the subagent to complete and report its deliverables.
+```
