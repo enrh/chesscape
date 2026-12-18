@@ -290,3 +290,54 @@ Wait for the subagent to complete and report its deliverables.
 ```
 
 Review tickets and dependencies, and implementation plan before execution.
+
+# Orchestrated implementation
+
+With the implementation plan approved, execute the ticket dependency graph
+using delegated agents and isolated Git worktrees.
+
+Clear the current Codex session using `/clear` before proceeding. The
+orchestration agent should begin with a fresh context, relying exclusively
+on committed repository artifacts rather than previous conversation history.
+
+From within Codex,
+```
+$mattpocock-skills:implement-spec
+
+Treat INITIAL.md, docs/architecture.md, and the approved design
+artifacts as the product specification. Use the existing tickets
+in the local issue tracker.
+
+Act exclusively as the orchestration agent. Delegate all hands-on
+implementation, debugging, integration, and review work to fresh
+subagents.
+
+Use gpt-6.2-astra with medium reasoning effort for implementation
+agents and gpt-6.3-astra with medium reasoning effort for independent
+code review agents.
+
+Create a separate integration branch and use isolated Git worktrees
+for implementation tickets. Respect ticket dependencies and limit
+concurrent implementers to three.
+
+Implement and validate the foundation ticket before starting tickets
+that depend on it.
+
+Implement, test, review, and commit each ticket within the isolated
+branches. Run automated validation following integration.
+
+Resolve routine implementation decisions autonomously. Request
+human involvement only for consequential blockers.
+
+Once all tickets are implemented, perform an independent integrated
+code review and resolve its findings.
+
+Report validation results accurately, distinguishing passed, failed,
+and unexecuted checks.
+
+Do not commit application code to the original branch or merge the
+integration branch into it. Preserve the integration branch for
+release validation and final approval.
+```
+
+Review integrated application and validation before proceeding to release.

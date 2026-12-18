@@ -1,0 +1,11 @@
+.agents-layout{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(150px,1fr);gap:3%;align-items:start}
+.agent-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.agent-card{display:grid;text-align:left;background:#22302b;padding:clamp(10px,2vw,22px);border-radius:7px}
+.agent-card[aria-pressed=true]{box-shadow:inset 0 0 0 2px #d5ee92}
+.agent-card img,.agent-profile img{image-rendering:pixelated;width:100%;object-fit:contain;background:#34443e;border-radius:4px}
+.agent-card img{height:52px;margin-bottom:6px}
+.agent-card small,.agent-profile dt{color:#d5ee92}
+.agent-profile img{height:128px}
+.agent-profile dl,.agent-profile dd{margin:0}
+.agent-profile dt{margin-top:6px;font-weight:650}
+@media(max-width:650px){.agents-layout{grid-template-columns:1fr;gap:12px}.agent-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}

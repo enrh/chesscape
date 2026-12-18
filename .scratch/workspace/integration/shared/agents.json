@@ -1,0 +1,122 @@
+[
+  {
+    "id": "pip",
+    "name": "Pip",
+    "elo": 800,
+    "avatar": "agents/pip-avatar.png",
+    "full": "agents/pip-full.png",
+    "personality": "Enthusiastic and impulsive.",
+    "tactics": "Attacks quickly.",
+    "weakness": "Overlooks threats."
+  },
+  {
+    "id": "patch",
+    "name": "Patch",
+    "elo": 950,
+    "avatar": "agents/patch-avatar.png",
+    "full": "agents/patch-full.png",
+    "personality": "Curious and inventive.",
+    "tactics": "Experiments with unconventional moves and sacrifices.",
+    "weakness": "Can sacrifice more than the experiment warrants."
+  },
+  {
+    "id": "kite",
+    "name": "Kite",
+    "elo": 1100,
+    "avatar": "agents/kite-avatar.png",
+    "full": "agents/kite-full.png",
+    "personality": "Adventurous and optimistic.",
+    "tactics": "Favors rapid development.",
+    "weakness": "Frequently overextends."
+  },
+  {
+    "id": "mica",
+    "name": "Mica",
+    "elo": 1250,
+    "avatar": "agents/mica-avatar.png",
+    "full": "agents/mica-full.png",
+    "personality": "Quiet and cautious.",
+    "tactics": "Prioritizes king safety.",
+    "weakness": "Misses attacking opportunities."
+  },
+  {
+    "id": "rivet",
+    "name": "Rivet",
+    "elo": 1400,
+    "avatar": "agents/rivet-avatar.png",
+    "full": "agents/rivet-full.png",
+    "personality": "Practical and good-humored.",
+    "tactics": "Favors material advantages and straightforward exchanges.",
+    "weakness": "Can trade away the initiative for material."
+  },
+  {
+    "id": "juno",
+    "name": "Juno",
+    "elo": 1550,
+    "avatar": "agents/juno-avatar.png",
+    "full": "agents/juno-full.png",
+    "personality": "Competitive and confident.",
+    "tactics": "Actively pursues forks, pins, and tactical combinations.",
+    "weakness": "Can overlook a quiet positional improvement."
+  },
+  {
+    "id": "flint",
+    "name": "Flint",
+    "elo": 1700,
+    "avatar": "agents/flint-avatar.png",
+    "full": "agents/flint-full.png",
+    "personality": "Bold and uncompromising.",
+    "tactics": "Sacrifices material for initiative and attacking opportunities.",
+    "weakness": "An attack that stalls can leave Flint down material."
+  },
+  {
+    "id": "nyx",
+    "name": "Nyx",
+    "elo": 1850,
+    "avatar": "agents/nyx-avatar.png",
+    "full": "agents/nyx-full.png",
+    "personality": "Witty and elusive.",
+    "tactics": "Invites aggression before launching calculated counterattacks.",
+    "weakness": "Can concede space while waiting for aggression."
+  },
+  {
+    "id": "sable",
+    "name": "Sable",
+    "elo": 2000,
+    "avatar": "agents/sable-avatar.png",
+    "full": "agents/sable-full.png",
+    "personality": "Reserved and disciplined.",
+    "tactics": "Gradually exploits positional and structural weaknesses.",
+    "weakness": "Can give an opponent time to organize counterplay."
+  },
+  {
+    "id": "cipher",
+    "name": "Cipher",
+    "elo": 2150,
+    "avatar": "agents/cipher-avatar.png",
+    "full": "agents/cipher-full.png",
+    "personality": "Methodical and analytical.",
+    "tactics": "Excels at calculating complex tactical sequences.",
+    "weakness": "Can overlook a simple positional plan."
+  },
+  {
+    "id": "vesper",
+    "name": "Vesper",
+    "elo": 2300,
+    "avatar": "agents/vesper-avatar.png",
+    "full": "agents/vesper-full.png",
+    "personality": "Refined and patient.",
+    "tactics": "Favors strategic maneuvering and precise endgames.",
+    "weakness": "Patient maneuvering can miss a fleeting attack."
+  },
+  {
+    "id": "axiom",
+    "name": "Axiom",
+    "elo": 2400,
+    "avatar": "agents/axiom-avatar.png",
+    "full": "agents/axiom-full.png",
+    "personality": "Calm and enigmatic.",
+    "tactics": "Adapts to opponents and favors objectively strong play.",
+    "weakness": "Has no pronounced stylistic weakness."
+  }
+]
