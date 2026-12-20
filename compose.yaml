@@ -1,0 +1,19 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: deploy/api.Dockerfile
+      target: production
+    environment:
+      CHESSCAPE_MODEL: ${CHESSCAPE_MODEL:-openai:gpt-6-luna}
+      CHESSCAPE_EFFORT: ${CHESSCAPE_EFFORT-}
+      OPENAI_API_KEY:
+      ANTHROPIC_API_KEY:
+    ports:
+      - "127.0.0.1:${API_PORT:?set API_PORT}:8000"
+  frontend:
+    build:
+      context: .
+      dockerfile: deploy/frontend.Dockerfile
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:?set FRONTEND_PORT}:80"

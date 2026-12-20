@@ -1,0 +1,16 @@
+services:
+  api:
+    image: ${COMPOSE_PROJECT_NAME:?set COMPOSE_PROJECT_NAME}-api-scripted
+    build:
+      context: ./tests
+      dockerfile: scripted.Dockerfile
+      target: scripted
+      args:
+        PRODUCTION_IMAGE: ${COMPOSE_PROJECT_NAME:?set COMPOSE_PROJECT_NAME}-api
+    environment:
+      OPENAI_API_KEY: scripted-fixture
+      ANTHROPIC_API_KEY: ""
+      CHESSCAPE_MODEL: openai:gpt-6-luna
+      CHESSCAPE_EFFORT: ${SCRIPTED_EFFORT:-low}
+      SCRIPTED_DELAY: ${SCRIPTED_DELAY:-2}
+      SCRIPTED_ERROR: ${SCRIPTED_ERROR:-}

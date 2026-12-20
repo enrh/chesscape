@@ -94,3 +94,10 @@ keep acceptance open.
 | 14 | [Orchestrated implementation](stages/14-orchestrated-implementation.md) | Integrated tickets, automated tests and independent reviews |
 | 15 | [Release acceptance](stages/15-release-acceptance.md) | Browser and live production results, release report and self-hosting guide |
 | 16 | [Final integration](stages/16-final-integration.md) | Verified workspace and evidence for the maintainer's final commit |
+
+## Final report on request
+
+When the maintainer asks for the final report, write it to `README.md`
+on the run branch using the latest state, including follow-up fixes.
+Leave the initial commit unchanged. Do not generate the report
+automatically when the build finishes.

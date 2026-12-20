@@ -1,0 +1,11 @@
+.board .square:focus-visible{outline-offset:-3px;z-index:2}
+.board .mark{position:absolute;inset:0;pointer-events:none}
+.board .legal::before{z-index:1}
+.board .piece{pointer-events:none}
+.board .square:has(.mark.dest):has(.badge) .piece[src$="queen.svg"]{width:var(--scored-piece-width,78%);left:2%;bottom:1%}
+.disc.black-disc{background:var(--board-ink);outline:1px solid var(--control-border);box-shadow:none}
+.board .square .badge{top:max(7%,calc(1.8% + 4px));right:max(7%,calc(1.8% + 4px))}
+@container (max-width:480px){
+  .board .square{--scored-piece-width:72%}
+  .board .square:has(.badge) .piece{width:var(--scored-piece-width,78%);left:2%;bottom:1%}
+}

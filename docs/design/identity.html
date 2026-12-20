@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chesscape — Visual identity</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css">
+<style>
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {margin:0; background:var(--background); color:var(--text); font:16px/1.5 var(--font-interface)}
+a {color:inherit;text-underline-offset:4px}
+a:focus-visible {outline:2px solid var(--focus);outline-offset:4px}
+.wrapper {max-width:1360px;padding:0 clamp(20px,5.3vw,86px);margin:auto}
+header {display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px;border-bottom:1px solid var(--border)}
+header img {display:block;width:132px}
+nav {display:flex;gap:24px}
+nav a {font-size:14px;color:var(--text-muted);text-decoration:none}
+nav a:hover {color:var(--accent)}
+h1,h2,h3,p,figure {margin:0}
+h1 {font-size:clamp(46px,6.3vw,92px);letter-spacing:-.04em;line-height:1.05}
+h2 {font-size:clamp(30px,3.15vw,48px);line-height:1.12;letter-spacing:-.035em}
+h3 {font-size:22px;letter-spacing:-.035em;line-height:1.2}
+small,.mono,.label {font:500 12px/1.5 var(--font-notation)}
+.label {font-size:11px;letter-spacing:.11em;text-transform:uppercase}
+.muted,small {color:var(--text-muted)}
+.intro {display:flex;align-items:flex-end;justify-content:space-between;gap:40px;padding:clamp(36px,4.1vw,64px) 0 30px}
+.intro p {max-width:33ch;color:var(--text-muted);margin-bottom:5px}
+.plates {display:grid;grid-template-columns:1.55fr 1fr;gap:12px}
+.plate {position:relative;overflow:hidden;min-height:clamp(260px,24vw,354px);display:grid;place-items:center}
+.signature {background:var(--surface)}
+.signature img {width:76%;max-width:590px}
+.plate>.label,.plate>a {position:absolute;left:22px}
+.plate>.label {top:18px}
+.plate>a {bottom:17px;font:500 12px var(--font-notation)}
+.plate a:after,.assetlink:after {content:' ↗'}
+.drawing {color:var(--background);background:var(--accent)}
+.drawing svg {display:block;width:78%;height:78%;max-height:270px}
+.drawing .label,.drawing a {z-index:1}
+section {margin-top:clamp(44px,5.5vw,84px);scroll-margin-top:24px}
+.section-head {display:flex;justify-content:space-between;align-items:flex-end;gap:26px;margin-bottom:22px}
+.section-head p {font-size:15px;color:var(--text-muted);max-width:50ch}
+.swatches {display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--border)}
+.swatch {padding:14px;min-height:108px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;font-size:15px;font-weight:700}
+.swatch small {color:inherit}
+.bg {background:var(--background)} .panel {background:var(--panel)} .surface {background:var(--surface)} .border {background:var(--border)}
+.paper {background:var(--text);color:var(--background)} .gold {background:var(--accent);color:var(--background)}
+.notes {margin-top:14px;color:var(--text-muted);font-size:14px}
+.twocol {display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card {background:var(--panel);border:1px solid var(--border);padding:clamp(20px,2.5vw,36px)}
+.card>p {margin-top:8px;color:var(--text-muted);max-width:54ch}
+.specimen {display:flex;gap:26px;align-items:center;margin:30px 0 24px;flex-wrap:wrap}
+.specimen figure {display:grid;justify-items:start;align-content:end;gap:10px}
+.specimen figcaption {font:500 12px var(--font-notation);color:var(--text-muted)}
+.assetlink {font:500 12px var(--font-notation)}
+.typeplay {display:flex;flex-wrap:wrap;align-items:baseline;gap:18px;margin:20px 0 12px}
+.typeplay strong {font-size:clamp(54px,6vw,83px);letter-spacing:-.04em;line-height:1}
+.typeplay span {font:500 clamp(22px,3.2vw,44px) var(--font-notation);color:var(--text-muted)}
+.controls {display:flex;flex-wrap:wrap;align-items:center;gap:13px;margin:18px 0 12px}
+.control {display:inline-block;padding:7px 15px;font-weight:700;border-radius:4px;font-size:14px}
+.secondary {background:var(--secondary);color:var(--on-secondary);border:1px solid var(--control-border)}
+.primary {background:var(--primary);color:var(--on-primary);border:1px solid var(--primary)}
+.focused {outline:2px solid var(--focus);outline-offset:3px}
+#board .twocol {grid-template-columns:1.06fr 1fr}
+.square-examples {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:24px}
+.square-examples figure {min-width:0}
+.square-examples figcaption {margin-top:9px;color:var(--text-muted);font-size:13px}
+.square {position:relative;display:grid;place-items:center;width:100%;max-width:110px;aspect-ratio:1}
+.light {background:var(--square-light)} .dark {background:var(--square-dark)}
+.square i {display:block;position:absolute}
+.selected i {inset:7%;border:3px solid var(--selection);outline:2px solid var(--board-ink);box-shadow:inset 0 0 0 2px var(--board-ink)}
+.origin i,.destination i {width:26%;height:26%;left:7%;bottom:7%;border-left:3px solid var(--move-origin);border-bottom:3px solid var(--move-origin);filter:drop-shadow(1px 1px 0 var(--board-ink)) drop-shadow(-1px -1px 0 var(--board-ink))}
+.destination i {border-color:var(--move-destination);left:auto;bottom:auto;right:7%;top:7%;transform:rotate(180deg)}
+.valid i {width:20%;aspect-ratio:1;border-radius:50%;background:var(--move-valid);outline:2px solid var(--board-paper)}
+.qualities {margin-top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.quality {display:flex;align-items:center;gap:10px}
+.badge {display:inline-grid;place-items:center;width:26px;height:26px;color:var(--board-ink);background:var(--tone);border-radius:5px;outline:1px solid var(--board-ink);font:700 16px/1 var(--font-notation)}
+.quality:nth-child(1){--tone:var(--move-book)} .quality:nth-child(2){--tone:var(--move-excellent)}
+.quality:nth-child(3){--tone:var(--move-good)} .quality:nth-child(4){--tone:var(--move-inaccuracy)}
+.quality:nth-child(5){--tone:var(--move-mistake)} .quality:nth-child(6){--tone:var(--move-blunder)}
+footer {border-top:1px solid var(--border);margin:52px 0 32px;padding-top:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--text-muted);font-size:14px}
+@media(max-width:760px){
+header {min-height:64px} nav {gap:15px} nav a {font-size:13px}
+.intro,.section-head {display:grid;gap:10px}
+.intro p {max-width:none}.plates {grid-template-columns:1.18fr 1fr}
+.plate {min-height:210px}.plate>.label,.plate>a {left:12px}
+.swatches {grid-template-columns:repeat(3,1fr)}.swatch {min-height:90px}
+.twocol,#board .twocol {grid-template-columns:1fr}
+}
+@media(max-width:500px){
+header img {width:109px} nav {gap:12px}
+.plates {grid-template-columns:1fr}.signature {min-height:192px}.drawing {min-height:212px;padding:34px 0 30px}.drawing svg {height:148px}
+.plate>.label {top:12px}.plate>a {bottom:10px}
+.square-examples {gap:6px}.square-examples figcaption {font-size:12px}
+footer {align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body><div class="wrapper">
+<header><img src="assets/logo.svg" alt="Chesscape"><nav aria-label="Identity reference"><a href="#palette">Palette</a><a href="#type">Type &amp; icon</a><a href="#board">Board</a></nav></header>
+<main>
+<div class="intro"><h1>Visual identity</h1><p>A cut-metal knight, a graphite board and a single gold signal for play.</p></div>
+<div class="plates">
+<figure class="plate signature"><figcaption class="label muted">Primary signature</figcaption><img src="assets/logo.svg" alt="Chesscape, with a gold angular knight"><a href="assets/logo.svg">Logo SVG</a></figure>
+<figure class="plate drawing"><figcaption class="label">Mark construction</figcaption>
+<svg viewBox="0 0 260 200" aria-hidden="true">
+<defs><pattern id="grid" x="2" y="4" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" stroke="#151515" fill="none" opacity=".21" stroke-width=".6"/></pattern></defs>
+<path fill="url(#grid)" d="M18 4h224v192H18z"/>
+<g stroke="#151515" stroke-width=".8" fill="none"><path d="M50 15v11m-5-5h10m151-6v11m-5-5h10M50 166v11m-5-5h10m151-6v11m-5-5h10"/><path d="M50 183h156m-156-3v6m156-6v6" opacity=".6"/></g>
+<g transform="translate(43 6) scale(2.52)" fill="#151515" fill-rule="evenodd"><path d="M26 5 36 12 43 7 54 20 62 42 49 29 60 49 60 54 16 54 20 45 35 31 25 34 15 42 6 34 24 16Z M23 23 19 28 25 26 28 22Z M15 58H60V64H12Z"/></g>
+</svg><a href="assets/mark.svg">Mark SVG</a></figure>
+</div>
+<section id="palette"><div class="section-head"><h2>Color palette</h2><p>Grays establish depth. Gold marks the primary action, the selected square and keyboard focus.</p></div>
+<div class="swatches">
+<div class="swatch bg">Graphite<small>#151515</small></div><div class="swatch panel">Panel<small>#191919</small></div><div class="swatch surface">Surface<small>#272727</small></div><div class="swatch border">Border<small>#444444</small></div><div class="swatch paper">Paper<small>#E9E9E9</small></div><div class="swatch gold">Gold<small>#FFCC00</small></div></div>
+<p class="notes">Use Paper for titles and body text and #B7B7B7 for supporting text. Outline secondary controls with #8B8B8B.</p>
+<div class="controls" aria-label="Control appearance samples"><span class="control primary">Primary</span><span class="control secondary">Secondary</span><span class="control secondary focused">Keyboard focus</span></div>
+</section>
+<section id="type"><div class="section-head"><h2>Type &amp; icon</h2></div><div class="twocol">
+<div class="card"><h3>Typography</h3><div class="typeplay"><strong>Aa</strong><span>Nf3</span></div><p>Red Hat Display in regular and bold sets interface text. Source Code Pro keeps coordinates, moves and Elo ratings aligned.</p></div>
+<div class="card"><h3>Icon scale</h3><div class="specimen"><figure><img src="assets/icon.svg" width="64" height="64" alt="App icon at 64 pixels"><figcaption>64 px</figcaption></figure><figure><img src="assets/icon.svg" width="32" height="32" alt="App icon at 32 pixels"><figcaption>32 px</figcaption></figure><figure><img src="assets/favicon.svg" width="16" height="16" alt="Simplified favicon at 16 pixels"><figcaption>16 px</figcaption></figure></div><a class="assetlink" href="assets/icon.svg">Application icon</a> &nbsp; <a class="assetlink" href="assets/favicon.svg">Favicon</a></div>
+</div></section>
+<section id="board"><div class="section-head"><h2>Board language</h2><p>Edges mark the last move. The center stays open for the piece and its move-quality symbol.</p></div><div class="twocol">
+<div class="card"><h3>Square states</h3><div class="square-examples">
+<figure><div class="square light origin"><i></i></div><div class="square dark origin"><i></i></div><figcaption>Origin</figcaption></figure><figure><div class="square dark destination"><i></i></div><div class="square light destination"><i></i></div><figcaption>Destination</figcaption></figure><figure><div class="square light selected"><i></i></div><div class="square dark selected"><i></i></div><figcaption>Selected</figcaption></figure><figure><div class="square dark valid"><i></i></div><div class="square light valid"><i></i></div><figcaption>Legal move</figcaption></figure>
+</div><p class="notes">Light #B7B7B7 · Dark #595959. Edge the gold selection frame and last-move corners in ink. Give the ink legal-move dot a paper outline on both shades.</p></div>
+<div class="card"><h3>Move quality</h3><div class="qualities">
+<span class="quality"><b class="badge">▤</b>Book</span><span class="quality"><b class="badge">!</b>Excellent</span><span class="quality"><b class="badge">✓</b>Good</span><span class="quality"><b class="badge">?!</b>Inaccuracy</span><span class="quality"><b class="badge">?</b>Mistake</span><span class="quality"><b class="badge">??</b>Blunder</span>
+</div><p class="notes">Place the symbol at the upper-right of the piece. Pair session feedback with a label and symbol for success (✓), caution (!) or error (×).</p></div></div></section>
+</main><footer><p>Palette adapted from <a href="https://github.com/enasisnetwork/pixelena/blob/main/palette.html">Enasis Network / Pixelena</a>.</p><a class="assetlink" href="tokens.css">Design tokens</a></footer>
+</div></body></html>

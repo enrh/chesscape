@@ -1,0 +1,86 @@
+[
+  {
+    "id": "pip",
+    "intro": "Whoa, I get the first swing?",
+    "name": "Pip",
+    "elo": 800,
+    "about": "Pip rushes pieces into the attack and often overlooks the reply."
+  },
+  {
+    "id": "patch",
+    "intro": "Got a spare pawn? I have an experiment.",
+    "name": "Patch",
+    "elo": 950,
+    "about": "Patch tries unusual piece placements and treats sacrifices as experiments."
+  },
+  {
+    "id": "kite",
+    "intro": "Clear skies over the center. Ready?",
+    "name": "Kite",
+    "elo": 1100,
+    "about": "Kite develops rapidly, claims space and sometimes pushes beyond support."
+  },
+  {
+    "id": "mica",
+    "intro": "A quiet square for the king would be nice.",
+    "name": "Mica",
+    "elo": 1250,
+    "about": "Mica safeguards the king, reinforces weaknesses and can miss a fleeting chance."
+  },
+  {
+    "id": "rivet",
+    "intro": "Everything accounted for? Good. Let’s get to work.",
+    "name": "Rivet",
+    "elo": 1400,
+    "about": "Rivet counts material carefully and likes simple, favorable exchanges."
+  },
+  {
+    "id": "juno",
+    "intro": "Let’s see who spots the loose piece first.",
+    "name": "Juno",
+    "elo": 1550,
+    "about": "Juno presses for forks, pins and combinations that force a concession."
+  },
+  {
+    "id": "flint",
+    "intro": "You can count the pawns. I’ll count the tempi.",
+    "name": "Flint",
+    "elo": 1700,
+    "about": "Flint offers material to keep the initiative and drive pieces at the king."
+  },
+  {
+    "id": "nyx",
+    "intro": "Go ahead. That space looks inviting.",
+    "name": "Nyx",
+    "elo": 1850,
+    "about": "Nyx encourages opponents to commit, then strikes at what they leave behind."
+  },
+  {
+    "id": "sable",
+    "intro": "We have time. The pawns will remember.",
+    "name": "Sable",
+    "elo": 2000,
+    "about": "Sable accumulates small positional advantages and puts weak pawns under lasting pressure."
+  },
+  {
+    "id": "cipher",
+    "intro": "Initial position recorded. Your move.",
+    "name": "Cipher",
+    "elo": 2150,
+    "about": "Cipher calculates forcing sequences and tracks how each exchange changes the defenders."
+  },
+  {
+    "id": "vesper",
+    "intro": "A long game, if the position permits.",
+    "name": "Vesper",
+    "elo": 2300,
+    "about": "Vesper patiently improves piece placement and converts small advantages in precise endgames."
+  },
+  {
+    "id": "axiom",
+    "intro": "The first move changes what matters.",
+    "name": "Axiom",
+    "elo": 2400,
+    "about": "Axiom changes plans as the position demands, balancing concrete tactics with long-term structure."
+  }
+]

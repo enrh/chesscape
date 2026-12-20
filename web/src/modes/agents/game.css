@@ -1,0 +1,9 @@
+.agent-commentary {
+  overflow-wrap: anywhere;
+}
+.agent-history {
+  grid-auto-rows: 2em;
+  max-height: calc(10em + 12px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}

@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chesscape · Visual mockups</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--background);color:var(--text);font:16px/1.4 var(--font-interface)}
+img{display:block}
+h1,h2,h3,p,figure,blockquote{margin:0}
+h1,h2,h3{line-height:1.12}
+h1{font-size:clamp(36px,3.6vw,52px);letter-spacing:-.042em;margin:clamp(18px,2.8vh,30px) 0}
+h2{font-size:clamp(26px,2.25vw,34px);letter-spacing:-.035em}
+h3{font-size:18px;letter-spacing:-.02em}
+a,button,select{color:inherit;font:inherit;cursor:pointer;text-decoration:none}
+button{padding:0;background:none;border:0}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.icon{width:20px;height:20px;flex:none}
+.mono,.overline,small{font:500 14px/1.4 var(--font-notation)}
+.overline{font-size:12px;letter-spacing:.105em;text-transform:uppercase;display:block}
+p,small,.muted,.overline{color:var(--text-muted)}
+.row,.inline,nav,nav a,.btn,.quiet{display:flex;align-items:center;gap:10px}
+.row{justify-content:space-between}
+.wrap{width:min(92%,1180px,calc(clamp(520px,100svh - 200px,740px) + 456px));margin-inline:auto}
+header{border-bottom:1px solid var(--border)}
+header img{width:155px}
+nav{gap:clamp(20px,2.8vw,44px)}
+nav a{position:relative;color:var(--text-muted);font-weight:700;min-height:76px}
+nav a[aria-current],nav a:hover,.quiet:hover{color:var(--text)}
+nav a[aria-current]::after{position:absolute;content:'';bottom:-1px;left:0;right:0;height:3px;background:var(--accent)}
+nav a[aria-current] .icon{color:var(--accent)}
+.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(330px,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+footer{margin:42px auto 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:14px}
+footer select{margin-right:auto;max-width:100%}
+footer a:hover{color:var(--accent)}
+
+/* A corner belongs to the square, the badge to the piece. */
+.board,.samples{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));container-type:inline-size}
+.board{aspect-ratio:1;grid-template-rows:repeat(8,1fr)}
+.square{position:relative;display:grid;place-items:center;background:var(--square-light);color:var(--board-ink)}
+.samples .square{aspect-ratio:1}
+.dark{background:var(--square-dark);color:var(--board-paper)}
+.piece{width:95%;position:absolute}
+.coord{position:absolute;font:500 clamp(9px,1.95cqw,14px)/1 var(--font-notation)}
+.rank{left:4%;top:4%}
+.file{right:4%;bottom:3%}
+.origin::before,.dest::before,.selected::before,.legal::before{position:absolute;content:''}
+.origin::before,.dest::before{width:24%;height:24%;border:clamp(2px,.45cqw,4px) solid var(--move-origin);filter:drop-shadow(1px 1px var(--board-ink)) drop-shadow(-1px -1px var(--board-ink))}
+.origin::before{bottom:5%;left:5%;border-width:0 0 clamp(2px,.45cqw,4px) clamp(2px,.45cqw,4px)}
+.dest::before{top:1.8%;right:1.8%;width:30%;height:30%;border-width:clamp(2px,.45cqw,4px) clamp(2px,.45cqw,4px) 0 0;border-color:var(--move-destination)}
+.selected::before{inset:5%;border:clamp(2px,.45cqw,4px) solid var(--selection);outline:1px solid var(--board-ink);box-shadow:inset 0 0 0 1px var(--board-ink)}
+.legal::before{width:20%;aspect-ratio:1;border-radius:50%;background:var(--move-valid);outline:2px solid var(--board-paper)}
+.badge{background:var(--tone);color:var(--board-ink);border-radius:20%;outline:1px solid var(--board-ink);display:grid;place-items:center;aspect-ratio:1;width:25px;font:700 16px/1 var(--font-notation);letter-spacing:-.08em}
+.badge .icon{width:78%;height:78%}
+.square .badge{position:absolute;top:7%;right:7%;width:21%;font-size:2cqw}
+.square .badge .icon{width:85%;height:85%}
+.samples .square .badge{top:0;right:0;width:23%;font-size:2.9cqw}
+.samples .piece{width:90%}
+.samples .square:has(.badge) .piece{width:82%;left:5%;bottom:3%}
+.board .dest:has(.badge) .piece[src$="queen.svg"]{width:78%;left:2%;bottom:1%}
+.samples{grid-template-columns:repeat(6,1fr)}
+.specimen{display:grid;gap:16px}
+.specimen figcaption{font-weight:700;font-size:15px}
+.samples>span{text-align:center;padding-bottom:10px;font-size:15px}
+.quality{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px}
+.quality .inline{font-size:15px}
+
+/* Shared panel rhythms */
+.panel{--pad:clamp(20px,2.1vw,30px);padding:var(--pad);background:var(--panel);border:1px solid var(--border);display:grid;gap:22px}
+.panel section{display:grid;gap:12px}
+.panel section+section{border-top:1px solid var(--border);padding-top:20px}
+.panel p{font-size:15px;line-height:1.45}
+.panel .headline{display:grid;gap:6px}
+.disc{width:.64em;aspect-ratio:1;background:var(--board-paper);border-radius:50%;box-shadow:inset -2px -3px #B7B7B7;flex:none}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.actions>*{flex:1 1 auto}
+.btn,select{display:flex;justify-content:center;background:var(--secondary);color:var(--on-secondary);border:1px solid var(--control-border);border-radius:4px;font-size:15px;font-weight:700;min-height:44px;padding:8px 12px}
+.btn:hover,select:hover{border-color:var(--text)}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.48;cursor:default}
+.quiet{font-size:14px;color:var(--text-muted);justify-self:start}
+.quiet .icon{width:17px}
+.switch{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:32px;gap:12px;font-size:16px;text-align:left}
+.track{width:38px;height:22px;padding:3px;border-radius:20px;background:var(--surface);outline:1px solid var(--control-border)}
+.track::after{content:'';display:block;width:16px;aspect-ratio:1;border-radius:50%;background:var(--text-muted)}
+[aria-checked=true] .track{background:var(--board-paper);outline:0}
+[aria-checked=true] .track::after{margin-left:auto;background:var(--board-ink)}
+.history{display:grid;grid-template-columns:.55fr 1fr 1fr;gap:3px;font:500 15px var(--font-notation);align-items:center}
+.history span{padding:6px 12px}
+.history .current{background:var(--surface);border-radius:4px;display:flex;align-items:center;justify-content:space-between}
+.history .icon{width:17px;height:17px}
+.history .index{padding-left:0;color:var(--text-muted)}
+.end{justify-self:end}
+.success{color:var(--feedback-success)}
+.error{color:var(--feedback-error)}
+.warning{color:var(--feedback-warning)}
+.target{display:grid;place-items:center;width:clamp(126px,11vw,154px);aspect-ratio:1;background:var(--board-paper);color:var(--board-ink);font:500 60px/1 var(--font-notation)}
+.target.ink{background:var(--board-ink);color:var(--board-paper);border:1px solid var(--control-border)}
+.segments{display:flex}
+.segments button{flex:1;min-height:44px;color:var(--text-muted);border:1px solid var(--control-border);font-weight:700;font-size:15px}
+.segments button:first-child{border-radius:4px 0 0 4px}
+.segments button:last-child{border-radius:0 4px 4px 0}
+.segments button[aria-pressed=true]{background:var(--board-paper);color:var(--board-ink);border-color:var(--board-paper)}
+.roster{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.profile{padding:15px;display:grid;gap:3px;background:var(--panel);border:1px solid var(--border);position:relative}
+.profile:hover{border-color:var(--control-border)}
+.profile[aria-current]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.profile .chosen{position:absolute;top:12px;right:12px;color:var(--accent)}
+.profile b{font-size:19px}
+.profile small{font-size:13px}
+.portrait{display:grid;place-items:center;background:repeating-linear-gradient(135deg,#272727 0 6px,#313131 6px 7px);color:var(--text);width:56px;height:56px;flex:none}
+.portrait img{height:100%;width:100%;object-fit:contain;image-rendering:pixelated;position:absolute}
+.portrait{position:relative}
+.profile-art{width:100%;height:180px;object-fit:contain;image-rendering:pixelated;background:var(--surface)}
+.profile .portrait{width:100%;height:82px;margin-bottom:8px}
+blockquote{background:var(--surface);border-radius:4px;padding:14px 16px;line-height:1.45}
+.spinner{animation:turn 1.6s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spinner{animation:none}}
+@media(max-width:960px),(max-height:820px){
+  header img{width:140px}nav a{min-height:64px}
+  h1{margin:18px 0;font-size:38px}
+  .panel{--pad:20px;gap:16px}.panel section{gap:8px}.panel section+section{padding-top:16px}
+  .history span{padding-block:4px}
+  .roster{gap:10px}.profile{padding:12px}.profile .portrait{height:64px}
+}
+@media(max-width:800px){
+  .wrap{max-width:600px}
+  header .row{flex-direction:column;gap:6px;padding-top:16px}
+  header img{width:134px}
+  nav{gap:0;width:100%;justify-content:space-between}
+  nav a{min-height:48px;font-size:15px;gap:6px}
+  h1{font-size:34px;margin:16px 0}
+  .layout{grid-template-columns:1fr;gap:16px}
+  .panel{--pad:20px}.panel section{gap:12px}
+  .switch,.quiet{min-height:40px}
+  .target{width:110px;font-size:46px}
+  .roster{grid-template-columns:repeat(2,1fr)}
+  .roster+.panel{grid-row:1}
+  .profile-art{height:124px}
+  .samples>span{font-size:12px}
+  footer{margin-top:24px;gap:14px 20px}
+  footer label{width:100%}
+}
+@media(max-width:450px){
+  nav .icon{display:none}
+}
+@media(max-width:360px){
+  .panel{--pad:14px}
+  nav a,.quality .inline,.btn{font-size:14px}
+  .samples>span{font-size:11px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap row"><img src="assets/logo.svg" alt="Chesscape"><nav aria-label="Modes"></nav></div></header>
+<main class="wrap"><h1></h1><div class="layout"></div></main>
+<footer class="wrap">
+  <label class="overline" for="scene">Design review</label>
+  <select id="scene"></select>
+  <a href="#pieces">Piece set</a>
+  <a href="agents.html">Agent art</a>
+  <a href="identity.html">Identity</a>
+  <a href="wireframes.html">Wireframes</a>
+</footer>
+<script>
+// Static artboards. The picker and links switch examples without playing chess or contacting the API.
+const icons = {
+  board:'M3 3H21V21H3Z M3 9H21M3 15H21M9 3V21M15 3V21 M4 4H8V8H4Z M16 16H20V20H16Z',
+  eye:'M1.5 12Q12 -3 22.5 12Q12 27 1.5 12Z M15.5 12A3.5 3.5 0 1 1 8.5 12A3.5 3.5 0 1 1 15.5 12Z',
+  puzzle:'M3 21V14A3 3 0 1 0 3 9V5H9A3 3 0 1 1 15 5H19V10A3 3 0 1 1 19 16V21H3Z',
+  agent:'M3 9L6 6H18L21 9V19H3Z M12 6V2 M10 2H14 M8 11V14 M16 11V14 M1 11V15 M23 11V15',
+  book:'M3 5H9L12 7L15 5H21V18H15L12 20L9 18H3Z M12 7V20',
+  tick:'M4 12L10 18L20 6',
+  cross:'M5 5L19 19 M5 19L19 5',
+  flip:'M3 8H21L16 3 M21 16H3L8 21',
+  reset:'M4 10A8.5 8.5 0 1 1 6 18 M4 4V10H10',
+  clear:'M4 6H20M9 6V3H15V6M6 6L7 21H17L18 6M10 10V17 M14 10V17',
+  arrow:'M3 12H20L14 6M20 12L14 18',
+  back:'M21 12H4L10 6M4 12L10 18',
+  loading:'M20 12A8 8 0 1 1 12 4',
+  offline:'M2 2L22 22 M5 12L3 14V18H11 M8 5A7 7 0 0 1 19 11A4 4 0 0 1 21 17',
+  alert:'M12 3L22 21H2Z M12 10V14 M12 17V18'
+}
+const icon = (key, cls='') => key ? `<svg aria-hidden="true" class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="${icons[key]}"/></svg>` : ''
+const scenes = [
+  ['open','Open Board','Position'],['selected','Open Board','Selected piece'],
+  ['edit','Open Board','Free edits'],['restore','Open Board','Restore legal game'],
+  ['vision','Vision','Light target'],['vision-dark','Vision','Dark target'],
+  ['vision-feedback','Vision','Try again'],['vision-success','Vision','Correct'],
+  ['puzzles','Puzzles','Mate in one'],['solved','Puzzles','Puzzle complete'],
+  ['offline','Agents','Offline roster'],['available','Agents','Available roster'],
+  ['resume','Agents','Resume saved game'],['playing','Agents','In game'],
+  ['thinking','Agents','Pending turn'],['retry','Agents','Interrupted turn'],
+  ['pieces','Piece set','All variants & move quality']
+]
+const modes = {'Open Board':'open',Vision:'vision',Puzzles:'puzzles',Agents:'available'}
+const settings = Object.fromEntries(Object.keys(modes).map(mode=>[mode,{coordinates:true,evaluation:true,commentary:true,activity:true,orientation:'White'}]))
+let saved = 'playing/Juno'
+const picker = document.querySelector('#scene')
+for(const [id,mode,state] of scenes) picker.add(new Option(mode+' · '+state,id))
+picker.onchange = () => location.hash = picker.value
+const group = html => `<section>${html}</section>`
+const label = text => `<span class="overline">${text}</span>`
+const title = (text,description='',cls='') => `<div class="headline"><h2 class="${cls}">${text}</h2>${description && '<p>'+description+'</p>'}</div>`
+const row = (left,right) => `<div class="row">${left}${right}</div>`
+const actions = (...items) => `<div class="actions">${items.join('')}</div>`
+const link = (text,to,primary=false,key='') => `<a class="btn${primary?' primary':''}" href="#${to}">${icon(key)}${text}</a>`
+const toggle = (text,key,on,to='') => `<button type="button" role="switch" class="switch" aria-checked="${on}" data-toggle="${key}" data-to="${to}">${text}<span class="track"></span></button>`
+const white = '<span class="disc"></span>White to move'
+const pieces = {k:'king',q:'queen',r:'rook',b:'bishop',n:'knight',p:'pawn'}
+const quality = {Book:icon('book'),Excellent:'!',Good:icon('tick'),Inaccuracy:'?!',Mistake:'?',Blunder:'??'}
+const badge = name => `<span class="badge" role="img" aria-label="${name}" style="--tone:var(--move-${name.toLowerCase()})">${quality[name]}</span>`
+function piece(code) {
+  if(code==='.') return ''
+  const side = code===code.toLowerCase()?'black':'white'
+  const type = pieces[code.toLowerCase()]
+  return `<img class="piece" src="assets/pieces/${side}-${type}.svg" alt="${side} ${type}">`
+}
+function board(id,mode,prefs) {
+  const vision=mode==='Vision', puzzle=mode==='Puzzles', pending=['thinking','retry'].includes(id)
+  const free=['edit','restore'].includes(id)
+  // Puzzle 2ANq4 after 41...Kc8, then 42.Qxc7#.
+  const ranks = vision ? Array(8).fill('........')
+    : puzzle ? ['..k.....',id==='solved'?'..Q.....':'..p....Q','........','...q....','p...r..p','......BP','......PK','........']
+    : ['r.bqk..r','pppp.ppp','..n..n..','..b.p...',pending?'..BPP...':free?'N.B.P...':'..B.P...','..P..N..',pending?'PP...PPP':'PP.P.PPP',free?'R.BQK..R':'RNBQK..R']
+  const [from,to] = vision?[]:puzzle?(id==='solved'?['h7','c7']:['d7','c8']):pending?['d2','d4']:free?['b1','a4']:['g8','f6']
+  const flipped = vision ? prefs.current==='Black' : prefs.flipped
+  let html=''
+  for(let i=0;i<64;i++) {
+    const n=flipped?63-i:i, x=n%8, y=Math.floor(n/8), file='abcdefgh'[x], rank=8-y, sq=file+rank
+    const mark=sq===from?'origin':sq===to?'dest':id==='selected'&&sq==='d2'?'selected':id==='selected'&&['d3','d4'].includes(sq)?'legal':''
+    const score=prefs.evaluation && sq===to && !free && (!puzzle || id==='solved')
+    html+=`<div class="square ${(x+y)%2?'dark':''} ${mark}" data-square="${sq}">`
+    html+=piece(ranks[y][x])
+    if(score) html+=badge(puzzle?'Excellent':'Book')
+    if(!vision && prefs.coordinates) {
+      if(i%8===0) html+='<span class="coord rank">'+rank+'</span>'
+      if(i>=56) html+='<span class="coord file">'+file+'</span>'
+    }
+    html+='</div>'
+  }
+  return `<div class="board" role="img" aria-label="${mode} board, ${flipped?'Black':'White'} at bottom">${html}</div>`
+}
+function options(prefs,disabled=false) {
+  return group('<h3>Board options</h3>'+
+    toggle('Coordinates','coordinates',prefs.coordinates)+toggle('Move evaluation','evaluation',prefs.evaluation)+
+    actions('<button class="btn" data-toggle="flipped">'+icon('flip')+'Flip board</button>',
+    '<button class="btn" '+(disabled?'disabled':'')+'>'+icon('reset')+'Reset board</button>'))
+}
+function openBoard(id,prefs) {
+  const legal=id==='open'||id==='selected'
+  const status = id==='restore' ?
+    title('Restore legal game?', 'Restoring the last legal position will discard your free edits.')+
+    actions(link('Restore game','open',true),link('Keep editing','edit')) :
+    (legal?title(white,'Two players · Standard rules','inline'):title('Free edits','Move any piece to an empty square.'))+
+    toggle('Move validation','validation',legal,legal?'edit':'restore')
+  const moves=[['e4','e5'],['Nf3','Nc6'],['Bc4','Bc5'],['c3','Nf6']]
+  const history=moves.map(([w,b],i)=>
+    '<span class="index">'+(i+1)+'.</span><span>'+w+'</span><span class="'+(i===3?'current':'')+'">'+b+
+    (i===3&&prefs.evaluation?icon('book'):'')+'</span>').join('')
+  return group(label('Position')+status)+group('<h3>'+(legal?'Move history':'Last legal game')+
+    '</h3><div class="history">'+history+'</div>')+options(prefs)
+}
+function vision(id,prefs) {
+  const correct=id==='vision-success',error=id==='vision-feedback',dark=id==='vision-dark'
+  const coordinate=dark?'e3':'f3'
+  const feedback = correct ? title(icon('tick')+'Correct','You found f3.','inline success') :
+    error ? title(icon('cross')+'Try again','You selected e3. Find f3 to continue.','inline error') :
+    title('Your turn','Select '+coordinate+' on the board.')
+  const segments=['White','Black','Random'].map(t=>'<button data-orientation="'+t+'" aria-pressed="'+(prefs.orientation===t)+'">'+t+'</button>').join('')
+  return group(label('Find the square')+'<div class="target '+(dark?'ink':'')+'">'+coordinate+'</div>'+feedback)+
+    group('<h3>Session</h3>'+row('Correct / attempts','<span class="mono">'+(correct?'7 / 9':error?'6 / 9':'6 / 8')+'</span>')+
+    row('Current orientation','<strong>'+(prefs.current||'White')+'</strong>'))+
+    group('<h3>Next session</h3><div class="segments" role="group" aria-label="Orientation">'+segments+'</div>'+
+    '<button class="btn primary" data-restart>'+icon('reset')+'Restart session</button>')
+}
+function puzzle(id,prefs) {
+  const solved=id==='solved'
+  return group(row(label('Tactical puzzle'),'<small>#2ANq4</small>')+
+    (solved?title(icon('tick')+'Checkmate','Qxc7# completes the puzzle.','inline success'):title(white,'Find mate in one.','inline'))+
+    row('Puzzle rating','<span class="mono">1104</span>'))+
+    group('<h3>Puzzle options</h3>'+row('<label for="difficulty">Difficulty</label>',
+    '<select id="difficulty"><option>900</option><option selected>1100</option><option>1300</option></select>')+
+    link('Next puzzle','puzzles',true,'arrow'))+options(prefs)
+}
+const profiles = [
+  ['Pip',800,'Enthusiastic and impulsive. Attacks quickly and sometimes overlooks threats.','Whoa, we both rushed the center!'],
+  ['Patch',950,'Curious and inventive. Experiments with unusual moves and sacrifices.','Matching bishops and a pair of spare knights. What a setup!'],
+  ['Kite',1100,'Adventurous and optimistic. Develops rapidly but tends to overextend.','Both bishops have a clear runway.'],
+  ['Mica',1250,'Quiet and cautious. Prioritizes king safety and can miss opportunities.','I feel a little exposed with both kings in the center.'],
+  ['Rivet',1400,'Practical and good-humored. Favors material gains and straightforward trades.','All the pieces are still here. Good, I hate losing parts.'],
+  ['Juno',1550,'Competitive and confident. Looks for forks, pins and tactical combinations.','Your bishop’s already pressuring f7. I like your nerve.'],
+  ['Flint',1700,'Bold and uncompromising. Gives up material to seize the initiative.','Neither of us has backed down in the center. Good.'],
+  ['Nyx',1850,'Witty and elusive. Invites aggression and times each counterattack carefully.','Your bishop is staring at f7. Very subtle.'],
+  ['Sable',2000,'Reserved and disciplined. Gradually exploits weaknesses in the position.','Your c-pawn has changed the balance of the center.'],
+  ['Cipher',2150,'Methodical and analytical. Excels at calculating intricate tactical sequences.','The bishops mirror each other. The queenside knights do not.'],
+  ['Vesper',2300,'Refined and patient. Favors strategy and precise endgames.','Our bishops have found fine diagonals this early.'],
+  ['Axiom',2400,'Calm and enigmatic. Adapts to opponents and seeks the strongest move.','Two kings in the center. The symmetry is fleeting.']
+]
+function portrait(name) {
+  return `<span class="portrait" data-agent="${name}" aria-hidden="true"><img src="assets/agents/${name.toLowerCase()}-portrait.svg" alt=""></span>`
+}
+function roster(id,profile) {
+  const [name,elo,description]=profile
+  const cards=profiles.map(([n,r])=>'<a class="profile" href="#'+id+'/'+n+'" '+(name===n?'aria-current="true"':'')+'>'+
+    portrait(n)+(n===name?icon('tick','chosen'):'')+'<b>'+n+'</b><small>'+r+' Elo</small></a>').join('')
+  const figure=`<img class="profile-art" src="assets/agents/${name.toLowerCase()}-body.svg" alt="${name} in full costume">`
+  const info=group(label('Agent profile')+figure+'<div class="inline">'+title(name,'<span class="mono">Target Elo '+elo+'</span>')+'</div><p>'+description+'</p>')
+  const play = id==='offline' ? '<h3 class="inline">'+icon('offline')+'Play unavailable</h3><p>All 12 profiles are available offline.</p>' :
+    '<h3>Play available</h3>'+link('Start game','playing/'+name,true,'arrow')+(id==='resume'?link('Resume game with '+saved.split('/')[1],saved):'')
+  return ['<div class="roster">'+cards+'</div>',info+group(play)]
+}
+function game(id,profile,prefs) {
+  const [name,elo,,comment]=profile
+  const retry=id==='retry', pending=id==='thinking'
+  const status=retry ? title('Turn interrupted','Your position is saved. Retrying sends a new request and may incur another charge.','error')+link('Retry','thinking/'+name,true,'reset') :
+    pending ? title(name+' is thinking','You can switch modes while the turn finishes.') : title('Your turn','You play White.')
+  const heading='<div class="inline">'+portrait(name)+'<div class="headline">'+label(name+' · '+elo+' Elo')+'</div></div>'
+  const complete='<small class="inline">'+icon('tick','success')+'Complete</small>'
+  const tools=retry?'<p>Awaiting retry.</p>':row('Legal moves',complete)+row('Stockfish',pending?'<small class="inline">'+icon('loading','spinner')+'Running</small>':complete)
+  return group(heading+status)+group(toggle('<strong>Agent commentary</strong>','commentary',prefs.commentary)+
+    (prefs.commentary?'<blockquote>“'+comment+'”</blockquote>':'')+
+    toggle('<strong>Tool activity</strong>','activity',prefs.activity)+(prefs.activity?tools:''))+
+    options(prefs,pending)+link('Browse roster','resume/'+name,false,'back')
+}
+function specimens() {
+  const faces='KQRBNP'
+  const labels=[...faces].map(c=>'<span>'+pieces[c.toLowerCase()].replace(/^./,s=>s.toUpperCase())+'</span>').join('')
+  const grid = (side,withBadges=false) => '<div class="samples">'+(withBadges?'':labels)+
+    ['','dark'].map(shade=>[...side].map((c,i)=>'<div class="square '+shade+'">'+piece(c)+
+    (withBadges?badge(Object.keys(quality)[i]):'')+'</div>').join('')).join('')+'</div>'
+  const sheet= '<div class="specimen">'+label('White')+grid(faces)+label('Black')+grid(faces.toLowerCase())+
+    label('Move quality')+grid('pNbKrQ', true)+'</div>'
+  const legend=group('<h3>Move quality</h3><div class="quality">'+Object.keys(quality).map(q=>'<span class="inline">'+badge(q)+q+'</span>').join('')+'</div>')
+  return [sheet,group(label('Design review')+title('Chess pieces','Twelve original SVGs on both board colors.'))+legend+
+    group('<h3>Application icon</h3><img src="assets/icon.svg" alt="Chesscape application icon" width="64" height="64">')]
+}
+function render() {
+  const [key,who]=location.hash.slice(1).split('/')
+  const [id,mode]=scenes.find(([v])=>v===key)||scenes[0]
+  const profile=profiles.find(([name])=>name===who)||profiles[5]
+  const prefs=settings[mode]
+  if(prefs) modes[mode]=id+(mode==='Agents' && who===profile[0]?'/'+who:'')
+  picker.value=id
+  document.querySelector('h1').textContent=mode
+  document.querySelector('nav').innerHTML=Object.entries(modes).map(([name,href],i)=>
+    '<a href="#'+href+'" '+(mode===name?'aria-current="page"':'')+'>'+icon(['board','eye','puzzle','agent'][i])+name+'</a>').join('')
+  let left, panel
+  if(id==='pieces') [left,panel]=specimens()
+  else if(['offline','available','resume'].includes(id)) [left,panel]=roster(id,profile)
+  else {
+    left=board(id,mode,prefs)
+    if(mode==='Open Board') panel=openBoard(id,prefs)
+    if(mode==='Vision') panel=vision(id,prefs)
+    if(mode==='Puzzles') panel=puzzle(id,prefs)
+    if(mode==='Agents') {
+      saved=id+'/'+profile[0]
+      panel=game(id,profile,prefs)
+    }
+  }
+  if(!['offline','pieces'].includes(id)) panel+='<button class="quiet">'+icon('clear')+'Clear saved activity</button>'
+  const layout=document.querySelector('.layout')
+  layout.innerHTML=left+'<aside class="panel">'+panel+'</aside>'
+  const difficulty=document.getElementById('difficulty')
+  if(difficulty) {
+    difficulty.value=prefs.rating||'1100'
+    difficulty.onchange=()=>prefs.rating=difficulty.value
+  }
+  layout.onclick = event => {
+    const control=event.target.closest('button')
+    if(!control) return
+    const {toggle,to,orientation,restart}=control.dataset
+    if(to) { location.hash=to; return }
+    if(toggle) prefs[toggle]=!prefs[toggle]
+    else if(orientation) prefs.orientation=orientation
+    else if(restart!==undefined) {
+      prefs.current=prefs.orientation==='Random'?'Black':prefs.orientation
+      location.hash='vision'
+    } else return
+    render()
+    if(toggle||orientation) layout.querySelector(toggle?'[data-toggle="'+toggle+'"]':'[data-orientation="'+orientation+'"]').focus({preventScroll:true})
+  }
+}
+window.onhashchange=()=>{render();window.scrollTo(0,0)}
+render()
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Local environments and credentials
+/.venv/
+/.aws/
+/.codex/
+/.agents/
+.env
+.env.*
+*.env
+.npmrc
+.netrc
+*.pem
+*.key
+
+# Local validation evidence and generated files
+/.scratch/runs/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.npm/

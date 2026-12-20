@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Agents · Chesscape design</title>
+<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box}
+body{background:var(--background);color:var(--text);font:16px/1.5 var(--font-interface);margin:0}
+.shell{max-width:1360px;margin:auto;padding:0 clamp(16px,4vw,64px) 56px}
+header,header nav,.top,.files,.specs{display:flex;align-items:center}
+header{min-height:72px;justify-content:space-between;border-bottom:1px solid var(--border)}
+header img{width:145px;display:block}header nav{gap:24px}
+a{color:inherit;text-underline-offset:4px}a:hover{color:var(--accent)}:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+header a, .files a,.top a{font-size:.86rem;color:var(--text-muted)}header a{text-decoration:none}header [aria-current]{color:var(--accent)}
+.top{justify-content:space-between;gap:12px;margin:34px 0 24px}h1,h2,h3,p,figure,blockquote,dl,dd{margin:0}h1{font-size:clamp(2.25rem,4vw,3.5rem);line-height:1.1;letter-spacing:-.055em}
+.workspace{display:grid;grid-template-columns:minmax(228px,25%) 1fr;gap:clamp(20px,3vw,44px);align-items:start}
+.roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.roster a{border:1px solid var(--border);background:var(--panel);position:relative;display:flex;align-items:center;gap:8px;text-decoration:none;padding:8px;min-width:0}
+.roster a:hover{background:var(--surface)}.roster a[aria-current]{border-color:var(--accent);background:#2b2922}.roster a[aria-current] strong{color:var(--accent)}
+.roster img{width:36px;height:36px;align-self:end}.roster strong,.roster small{display:block}.roster small{font:500 10px var(--font-notation);color:var(--text-muted)}.roster strong{font-size:.94rem}
+img.sprite{image-rendering:pixelated}
+article{border:1px solid var(--border);background:var(--panel)}article[hidden]{display:none}
+.feature{display:grid;grid-template-columns:minmax(210px,42%) 1fr}
+.illustration{background:radial-gradient(ellipse at 50% 69%,#424141 0%,#2b2b2b 49%,#252525 85%);position:relative;display:grid;min-height:330px;place-items:center;isolation:isolate;overflow:hidden}
+.illustration:after{content:"";position:absolute;background:#161616;border-radius:50%;width:118px;height:9px;top:calc(50% + 118px);z-index:-1;opacity:.72}
+.illustration img{display:block;height:270px;width:180px}
+.intro{align-self:center;padding:clamp(20px,2.6vw,40px)}h2{font-size:clamp(2.6rem,5vw,4.5rem);line-height:1;letter-spacing:-.06em;margin:8px 0 16px}
+.rating,dt,.term{font:500 .69rem/1.4 var(--font-notation);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.rating{color:var(--accent)}.about{font-size:1.08rem;line-height:1.45}
+blockquote{margin-top:19px;font-size:1rem;color:var(--text-muted)}.details{padding:clamp(18px,2.4vw,34px);display:grid;grid-template-columns:1fr 1fr;gap:24px 30px}
+dd{margin-top:5px}h3{font-size:1.08rem;letter-spacing:-.025em}
+.comments{grid-column:1/-1}.comments ul{padding:0;list-style:none;margin:12px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:14px}.comments li{padding-left:12px;border-left:2px solid var(--border)}
+.files{gap:18px;margin-top:18px}.files a{color:var(--text-muted)}.files,.specs{flex-wrap:wrap}
+@media(max-width:1120px) and (min-width:721px){.roster a{flex-direction:column;align-items:start}.roster img{align-self:start;width:40px;height:40px}.roster a span{display:flex;gap:8px;align-items:baseline}}
+@media(min-width:721px) and (max-width:850px){.roster a span{flex-direction:column;align-items:start;gap:0}}
+@media(max-width:850px){.workspace{grid-template-columns:192px 1fr;gap:16px}.feature{grid-template-columns:minmax(150px,36%) 1fr}.illustration img{width:150px;height:225px}.illustration:after{top:calc(50% + 98px)}.intro{padding:18px}}
+@media(max-width:720px){.shell{padding-bottom:32px}header{min-height:61px}header img{width:111px}header nav{gap:12px}header a{font-size:.78rem}.top{margin:22px 0 16px}.workspace{display:block}.roster{grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:16px}.roster a{flex-direction:column;gap:2px;padding:6px 2px;align-items:center}.roster img{align-self:center}.roster strong{font-size:.72rem}.roster small{display:none}.feature{grid-template-columns:38% 1fr}.illustration{min-height:224px}.illustration img{max-width:100%;object-fit:contain}.intro{padding:14px}.about{font-size:.94rem}blockquote{font-size:.88rem;margin-top:10px}h2{margin:4px 0 10px}.details{gap:18px;font-size:.94rem}.comments ul{grid-template-columns:1fr}.files{gap:12px}}
+@media(max-width:430px){header nav{gap:8px}header nav a{font-size:.72rem}.shell{padding-left:12px;padding-right:12px}.top a{font-size:.76rem}.details{grid-template-columns:1fr}.illustration:after{width:69px;top:calc(50% + 83px)}.roster img{width:32px;height:32px}}
+</style></head><body><div class="shell"><header><img src="assets/logo.svg" alt="Chesscape"><nav aria-label="Design references"><a href="identity.html">Identity</a><a href="mockups.html">Mockups</a><a href="agents.html" aria-current="page">Agents</a></nav></header>
+<main><div class="top"><h1>Agents</h1><a href="assets/agents/profiles.json">Profiles JSON</a></div><div class="workspace"><nav class="roster" aria-label="Choose an Agent">
+<a href="#pip"><img class="sprite" src="assets/agents/pip-portrait.svg" alt=""><span><strong>Pip</strong><small>800</small></span></a>
+<a href="#patch"><img class="sprite" src="assets/agents/patch-portrait.svg" alt=""><span><strong>Patch</strong><small>950</small></span></a>
+<a href="#kite"><img class="sprite" src="assets/agents/kite-portrait.svg" alt=""><span><strong>Kite</strong><small>1100</small></span></a>
+<a href="#mica"><img class="sprite" src="assets/agents/mica-portrait.svg" alt=""><span><strong>Mica</strong><small>1250</small></span></a>
+<a href="#rivet"><img class="sprite" src="assets/agents/rivet-portrait.svg" alt=""><span><strong>Rivet</strong><small>1400</small></span></a>
+<a href="#juno"><img class="sprite" src="assets/agents/juno-portrait.svg" alt=""><span><strong>Juno</strong><small>1550</small></span></a>
+<a href="#flint"><img class="sprite" src="assets/agents/flint-portrait.svg" alt=""><span><strong>Flint</strong><small>1700</small></span></a>
+<a href="#nyx"><img class="sprite" src="assets/agents/nyx-portrait.svg" alt=""><span><strong>Nyx</strong><small>1850</small></span></a>
+<a href="#sable"><img class="sprite" src="assets/agents/sable-portrait.svg" alt=""><span><strong>Sable</strong><small>2000</small></span></a>
+<a href="#cipher"><img class="sprite" src="assets/agents/cipher-portrait.svg" alt=""><span><strong>Cipher</strong><small>2150</small></span></a>
+<a href="#vesper"><img class="sprite" src="assets/agents/vesper-portrait.svg" alt=""><span><strong>Vesper</strong><small>2300</small></span></a>
+<a href="#axiom"><img class="sprite" src="assets/agents/axiom-portrait.svg" alt=""><span><strong>Axiom</strong><small>2400</small></span></a>
+</nav><div class="profiles">
+<article data-id="pip" aria-labelledby="name-pip">
+<div class="feature"><figure class="illustration"><img class="sprite" src="assets/agents/pip-body.svg" alt="Oversized moss-green utility jacket, round glasses and a shock of copper hair."></figure>
+<div class="intro"><p class="rating">Target Elo 800</p><h2 id="name-pip">Pip</h2><p class="about">Pip rushes pieces into the attack and often overlooks the reply.</p><blockquote>“Whoa, I get the first swing?”</blockquote></div></div>
+<div class="details"><dl><dt>Personality</dt><dd>Enthusiastic and impulsive. Pip falls in love with a threat the instant it appears.</dd></dl>
+<dl><dt>Voice</dt><dd>Quick bursts and delighted exclamations. Owns up to a surprise in the first person.</dd></dl>
+<dl><dt>Preferred tactics</dt><dd>Early checks and direct two-piece attacks near the king.</dd></dl>
+<dl><dt>Strategy</dt><dd>Develops the piece closest to the action, even twice in a row.</dd></dl>
+<dl><dt>Common mistake</dt><dd>Fixates on an attack and leaves a piece undefended.</dd></dl>
+<dl><dt>Appearance</dt><dd>Oversized moss-green utility jacket, round glasses and a shock of copper hair.</dd></dl>
+<section class="comments"><h3>Position observations</h3><ul><li>“Your knight hit my queen. I was still staring at your king!”</li><li>“Hey, my bishop finally got out from behind that pawn!”</li></ul></section></div></article>
+<article data-id="patch" aria-labelledby="name-patch">
+<div class="feature"><figure class="illustration"><img class="sprite" src="assets/agents/patch-body.svg" alt="Backwards rose cap, patched workwear and a jointed mechanical arm."></figure>
+<div class="intro"><p class="rating">Target Elo 950</p><h2 id="name-patch">Patch</h2><p class="about">Patch tries unusual piece placements and treats sacrifices as experiments.</p><blockquote>“Got a spare pawn? I have an experiment.”</blockquote></div></div>
+<div class="details"><dl><dt>Personality</dt><dd>Curious and inventive. A strange position feels like an invitation to take something apart.</dd></dl>
+<dl><dt>Voice</dt><dd>Questions, workshop language and small discoveries spoken aloud.</dd></dl>
+<dl><dt>Preferred tactics</dt><dd>Pawn offers that open files and surprise discoveries by a bishop.</dd></dl>
+<dl><dt>Strategy</dt><dd>Trades familiar development for an unusual imbalance.</dd></dl>
+<dl><dt>Common mistake</dt><dd>Pays a piece for an attack that runs out of useful checks.</dd></dl>
+<dl><dt>Appearance</dt><dd>Backwards rose cap, patched workwear and a jointed mechanical arm.</dd></dl>
+<section class="comments"><h3>Position observations</h3><ul><li>“One pawn bought an open file. Let’s see what that was worth.”</li><li>“Huh. My rook left the long diagonal and the bishop behind it suddenly works.”</li></ul></section></div></article>
+<article data-id="kite" aria-labelledby="name-kite">
+<div class="feature"><figure class="illustration"><img class="sprite" src="assets/agents/kite-body.svg" alt="Brass-rimmed aviator goggles, a lightweight blue jacket and a streaming gold scarf."></figure>
+<div class="intro"><p class="rating">Target Elo 1100</p><h2 id="name-kite">Kite</h2><p class="about">Kite develops rapidly, claims space and sometimes pushes beyond support.</p><blockquote>“Clear skies over the center. Ready?”</blockquote></div></div>
+<div class="details"><dl><dt>Personality</dt><dd>Adventurous and optimistic. An open diagonal feels like room to breathe.</dd></dl>
+<dl><dt>Voice</dt><dd>Bright, expansive phrases about space and motion.</dd></dl>
+<dl><dt>Preferred tactics</dt><dd>Bishop checks and quick attacks with newly developed knights.</dd></dl>
+<dl><dt>Strategy</dt><dd>Mobilizes the minor pieces early and seeks open positions.</dd></dl>
+<dl><dt>Common mistake</dt><dd>Advances a piece so far that the rest of the army cannot support it.</dd></dl>
+<dl><dt>Appearance</dt><dd>Brass-rimmed aviator goggles, a lightweight blue jacket and a streaming gold scarf.</dd></dl>
+<section class="comments"><h3>Position observations</h3><ul><li>“Both bishops are out already. Look at all that open sky!”</li><li>“My knight reached the sixth rank. The rest of my pieces are a long way back.”</li></ul></section></div></article>
+<article data-id="mica" aria-labelledby="name-mica">
+<div class="feature"><figure class="illustration"><img class="sprite" src="assets/agents/mica-body.svg" alt="Short silver hair, angular glasses and a loose slate-blue sweater."></figure>
+<div class="intro"><p class="rating">Target Elo 1250</p><h2 id="name-mica">Mica</h2><p class="about">Mica safeguards the king, reinforces weaknesses and can miss a fleeting chance.</p><blockquote>“A quiet square for the king would be nice.”</blockquote></div></div>
+<div class="details"><dl><dt>Personality</dt><dd>Quiet and cautious. Mica notices the first gap in a pawn shelter.</dd></dl>
+<dl><dt>Voice</dt><dd>Short, measured statements. Expresses uncertainty sparingly and specifically.</dd></dl>
+<dl><dt>Preferred tactics</dt><dd>Defensive interpositions and exchanges of attacking pieces.</dd></dl>
+<dl><dt>Strategy</dt><dd>Castles early and keeps a second defender near the king.</dd></dl>
+<dl><dt>Common mistake</dt><dd>Spends a tempo on insurance while a tactical opportunity disappears.</dd></dl>
+<dl><dt>Appearance</dt><dd>Short silver hair, angular glasses and a loose slate-blue sweater.</dd></dl>
+<section class="comments"><h3>Position observations</h3><ul><li>“The queens are off. That open file beside my king feels less worrying.”</li><li>“I moved the bishop back. At least the knight on f3 has cover again.”</li></ul></section></div></article>
+<article data-id="rivet" aria-labelledby="name-rivet">
+<div class="feature"><figure class="illustration"><img class="sprite" src="assets/agents/rivet-body.svg" alt="Stocky mechanic with rolled sleeves, working overalls and heavy utility boots."></figure>
+<div class="intro"><p class="rating">Target Elo 1400</p><h2 id="name-rivet">Rivet</h2><p class="about">Rivet counts material carefully and likes simple, favorable exchanges.</p><blockquote>“Everything accounted for? Good. Let’s get to work.”</blockquote></div></div>
+<div class="details"><dl><dt>Personality</dt><dd>Practical and good-humored. Every piece has a job, and Rivet keeps inventory.</dd></dl>
+<dl><dt>Voice</dt><dd>Plainspoken appraisals with a dry workshop aside.</dd></dl>
+<dl><dt>Preferred tactics</dt><dd>Removing a defender and trading down after a material gain.</dd></dl>
+<dl><dt>Strategy</dt><dd>Simplifies toward endings with an extra pawn or the better rook.</dd></dl>
+<dl><dt>Common mistake</dt><dd>Takes fair-looking trades that leave a bad bishop or an inactive rook.</dd></dl>
+<dl><dt>Appearance</dt><dd>Stocky mechanic with rolled sleeves, working overalls and heavy utility boots.</dd></dl>
+<section class="comments"><h3>Position observations</h3><ul><li>“Two rooks traded and I’m still a pawn up. The books balance.”</li><li>“Well, that bishop swap left me with two c-pawns. Bit of extra assembly there.”</li></ul></section></div></article>
+<article data-id="juno" aria-labelledby="name-juno">
+<div class="feature"><figure class="illustration"><img class="sprite" src="assets/agents/juno-body.svg" alt="Swept asymmetrical haircut and a fitted burgundy tactical jacket with a diagonal zip."></figure>
+<div class="intro"><p class="rating">Target Elo 1550</p><h2 id="name-juno">Juno</h2><p class="about">Juno presses for forks, pins and combinations that force a concession.</p><blockquote>“Let’s see who spots the loose piece first.”</blockquote></div></div>
+<div class="details"><dl><dt>Personality</dt><dd>Competitive and confident. Respects an opponent who keeps a threat alive.</dd></dl>
+<dl><dt>Voice</dt><dd>Crisp challenges and direct acknowledgment of sharp play.</dd></dl>
+<dl><dt>Preferred tactics</dt><dd>Knight forks, absolute pins and combinations against loose pieces.</dd></dl>
+<dl><dt>Strategy</dt><dd>Coordinates pieces around a tactical target and welcomes complications.</dd></dl>
+<dl><dt>Common mistake</dt><dd>Pushes a promising combination one forcing move too far.</dd></dl>
+<dl><dt>Appearance</dt><dd>Swept asymmetrical haircut and a fitted burgundy tactical jacket with a diagonal zip.</dd></dl>
+<section class="comments"><h3>Position observations</h3><ul><li>“King and rook in one knight check. That square was worth fighting for.”</li><li>“You broke the pin with tempo. Nicely timed.”</li></ul></section></div></article>
+<article data-id="flint" aria-labelledby="name-flint">
+<div class="feature"><figure class="illustration"><img class="sprite" src="assets/agents/flint-body.svg" alt="Broad shoulders, shaved head and a long charcoal military-style coat."></figure>
+<div class="intro"><p class="rating">Target Elo 1700</p><h2 id="name-flint">Flint</h2><p class="about">Flint offers material to keep the initiative and drive pieces at the king.</p><blockquote>“You can count the pawns. I’ll count the tempi.”</blockquote></div></div>
+<div class="details"><dl><dt>Personality</dt><dd>Bold and uncompromising. Flint accepts risk when the opponent must answer threats.</dd></dl>
+<dl><dt>Voice</dt><dd>Clipped declarations built around time, force and commitment.</dd></dl>
+<dl><dt>Preferred tactics</dt><dd>Exchange sacrifices, line-opening pawn breaks and forcing checks.</dd></dl>
+<dl><dt>Strategy</dt><dd>Keeps heavy pieces active and denies the defender a quiet turn.</dd></dl>
+<dl><dt>Common mistake</dt><dd>Overestimates an attack after the opponent consolidates.</dd></dl>
+<dl><dt>Appearance</dt><dd>Broad shoulders, shaved head and a long charcoal military-style coat.</dd></dl>
+<section class="comments"><h3>Position observations</h3><ul><li>“A pawn down. An open h-file. I paid for access.”</li><li>“Your queen trade took the fire out of my attack.”</li></ul></section></div></article>
+<article data-id="nyx" aria-labelledby="name-nyx">
+<div class="feature"><figure class="illustration"><img class="sprite" src="assets/agents/nyx-body.svg" alt="Violet hooded coat, high collar and a narrow illuminated mint visor."></figure>
+<div class="intro"><p class="rating">Target Elo 1850</p><h2 id="name-nyx">Nyx</h2><p class="about">Nyx encourages opponents to commit, then strikes at what they leave behind.</p><blockquote>“Go ahead. That space looks inviting.”</blockquote></div></div>
+<div class="details"><dl><dt>Personality</dt><dd>Witty and elusive. Nyx enjoys giving the other side just enough room to overreach.</dd></dl>
+<dl><dt>Voice</dt><dd>Dry understatement. A pointed detail gives each joke its bite.</dd></dl>
+<dl><dt>Preferred tactics</dt><dd>Counterchecks, intermediate moves and undermining an advanced pawn chain.</dd></dl>
+<dl><dt>Strategy</dt><dd>Yields space while keeping pieces poised for a counterattack.</dd></dl>
+<dl><dt>Common mistake</dt><dd>Waits for a commitment until the cramped position becomes permanent.</dd></dl>
+<dl><dt>Appearance</dt><dd>Violet hooded coat, high collar and a narrow illuminated mint visor.</dd></dl>
+<section class="comments"><h3>Position observations</h3><ul><li>“Your pawns made it all the way to my doorstep. Who’s watching yours?”</li><li>“An unexpected check in the middle of our trades. So much for taking turns.”</li></ul></section></div></article>
+<article data-id="sable" aria-labelledby="name-sable">
+<div class="feature"><figure class="illustration"><img class="sprite" src="assets/agents/sable-body.svg" alt="Immaculate dark suit, slicked-back hair and metallic gloves."></figure>
+<div class="intro"><p class="rating">Target Elo 2000</p><h2 id="name-sable">Sable</h2><p class="about">Sable accumulates small positional advantages and puts weak pawns under lasting pressure.</p><blockquote>“We have time. The pawns will remember.”</blockquote></div></div>
+<div class="details"><dl><dt>Personality</dt><dd>Reserved and disciplined. Treats every pawn exchange as a lasting decision.</dd></dl>
+<dl><dt>Voice</dt><dd>Economical, precise sentences. Names the weakness and leaves it there.</dd></dl>
+<dl><dt>Preferred tactics</dt><dd>Blockades, rook invasions and exchanges that isolate a pawn.</dd></dl>
+<dl><dt>Strategy</dt><dd>Improves the least active piece before opening a second front.</dd></dl>
+<dl><dt>Common mistake</dt><dd>Prefers a durable edge even when a temporary initiative merits immediate action.</dd></dl>
+<dl><dt>Appearance</dt><dd>Immaculate dark suit, slicked-back hair and metallic gloves.</dd></dl>
+<section class="comments"><h3>Position observations</h3><ul><li>“The neighboring pawns have traded away. Your d-pawn stands alone.”</li><li>“Your rook has been tied to b7 since the file opened.”</li></ul></section></div></article>
+<article data-id="cipher" aria-labelledby="name-cipher">
+<div class="feature"><figure class="illustration"><img class="sprite" src="assets/agents/cipher-body.svg" alt="Geometric temple implant and an unadorned pale laboratory coat."></figure>
+<div class="intro"><p class="rating">Target Elo 2150</p><h2 id="name-cipher">Cipher</h2><p class="about">Cipher calculates forcing sequences and tracks how each exchange changes the defenders.</p><blockquote>“Initial position recorded. Your move.”</blockquote></div></div>
+<div class="details"><dl><dt>Personality</dt><dd>Methodical and analytical. Finds satisfaction in a detail that accounts for the whole sequence.</dd></dl>
+<dl><dt>Voice</dt><dd>Compact factual clauses. Counts defenders and identifies changed lines.</dd></dl>
+<dl><dt>Preferred tactics</dt><dd>Deflections, interference and intermediate checks during exchanges.</dd></dl>
+<dl><dt>Strategy</dt><dd>Seeks positions where concrete calculation resolves the tension.</dd></dl>
+<dl><dt>Common mistake</dt><dd>Can undervalue a quiet improvement when forcing moves dominate the position.</dd></dl>
+<dl><dt>Appearance</dt><dd>Geometric temple implant and an unadorned pale laboratory coat.</dd></dl>
+<section class="comments"><h3>Position observations</h3><ul><li>“The exchange removed both guards of e5. The pawn is now loose.”</li><li>“Your check interrupted the recapture. The material count changed by a rook.”</li></ul></section></div></article>
+<article data-id="vesper" aria-labelledby="name-vesper">
+<div class="feature"><figure class="illustration"><img class="sprite" src="assets/agents/vesper-body.svg" alt="Long white hair and a flowing plum overcoat with a geometric border."></figure>
+<div class="intro"><p class="rating">Target Elo 2300</p><h2 id="name-vesper">Vesper</h2><p class="about">Vesper patiently improves piece placement and converts small advantages in precise endgames.</p><blockquote>“A long game, if the position permits.”</blockquote></div></div>
+<div class="details"><dl><dt>Personality</dt><dd>Refined and patient. Notices a king’s route long before the board clears.</dd></dl>
+<dl><dt>Voice</dt><dd>Unhurried, graceful sentences grounded in a specific square or piece.</dd></dl>
+<dl><dt>Preferred tactics</dt><dd>Triangulation, opposition and creating an outside passed pawn.</dd></dl>
+<dl><dt>Strategy</dt><dd>Maneuvers toward endings where activity outweighs an immediate pawn gain.</dd></dl>
+<dl><dt>Common mistake</dt><dd>May prolong a slow improvement while the opponent gains counterplay on the other wing.</dd></dl>
+<dl><dt>Appearance</dt><dd>Long white hair and a flowing plum overcoat with a geometric border.</dd></dl>
+<section class="comments"><h3>Position observations</h3><ul><li>“The last pair of rooks has gone. Our kings now have quite different journeys to the center.”</li><li>“Your a-pawn has drawn my king a long way from the kingside.”</li></ul></section></div></article>
+<article data-id="axiom" aria-labelledby="name-axiom">
+<div class="feature"><figure class="illustration"><img class="sprite" src="assets/agents/axiom-body.svg" alt="Tall humanoid android, angular porcelain face and precisely cut black attire."></figure>
+<div class="intro"><p class="rating">Target Elo 2400</p><h2 id="name-axiom">Axiom</h2><p class="about">Axiom changes plans as the position demands, balancing concrete tactics with long-term structure.</p><blockquote>“The first move changes what matters.”</blockquote></div></div>
+<div class="details"><dl><dt>Personality</dt><dd>Calm and enigmatic. Axiom gives neither attack nor defense independent value.</dd></dl>
+<dl><dt>Voice</dt><dd>Spare, even-toned observations. Pairs two concrete facts and lets the connection emerge.</dd></dl>
+<dl><dt>Preferred tactics</dt><dd>Prophylactic exchanges, tactical transitions and precise changes of tempo.</dd></dl>
+<dl><dt>Strategy</dt><dd>Reassesses king safety, activity and structure after each irreversible change.</dd></dl>
+<dl><dt>Common mistake</dt><dd>Can favor a small stable advantage over an unclear but more ambitious continuation.</dd></dl>
+<dl><dt>Appearance</dt><dd>Tall humanoid android, angular porcelain face and precisely cut black attire.</dd></dl>
+<section class="comments"><h3>Position observations</h3><ul><li>“You returned the pawn. Your last undeveloped piece now owns the open file.”</li><li>“The center closed. The bishop that commanded it now guards a single pawn.”</li></ul></section></div></article>
+<div class="files" aria-label="Artwork files"><a id="portrait-file" href="assets/agents/pip-portrait.svg">Portrait SVG</a><a id="body-file" href="assets/agents/pip-body.svg">Full-body SVG</a></div>
+</div></div></main></div>
+<script>
+const links = Array.from(document.querySelectorAll('.roster a'));
+const profiles = Array.from(document.querySelectorAll('article[data-id]'));
+function showAgent() {
+  const selected = profiles.find(profile => profile.dataset.id === location.hash.slice(1)) || profiles[0];
+  const id = selected.dataset.id;
+  profiles.forEach(profile => { profile.hidden = profile !== selected; });
+  links.forEach(link => {
+    if (link.hash === '#' + id) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  });
+  document.getElementById('portrait-file').href = 'assets/agents/' + id + '-portrait.svg';
+  document.getElementById('body-file').href = 'assets/agents/' + id + '-body.svg';
+  document.title = selected.querySelector('h2').textContent + ' · Chesscape Agents';
+}
+addEventListener('hashchange', showAgent);
+showAgent();
+</script></body></html>

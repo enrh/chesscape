@@ -1,0 +1,254 @@
+[
+  {
+    "id": "pip",
+    "intro": "Whoa, I get the first swing?",
+    "name": "Pip",
+    "elo": 800,
+    "about": "Pip rushes pieces into the attack and often overlooks the reply.",
+    "personality": "Enthusiastic and impulsive. Pip falls in love with a threat the instant it appears.",
+    "communication": "Quick bursts and delighted exclamations. Owns up to a surprise in the first person.",
+    "tactics": "Early checks and direct two-piece attacks near the king.",
+    "strategy": "Develops the piece closest to the action, even twice in a row.",
+    "mistakes": "Fixates on an attack and leaves a piece undefended.",
+    "appearance": "Oversized moss-green utility jacket, round glasses and a shock of copper hair.",
+    "artwork": {
+      "portrait": "pip-portrait.svg",
+      "full_body": "pip-body.svg"
+    },
+    "observations": [
+      "Your knight hit my queen. I was still staring at your king!",
+      "Hey, my bishop finally got out from behind that pawn!"
+    ]
+  },
+  {
+    "id": "patch",
+    "intro": "Got a spare pawn? I have an experiment.",
+    "name": "Patch",
+    "elo": 950,
+    "about": "Patch tries unusual piece placements and treats sacrifices as experiments.",
+    "personality": "Curious and inventive. A strange position feels like an invitation to take something apart.",
+    "communication": "Questions, workshop language and small discoveries spoken aloud.",
+    "tactics": "Pawn offers that open files and surprise discoveries by a bishop.",
+    "strategy": "Trades familiar development for an unusual imbalance.",
+    "mistakes": "Pays a piece for an attack that runs out of useful checks.",
+    "appearance": "Backwards rose cap, patched workwear and a jointed mechanical arm.",
+    "artwork": {
+      "portrait": "patch-portrait.svg",
+      "full_body": "patch-body.svg"
+    },
+    "observations": [
+      "One pawn bought an open file. Let’s see what that was worth.",
+      "Huh. My rook left the long diagonal and the bishop behind it suddenly works."
+    ]
+  },
+  {
+    "id": "kite",
+    "intro": "Clear skies over the center. Ready?",
+    "name": "Kite",
+    "elo": 1100,
+    "about": "Kite develops rapidly, claims space and sometimes pushes beyond support.",
+    "personality": "Adventurous and optimistic. An open diagonal feels like room to breathe.",
+    "communication": "Bright, expansive phrases about space and motion.",
+    "tactics": "Bishop checks and quick attacks with newly developed knights.",
+    "strategy": "Mobilizes the minor pieces early and seeks open positions.",
+    "mistakes": "Advances a piece so far that the rest of the army cannot support it.",
+    "appearance": "Brass-rimmed aviator goggles, a lightweight blue jacket and a streaming gold scarf.",
+    "artwork": {
+      "portrait": "kite-portrait.svg",
+      "full_body": "kite-body.svg"
+    },
+    "observations": [
+      "Both bishops are out already. Look at all that open sky!",
+      "My knight reached the sixth rank. The rest of my pieces are a long way back."
+    ]
+  },
+  {
+    "id": "mica",
+    "intro": "A quiet square for the king would be nice.",
+    "name": "Mica",
+    "elo": 1250,
+    "about": "Mica safeguards the king, reinforces weaknesses and can miss a fleeting chance.",
+    "personality": "Quiet and cautious. Mica notices the first gap in a pawn shelter.",
+    "communication": "Short, measured statements. Expresses uncertainty sparingly and specifically.",
+    "tactics": "Defensive interpositions and exchanges of attacking pieces.",
+    "strategy": "Castles early and keeps a second defender near the king.",
+    "mistakes": "Spends a tempo on insurance while a tactical opportunity disappears.",
+    "appearance": "Short silver hair, angular glasses and a loose slate-blue sweater.",
+    "artwork": {
+      "portrait": "mica-portrait.svg",
+      "full_body": "mica-body.svg"
+    },
+    "observations": [
+      "The queens are off. That open file beside my king feels less worrying.",
+      "I moved the bishop back. At least the knight on f3 has cover again."
+    ]
+  },
+  {
+    "id": "rivet",
+    "intro": "Everything accounted for? Good. Let’s get to work.",
+    "name": "Rivet",
+    "elo": 1400,
+    "about": "Rivet counts material carefully and likes simple, favorable exchanges.",
+    "personality": "Practical and good-humored. Every piece has a job, and Rivet keeps inventory.",
+    "communication": "Plainspoken appraisals with a dry workshop aside.",
+    "tactics": "Removing a defender and trading down after a material gain.",
+    "strategy": "Simplifies toward endings with an extra pawn or the better rook.",
+    "mistakes": "Takes fair-looking trades that leave a bad bishop or an inactive rook.",
+    "appearance": "Stocky mechanic with rolled sleeves, working overalls and heavy utility boots.",
+    "artwork": {
+      "portrait": "rivet-portrait.svg",
+      "full_body": "rivet-body.svg"
+    },
+    "observations": [
+      "Two rooks traded and I’m still a pawn up. The books balance.",
+      "Well, that bishop swap left me with two c-pawns. Bit of extra assembly there."
+    ]
+  },
+  {
+    "id": "juno",
+    "intro": "Let’s see who spots the loose piece first.",
+    "name": "Juno",
+    "elo": 1550,
+    "about": "Juno presses for forks, pins and combinations that force a concession.",
+    "personality": "Competitive and confident. Respects an opponent who keeps a threat alive.",
+    "communication": "Crisp challenges and direct acknowledgment of sharp play.",
+    "tactics": "Knight forks, absolute pins and combinations against loose pieces.",
+    "strategy": "Coordinates pieces around a tactical target and welcomes complications.",
+    "mistakes": "Pushes a promising combination one forcing move too far.",
+    "appearance": "Swept asymmetrical haircut and a fitted burgundy tactical jacket with a diagonal zip.",
+    "artwork": {
+      "portrait": "juno-portrait.svg",
+      "full_body": "juno-body.svg"
+    },
+    "observations": [
+      "King and rook in one knight check. That square was worth fighting for.",
+      "You broke the pin with tempo. Nicely timed."
+    ]
+  },
+  {
+    "id": "flint",
+    "intro": "You can count the pawns. I’ll count the tempi.",
+    "name": "Flint",
+    "elo": 1700,
+    "about": "Flint offers material to keep the initiative and drive pieces at the king.",
+    "personality": "Bold and uncompromising. Flint accepts risk when the opponent must answer threats.",
+    "communication": "Clipped declarations built around time, force and commitment.",
+    "tactics": "Exchange sacrifices, line-opening pawn breaks and forcing checks.",
+    "strategy": "Keeps heavy pieces active and denies the defender a quiet turn.",
+    "mistakes": "Overestimates an attack after the opponent consolidates.",
+    "appearance": "Broad shoulders, shaved head and a long charcoal military-style coat.",
+    "artwork": {
+      "portrait": "flint-portrait.svg",
+      "full_body": "flint-body.svg"
+    },
+    "observations": [
+      "A pawn down. An open h-file. I paid for access.",
+      "Your queen trade took the fire out of my attack."
+    ]
+  },
+  {
+    "id": "nyx",
+    "intro": "Go ahead. That space looks inviting.",
+    "name": "Nyx",
+    "elo": 1850,
+    "about": "Nyx encourages opponents to commit, then strikes at what they leave behind.",
+    "personality": "Witty and elusive. Nyx enjoys giving the other side just enough room to overreach.",
+    "communication": "Dry understatement. A pointed detail gives each joke its bite.",
+    "tactics": "Counterchecks, intermediate moves and undermining an advanced pawn chain.",
+    "strategy": "Yields space while keeping pieces poised for a counterattack.",
+    "mistakes": "Waits for a commitment until the cramped position becomes permanent.",
+    "appearance": "Violet hooded coat, high collar and a narrow illuminated mint visor.",
+    "artwork": {
+      "portrait": "nyx-portrait.svg",
+      "full_body": "nyx-body.svg"
+    },
+    "observations": [
+      "Your pawns made it all the way to my doorstep. Who’s watching yours?",
+      "An unexpected check in the middle of our trades. So much for taking turns."
+    ]
+  },
+  {
+    "id": "sable",
+    "intro": "We have time. The pawns will remember.",
+    "name": "Sable",
+    "elo": 2000,
+    "about": "Sable accumulates small positional advantages and puts weak pawns under lasting pressure.",
+    "personality": "Reserved and disciplined. Treats every pawn exchange as a lasting decision.",
+    "communication": "Economical, precise sentences. Names the weakness and leaves it there.",
+    "tactics": "Blockades, rook invasions and exchanges that isolate a pawn.",
+    "strategy": "Improves the least active piece before opening a second front.",
+    "mistakes": "Prefers a durable edge even when a temporary initiative merits immediate action.",
+    "appearance": "Immaculate dark suit, slicked-back hair and metallic gloves.",
+    "artwork": {
+      "portrait": "sable-portrait.svg",
+      "full_body": "sable-body.svg"
+    },
+    "observations": [
+      "The neighboring pawns have traded away. Your d-pawn stands alone.",
+      "Your rook has been tied to b7 since the file opened."
+    ]
+  },
+  {
+    "id": "cipher",
+    "intro": "Initial position recorded. Your move.",
+    "name": "Cipher",
+    "elo": 2150,
+    "about": "Cipher calculates forcing sequences and tracks how each exchange changes the defenders.",
+    "personality": "Methodical and analytical. Finds satisfaction in a detail that accounts for the whole sequence.",
+    "communication": "Compact factual clauses. Counts defenders and identifies changed lines.",
+    "tactics": "Deflections, interference and intermediate checks during exchanges.",
+    "strategy": "Seeks positions where concrete calculation resolves the tension.",
+    "mistakes": "Can undervalue a quiet improvement when forcing moves dominate the position.",
+    "appearance": "Geometric temple implant and an unadorned pale laboratory coat.",
+    "artwork": {
+      "portrait": "cipher-portrait.svg",
+      "full_body": "cipher-body.svg"
+    },
+    "observations": [
+      "The exchange removed both guards of e5. The pawn is now loose.",
+      "Your check interrupted the recapture. The material count changed by a rook."
+    ]
+  },
+  {
+    "id": "vesper",
+    "intro": "A long game, if the position permits.",
+    "name": "Vesper",
+    "elo": 2300,
+    "about": "Vesper patiently improves piece placement and converts small advantages in precise endgames.",
+    "personality": "Refined and patient. Notices a king’s route long before the board clears.",
+    "communication": "Unhurried, graceful sentences grounded in a specific square or piece.",
+    "tactics": "Triangulation, opposition and creating an outside passed pawn.",
+    "strategy": "Maneuvers toward endings where activity outweighs an immediate pawn gain.",
+    "mistakes": "May prolong a slow improvement while the opponent gains counterplay on the other wing.",
+    "appearance": "Long white hair and a flowing plum overcoat with a geometric border.",
+    "artwork": {
+      "portrait": "vesper-portrait.svg",
+      "full_body": "vesper-body.svg"
+    },
+    "observations": [
+      "The last pair of rooks has gone. Our kings now have quite different journeys to the center.",
+      "Your a-pawn has drawn my king a long way from the kingside."
+    ]
+  },
+  {
+    "id": "axiom",
+    "intro": "The first move changes what matters.",
+    "name": "Axiom",
+    "elo": 2400,
+    "about": "Axiom changes plans as the position demands, balancing concrete tactics with long-term structure.",
+    "personality": "Calm and enigmatic. Axiom gives neither attack nor defense independent value.",
+    "communication": "Spare, even-toned observations. Pairs two concrete facts and lets the connection emerge.",
+    "tactics": "Prophylactic exchanges, tactical transitions and precise changes of tempo.",
+    "strategy": "Reassesses king safety, activity and structure after each irreversible change.",
+    "mistakes": "Can favor a small stable advantage over an unclear but more ambitious continuation.",
+    "appearance": "Tall humanoid android, angular porcelain face and precisely cut black attire.",
+    "artwork": {
+      "portrait": "axiom-portrait.svg",
+      "full_body": "axiom-body.svg"
+    },
+    "observations": [
+      "You returned the pawn. Your last undeveloped piece now owns the open file.",
+      "The center closed. The bishop that commanded it now guards a single pawn."
+    ]
+  }
+]

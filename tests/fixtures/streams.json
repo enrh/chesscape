@@ -1,0 +1,412 @@
+{
+  "initialHistory": [
+    "e2e4"
+  ],
+  "chunksHex": {
+    "result": "7b226576656e74223a22726573756c74222c226d6f7665223a2265376535222c2261626f7574223a22546f756368c3a92e227d0a",
+    "json-prefix": "7b226576656e7422",
+    "through-first-utf8-byte": "3a22726573756c74222c226d6f7665223a2265376535222c2261626f7574223a22546f756368c3",
+    "result-tail": "a92e227d0a",
+    "stockfish-started": "7b226576656e74223a22746f6f6c222c22746f6f6c223a2273746f636b66697368222c22737461747573223a2273746172746564227d0a",
+    "stockfish-complete": "7b226576656e74223a22746f6f6c222c22746f6f6c223a2273746f636b66697368222c22737461747573223a22636f6d706c657465227d0a",
+    "legal_moves-started": "7b226576656e74223a22746f6f6c222c22746f6f6c223a226c6567616c5f6d6f766573222c22737461747573223a2273746172746564227d0a",
+    "legal_moves-complete": "7b226576656e74223a22746f6f6c222c22746f6f6c223a226c6567616c5f6d6f766573222c22737461747573223a22636f6d706c657465227d0a",
+    "partial": "7b226576656e74223a22726573756c74222c226d6f7665223a2265376535222c2261626f7574223a22546f756368c3a92e227d",
+    "bad-utf8": "7b226576656e74223a22726573756c74222c226d6f7665223a2265376535222c2261626f7574223a22546f756368ff2e227d0a",
+    "error": "7b226576656e74223a226572726f72222c2263617465676f7279223a22756e617661696c61626c65227d0a",
+    "extra": "7b226576656e74223a22726573756c74222c226d6f7665223a2265376535222c2261626f7574223a22546f756368c3a92e222c227472616365223a2270726976617465227d0a",
+    "illegal": "7b226576656e74223a22726573756c74222c226d6f7665223a2265376534222c2261626f7574223a22546f756368c3a92e227d0a",
+    "blank": "7b226576656e74223a22726573756c74222c226d6f7665223a2265376535222c2261626f7574223a2220227d0a",
+    "long": "7b226576656e74223a22726573756c74222c226d6f7665223a2265376535222c2261626f7574223a2261616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161227d0a",
+    "trailing": "20",
+    "wrong-type": "7b226576656e74223a22726573756c74222c226d6f7665223a5b2265376535225d2c2261626f7574223a22546f756368c3a92e227d0a"
+  },
+  "scenarios": [
+    {
+      "id": "zero-tools-split-utf8",
+      "steps": [
+        "json-prefix",
+        "through-first-utf8-byte",
+        "result-tail",
+        "EOF"
+      ],
+      "expected": {
+        "actions": [],
+        "state": "ready",
+        "history": [
+          "e2e4",
+          "e7e5"
+        ],
+        "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+        "posts": 1,
+        "observation": "Touché."
+      }
+    },
+    {
+      "id": "interleaving",
+      "steps": [
+        "legal_moves-started",
+        "stockfish-started",
+        "legal_moves-complete",
+        "stockfish-complete",
+        "result",
+        "EOF"
+      ],
+      "expected": {
+        "actions": [
+          "legal_moves-started",
+          "stockfish-started",
+          "legal_moves-complete",
+          "stockfish-complete"
+        ],
+        "state": "ready",
+        "history": [
+          "e2e4",
+          "e7e5"
+        ],
+        "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+        "posts": 1,
+        "observation": "Touché."
+      }
+    },
+    {
+      "id": "partial",
+      "steps": [
+        "partial",
+        "EOF"
+      ],
+      "expected": {
+        "actions": [],
+        "state": "interrupted",
+        "history": [
+          "e2e4"
+        ],
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "posts": 1,
+        "observation": null
+      }
+    },
+    {
+      "id": "bad-utf8",
+      "steps": [
+        "bad-utf8",
+        "EOF"
+      ],
+      "expected": {
+        "actions": [],
+        "state": "interrupted",
+        "history": [
+          "e2e4"
+        ],
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "posts": 1,
+        "observation": null
+      }
+    },
+    {
+      "id": "extra",
+      "steps": [
+        "extra",
+        "EOF"
+      ],
+      "expected": {
+        "actions": [],
+        "state": "interrupted",
+        "history": [
+          "e2e4"
+        ],
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "posts": 1,
+        "observation": null
+      }
+    },
+    {
+      "id": "illegal",
+      "steps": [
+        "illegal",
+        "EOF"
+      ],
+      "expected": {
+        "actions": [],
+        "state": "interrupted",
+        "history": [
+          "e2e4"
+        ],
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "posts": 1,
+        "observation": null
+      }
+    },
+    {
+      "id": "blank",
+      "steps": [
+        "blank",
+        "EOF"
+      ],
+      "expected": {
+        "actions": [],
+        "state": "interrupted",
+        "history": [
+          "e2e4"
+        ],
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "posts": 1,
+        "observation": null
+      }
+    },
+    {
+      "id": "long",
+      "steps": [
+        "long",
+        "EOF"
+      ],
+      "expected": {
+        "actions": [],
+        "state": "interrupted",
+        "history": [
+          "e2e4"
+        ],
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "posts": 1,
+        "observation": null
+      }
+    },
+    {
+      "id": "wrong-type",
+      "steps": [
+        "wrong-type",
+        "EOF"
+      ],
+      "expected": {
+        "actions": [],
+        "state": "interrupted",
+        "history": [
+          "e2e4"
+        ],
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "posts": 1,
+        "observation": null
+      }
+    },
+    {
+      "id": "error",
+      "steps": [
+        "error",
+        "EOF"
+      ],
+      "expected": {
+        "actions": [],
+        "state": "interrupted",
+        "history": [
+          "e2e4"
+        ],
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "posts": 1,
+        "observation": null
+      }
+    },
+    {
+      "id": "legal_moves-complete",
+      "steps": [
+        "legal_moves-complete",
+        "EOF"
+      ],
+      "expected": {
+        "actions": [],
+        "state": "interrupted",
+        "history": [
+          "e2e4"
+        ],
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "posts": 1,
+        "observation": null
+      }
+    },
+    {
+      "id": "missing-terminal",
+      "steps": [
+        "EOF"
+      ],
+      "expected": {
+        "actions": [],
+        "state": "interrupted",
+        "history": [
+          "e2e4"
+        ],
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "posts": 1,
+        "observation": null
+      }
+    },
+    {
+      "id": "duplicate-result",
+      "steps": [
+        "result",
+        "result",
+        "EOF"
+      ],
+      "expected": {
+        "actions": [],
+        "state": "interrupted",
+        "history": [
+          "e2e4"
+        ],
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "posts": 1,
+        "observation": null
+      }
+    },
+    {
+      "id": "trailing-bytes",
+      "steps": [
+        "result",
+        "trailing",
+        "EOF"
+      ],
+      "expected": {
+        "actions": [],
+        "state": "interrupted",
+        "history": [
+          "e2e4"
+        ],
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "posts": 1,
+        "observation": null
+      }
+    },
+    {
+      "id": "late-tool",
+      "steps": [
+        "result",
+        "stockfish-started",
+        "EOF"
+      ],
+      "expected": {
+        "actions": [],
+        "state": "interrupted",
+        "history": [
+          "e2e4"
+        ],
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "posts": 1,
+        "observation": null
+      }
+    },
+    {
+      "id": "late-error",
+      "steps": [
+        "result",
+        "error",
+        "EOF"
+      ],
+      "expected": {
+        "actions": [],
+        "state": "interrupted",
+        "history": [
+          "e2e4"
+        ],
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "posts": 1,
+        "observation": null
+      }
+    },
+    {
+      "id": "unpaired",
+      "steps": [
+        "stockfish-started",
+        "result",
+        "EOF"
+      ],
+      "expected": {
+        "actions": [
+          "stockfish-started"
+        ],
+        "state": "interrupted",
+        "history": [
+          "e2e4"
+        ],
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "posts": 1,
+        "observation": null
+      }
+    },
+    {
+      "id": "duplicate-completion",
+      "steps": [
+        "stockfish-started",
+        "stockfish-complete",
+        "stockfish-complete",
+        "result",
+        "EOF"
+      ],
+      "expected": {
+        "actions": [
+          "stockfish-started",
+          "stockfish-complete"
+        ],
+        "state": "interrupted",
+        "history": [
+          "e2e4"
+        ],
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "posts": 1,
+        "observation": null
+      }
+    },
+    {
+      "id": "replaced",
+      "steps": [
+        "REPLACE",
+        "result",
+        "EOF"
+      ],
+      "expected": {
+        "actions": [],
+        "state": "replaced",
+        "history": [],
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "posts": 1,
+        "observation": null
+      }
+    },
+    {
+      "id": "interrupted",
+      "steps": [
+        "result",
+        "INTERRUPT"
+      ],
+      "expected": {
+        "actions": [],
+        "state": "interrupted",
+        "history": [
+          "e2e4"
+        ],
+        "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+        "posts": 1,
+        "observation": null
+      }
+    },
+    {
+      "id": "explicit-retry",
+      "steps": [
+        "partial",
+        "INTERRUPT",
+        "RESUME",
+        "RETRY",
+        "result",
+        "EOF"
+      ],
+      "expected": {
+        "actions": [],
+        "state": "ready",
+        "history": [
+          "e2e4",
+          "e7e5"
+        ],
+        "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+        "posts": 2,
+        "observation": "Touché."
+      }
+    }
+  ]
+}

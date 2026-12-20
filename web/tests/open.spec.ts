@@ -1,0 +1,108 @@
+import {test,expect} from '@playwright/test'
+for(const mobile of [false,true]) test.describe(mobile?'touch':'desktop',()=>{
+  test.use({viewport:mobile?{width:390,height:844}:{width:1280,height:900},hasTouch:mobile})
+  test('play, flip, edit and restore',async({page})=>{
+    await page.goto('/#open')
+    const square=(sq:string)=>page.locator('[data-square="'+sq+'"]')
+    const choose=(sq:string)=>mobile?square(sq).tap():square(sq).click()
+    const button=(name:string)=>page.getByRole('button',{name,exact:true})
+    const validation=page.getByRole('switch',{name:'Move validation'})
+    await expect(page.locator('.board button')).toHaveCount(64)
+    await choose('e2')
+    await expect(square('e4')).toHaveAccessibleDescription('Legal target')
+    await expect(square('e4')).toHaveClass(/legal/)
+    await choose('e5')
+    await expect(square('e2')).toHaveAccessibleName(/white pawn/)
+    if (!mobile) {await square('e2').press('Enter');await square('e4').press('Space')}
+    else {await choose('e2');await choose('e4')}
+    await expect(page.locator('.origin')).toHaveCount(1)
+    await expect(page.locator('.dest')).toHaveCount(1)
+    await button('Flip board').click()
+    await expect(page.locator('.board button').first()).toHaveAttribute('data-square','h1')
+    await validation.click()
+    await choose('a8');await choose('c5')
+    await page.reload()
+    await expect(square('c5')).toHaveAccessibleName(/black rook/)
+    await validation.click()
+    await expect(button('Keep editing')).toBeFocused()
+    await button('Keep editing').click()
+    await expect(validation).toBeFocused()
+    await expect(square('c5')).toHaveAccessibleName(/black rook/)
+    await validation.click()
+    await button('Restore game').click()
+    await expect(square('a8')).toHaveAccessibleName(/black rook/)
+    await expect(page.locator('.history')).toContainText('e4')
+    await expect(page.getByText('Black to move')).toBeVisible()
+    await button('Reset board').click()
+    await expect(page.locator('.board button').first()).toHaveAttribute('data-square','h1')
+    await button('Clear saved activity').click()
+    await expect(page.locator('.board button').first()).toHaveAttribute('data-square','a8')
+  })
+})
+
+test('promotion waits for a choice and survives a reload after commit',async({page})=>{
+  await page.goto('/#open')
+  const square=(sq:string)=>page.locator('[data-square="'+sq+'"]')
+  for(const uci of ['a2a4','h7h5','a4a5','h5h4','a5a6','h4h3','a6b7','h3g2']){
+    await square(uci.slice(0,2)).click()
+    await square(uci.slice(2)).click()
+  }
+  await square('b7').click()
+  await square('a8').click()
+  const prompt=page.getByRole('dialog',{name:'Promotion'})
+  await expect(prompt.getByRole('button').first()).toBeFocused()
+  await prompt.getByRole('button',{name:'Cancel'}).click()
+  await expect(square('a8')).toBeFocused()
+  await square('b7').click()
+  await square('a8').click()
+  for(const name of ['queen','rook','bishop','knight']) await expect(prompt.getByRole('button',{name})).toBeVisible()
+  await expect(square('a8')).toHaveAccessibleName(/black rook/)
+  await prompt.getByRole('button',{name:'knight'}).click()
+  await page.reload()
+  await expect(square('a8')).toHaveAccessibleName(/white knight/)
+  await expect(page.locator('.history .current')).toHaveText('bxa8=N')
+})
+
+test('checkmate ends play',async({page})=>{
+  await page.goto('/#open')
+  for(const sq of ['f2','f3','e7','e5','g2','g4','d8','h4']) await page.locator('[data-square="'+sq+'"]').click()
+  await expect(page.getByRole('heading',{name:'Checkmate'})).toBeVisible()
+  await page.locator('[data-square="a2"]').click()
+  await expect(page.locator('.board .legal')).toHaveCount(0)
+})
+
+test('slides both castling pieces, keeps latest history visible, restores edits without replaying a slide',async({page})=>{
+  await page.goto('/#open')
+  const square=(sq:string)=>page.locator('[data-square="'+sq+'"]')
+  for(const uci of ['e2e4','e7e5','g1f3','b8c6','f1c4','g8f6']){
+    await square(uci.slice(0,2)).click()
+    await square(uci.slice(2)).click()
+  }
+  await square('e1').click()
+  const slides=await square('g1').evaluate(async el=>{
+    ;(el as HTMLElement).click()
+    await Promise.resolve()
+    return document.getAnimations().filter(a=>(a.effect as KeyframeEffect).target?.tagName==='IMG').map(a=>(a.effect as KeyframeEffect).target?.parentElement?.dataset.square)
+  })
+  expect(slides).toEqual(expect.arrayContaining(['g1','f1']))
+  for(const uci of ['f8e7','d2d3','d7d6','c2c3','a7a6','a2a3']){
+    await square(uci.slice(0,2)).click()
+    await square(uci.slice(2)).click()
+  }
+  const history=page.locator('.open-history')
+  expect(await history.evaluate(el=>el.scrollTop>0 && el.scrollHeight-el.clientHeight-el.scrollTop<1)).toBe(true)
+  await expect(square('a3')).toHaveAccessibleDescription('Last move destination')
+  await expect(square('a2')).toHaveAccessibleDescription('Last move origin')
+  const validation=page.getByRole('switch',{name:'Move validation'})
+  await validation.click()
+  await square('a3').click()
+  await square('a5').click()
+  await validation.click()
+  const animations=await page.getByRole('button',{name:'Restore game'}).evaluate(async el=>{
+    ;(el as HTMLElement).click()
+    await Promise.resolve()
+    return document.querySelector('.board')!.getAnimations({subtree:true}).length
+  })
+  expect(animations).toBe(0)
+  await expect(square('a3')).toHaveAccessibleName(/white pawn/)
+})
