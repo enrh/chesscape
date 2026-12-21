@@ -1,0 +1,4 @@
+pydantic-ai-slim[openai,anthropic]==2.83.0
+python-chess==1.999
+starlette==1.11.2
+uvicorn==0.58.0

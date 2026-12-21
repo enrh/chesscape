@@ -1,0 +1,6 @@
+services:
+  api:
+    image: ${COMPOSE_PROJECT_NAME}-controlled
+    environment:
+      OPENAI_API_KEY: ""
+      ANTHROPIC_API_KEY: ""

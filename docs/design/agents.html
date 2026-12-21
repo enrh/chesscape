@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#151515">
+<title>Agents · Chesscape character design</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css">
+<style>
+* { box-sizing: border-box }
+html { scroll-padding-top: 20px }
+body { margin: 0; background: var(--canvas); color: var(--text); font: 15px/1.5 var(--font-body) }
+.wrap { width: min(1232px, 92%); margin: auto }
+header { border-bottom: 1px solid var(--border); background: var(--panel) }
+header .wrap, header nav, footer, .title, .samples, .index a { display: flex; align-items: center }
+header .wrap, .title, footer { justify-content: space-between }
+header .wrap { min-height: 70px; gap: 16px }
+header img { width: 144px; display: block }
+header nav { gap: 24px }
+a { color: inherit; text-underline-offset: 4px }
+a:hover { color: var(--accent) }
+a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px }
+header a, .index a { text-decoration: none }
+nav, .rating, .index small, figcaption, dt, footer { font: 12px/1.45 var(--font-mono); color: var(--muted) }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 600; line-height: 1; letter-spacing: -.025em }
+h1 { margin: 40px 0 24px; font-size: clamp(64px, 7vw, 96px) }
+h2 { font-size: clamp(40px, 5vw, 58px); margin: 52px 0 20px }
+h3 { font-size: 44px }
+.index { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); background: var(--raised) }
+.index a { flex-direction: column; gap: 2px; padding: 16px 0 12px; color: var(--text) }
+.index a:nth-child(2n) { background: var(--panel) }
+.index a:hover, .index a:focus-visible { background: var(--border); color: var(--accent) }
+.index img { width: 100%; max-width: 96px; height: auto; aspect-ratio: 3/4 }
+.index strong { font: 600 22px/1.1 var(--font-display) }
+img.sprite { image-rendering: pixelated; object-fit: contain; display: block }
+.profiles { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 36px 24px }
+article { background: var(--panel); min-width: 0 }
+.title { padding: 20px 24px }
+.rating { color: var(--text) }
+.plate { display: grid; grid-template-columns: 1fr 1fr; padding: 12px 0 0; background: var(--raised) }
+figure { margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end }
+figure .large { width: 128px; height: 128px }
+figure .body { width: 120px; height: 160px }
+figcaption { font-size: 11px; padding: 10px }
+.samples { justify-content: center; gap: 12px; padding: 12px; background: #222; color: var(--muted); font: 11px var(--font-mono) }
+.samples img { background: var(--raised) }
+.content { padding: 20px 24px 24px }
+p, dl, blockquote { margin: 0 }
+.intro { font: 600 28px/1.16 var(--font-display); margin-bottom: 12px }
+.about { color: var(--text); margin-bottom: 18px }
+dl { display: grid; grid-template-columns: minmax(7em,auto) 1fr; gap: 9px 14px }
+dt { padding-top: 3px }
+dd { margin: 0; color: var(--muted); font-size: 14px }
+h4 { margin: 20px 0 8px; font: 600 23px var(--font-display) }
+.quotes { border-left: 2px solid var(--border); padding-left: 14px }
+.quotes p+p { margin-top: 7px }
+footer { border-top: 1px solid var(--border); padding: 22px 0; margin-top: 38px }
+@media (max-width:1040px) { .index {grid-template-columns: repeat(6, minmax(0,1fr))} .index img { width: 72px } }
+@media (max-width:790px) { .profiles {grid-template-columns: 1fr} .wrap {width: min(94%,680px)} .index a {padding: 12px 0} }
+@media (max-width:520px) { .index {grid-template-columns: repeat(4, minmax(0,1fr))} header nav {gap: 12px} header img {width: 110px} header .wrap {min-height:56px} h1 {margin: 28px 0 18px} h2 {margin-top:32px} .title,.content {padding: 16px} dl {grid-template-columns: 1fr; gap: 2px} dd+dt {margin-top: 6px} }
+@media (max-width:340px) { header nav {gap:8px;font-size:11px} header img {width:94px} }
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="#roster" aria-label="Chesscape Agent roster"><img src="assets/logo.svg" alt="Chesscape"></a><nav aria-label="Design references"><a href="identity.html">Identity</a><a href="mockups.html">Mockups</a></nav></div></header>
+<main class="wrap" id="roster">
+<h1>Agents</h1>
+<nav class="index" aria-label="Jump to an Agent profile">
+
+<a href="#pip"><img class="sprite " src="assets/agents/pip-body.png" alt="" ><strong>Pip</strong><small>800 Elo</small></a>
+<a href="#patch"><img class="sprite " src="assets/agents/patch-body.png" alt="" ><strong>Patch</strong><small>950 Elo</small></a>
+<a href="#kite"><img class="sprite " src="assets/agents/kite-body.png" alt="" ><strong>Kite</strong><small>1100 Elo</small></a>
+<a href="#mica"><img class="sprite " src="assets/agents/mica-body.png" alt="" ><strong>Mica</strong><small>1250 Elo</small></a>
+<a href="#rivet"><img class="sprite " src="assets/agents/rivet-body.png" alt="" ><strong>Rivet</strong><small>1400 Elo</small></a>
+<a href="#juno"><img class="sprite " src="assets/agents/juno-body.png" alt="" ><strong>Juno</strong><small>1550 Elo</small></a>
+<a href="#flint"><img class="sprite " src="assets/agents/flint-body.png" alt="" ><strong>Flint</strong><small>1700 Elo</small></a>
+<a href="#nyx"><img class="sprite " src="assets/agents/nyx-body.png" alt="" ><strong>Nyx</strong><small>1850 Elo</small></a>
+<a href="#sable"><img class="sprite " src="assets/agents/sable-body.png" alt="" ><strong>Sable</strong><small>2000 Elo</small></a>
+<a href="#cipher"><img class="sprite " src="assets/agents/cipher-body.png" alt="" ><strong>Cipher</strong><small>2150 Elo</small></a>
+<a href="#vesper"><img class="sprite " src="assets/agents/vesper-body.png" alt="" ><strong>Vesper</strong><small>2300 Elo</small></a>
+<a href="#axiom"><img class="sprite " src="assets/agents/axiom-body.png" alt="" ><strong>Axiom</strong><small>2400 Elo</small></a>
+</nav><h2>Character profiles</h2><div class="profiles">
+<article id="pip" aria-labelledby="pip-name">
+<div class="title"><h3 id="pip-name">Pip</h3><span class="rating">800 Elo</span></div>
+<div class="plate"><figure><img class="sprite large" src="assets/agents/pip-portrait.png" alt="Pip portrait" ><figcaption>Portrait</figcaption></figure><figure><img class="sprite body" src="assets/agents/pip-body.png" alt="Untidy copper hair, round glasses and a utility jacket with room to grow. One hand is already in the air." ><figcaption>Full body</figcaption></figure></div>
+<div class="samples" aria-label="Avatar at native 32 px and scaled 48 px"><img class="sprite " src="assets/agents/pip-portrait.png" alt="" width="32" height="32"><span>32 px</span><img class="sprite " src="assets/agents/pip-portrait.png" alt="" width="48" height="48"><span>48 px</span></div>
+<div class="content"><blockquote class="intro">“Ooh, look at all that space in the middle!”</blockquote><p class="about">Pip rushes into contact and spots threats to the other king more readily than threats to their own.</p>
+<dl><dt>Appearance</dt><dd>Untidy copper hair, round glasses and a utility jacket with room to grow. One hand is already in the air.</dd><dt>Personality</dt><dd>Enthusiastic and impulsive.</dd><dt>Voice</dt><dd>Talks in quick bursts. A discovery interrupts the sentence that came before it.</dd><dt>Tactics</dt><dd>Checks, pawn jabs and one-move attacks on loose pieces.</dd><dt>Strategy</dt><dd>Gets a pawn into the center and sends the nearest piece into the fight.</dd><dt>Weakness</dt><dd>Chases a queen while leaving a piece undefended.</dd></dl><h4>At the board</h4><div class="quotes"><p>“My bishop made it all the way to your back rank!”</p><p>“Hey, my rook had that file all to itself. Now yours is on it too!”</p></div></div></article>
+<article id="patch" aria-labelledby="patch-name">
+<div class="title"><h3 id="patch-name">Patch</h3><span class="rating">950 Elo</span></div>
+<div class="plate"><figure><img class="sprite large" src="assets/agents/patch-portrait.png" alt="Patch portrait" ><figcaption>Portrait</figcaption></figure><figure><img class="sprite body" src="assets/agents/patch-body.png" alt="A backwards green cap and patched overalls, with a jointed steel arm held palm up." ><figcaption>Full body</figcaption></figure></div>
+<div class="samples" aria-label="Avatar at native 32 px and scaled 48 px"><img class="sprite " src="assets/agents/patch-portrait.png" alt="" width="32" height="32"><span>32 px</span><img class="sprite " src="assets/agents/patch-portrait.png" alt="" width="48" height="48"><span>48 px</span></div>
+<div class="content"><blockquote class="intro">“I have an idea. Hang on to your pawns.”</blockquote><p class="about">Patch tests odd piece placements and speculative sacrifices to see what the position will allow.</p>
+<dl><dt>Appearance</dt><dd>A backwards green cap and patched overalls, with a jointed steel arm held palm up.</dd><dt>Personality</dt><dd>Curious and inventive.</dd><dt>Voice</dt><dd>Thinks aloud about small experiments. Delights in unexpected side effects.</dd><dt>Tactics</dt><dd>Pawn offers, deflections and surprise checks from the edge.</dd><dt>Strategy</dt><dd>Gives up material to open unusual paths for the pieces.</dd><dt>Weakness</dt><dd>Counts the opened line as compensation even when no piece can use it.</dd></dl><h4>At the board</h4><div class="quotes"><p>“One pawn gone, and look at the diagonal that opened up!”</p><p>“Two exits for my knight in the corner. It looked roomier on the way in.”</p></div></div></article>
+<article id="kite" aria-labelledby="kite-name">
+<div class="title"><h3 id="kite-name">Kite</h3><span class="rating">1100 Elo</span></div>
+<div class="plate"><figure><img class="sprite large" src="assets/agents/kite-portrait.png" alt="Kite portrait" ><figcaption>Portrait</figcaption></figure><figure><img class="sprite body" src="assets/agents/kite-body.png" alt="Brass aviator goggles, a light flight jacket and a windblown scarf. One boot kicks up behind." ><figcaption>Full body</figcaption></figure></div>
+<div class="samples" aria-label="Avatar at native 32 px and scaled 48 px"><img class="sprite " src="assets/agents/kite-portrait.png" alt="" width="32" height="32"><span>32 px</span><img class="sprite " src="assets/agents/kite-portrait.png" alt="" width="48" height="48"><span>48 px</span></div>
+<div class="content"><blockquote class="intro">“Let’s see how much ground we can cover.”</blockquote><p class="about">Kite develops quickly and claims space, sometimes leaving the leading pieces too far from support.</p>
+<dl><dt>Appearance</dt><dd>Brass aviator goggles, a light flight jacket and a windblown scarf. One boot kicks up behind.</dd><dt>Personality</dt><dd>Adventurous and optimistic.</dd><dt>Voice</dt><dd>Measures the position in open ground. Speaks with the confidence of someone already on the move.</dd><dt>Tactics</dt><dd>Develops with tempo and looks for double attacks by advanced minor pieces.</dd><dt>Strategy</dt><dd>Brings pieces off the back rank early and pushes forward while the opponent is uncoordinated.</dd><dt>Weakness</dt><dd>Sends a piece beyond the reach of its defenders.</dd></dl><h4>At the board</h4><div class="quotes"><p>“Both knights are out already. Plenty of sky over the center.”</p><p>“That lead pawn of mine is way ahead of the rest.”</p></div></div></article>
+<article id="mica" aria-labelledby="mica-name">
+<div class="title"><h3 id="mica-name">Mica</h3><span class="rating">1250 Elo</span></div>
+<div class="plate"><figure><img class="sprite large" src="assets/agents/mica-portrait.png" alt="Mica portrait" ><figcaption>Portrait</figcaption></figure><figure><img class="sprite body" src="assets/agents/mica-body.png" alt="A silver bob frames angular glasses. Folded arms disappear into the sleeves of a heavy knit sweater." ><figcaption>Full body</figcaption></figure></div>
+<div class="samples" aria-label="Avatar at native 32 px and scaled 48 px"><img class="sprite " src="assets/agents/mica-portrait.png" alt="" width="32" height="32"><span>32 px</span><img class="sprite " src="assets/agents/mica-portrait.png" alt="" width="48" height="48"><span>48 px</span></div>
+<div class="content"><blockquote class="intro">“Take your time. I’d like to get settled.”</blockquote><p class="about">Mica builds a safe home for the king before looking for active play.</p>
+<dl><dt>Appearance</dt><dd>A silver bob frames angular glasses. Folded arms disappear into the sleeves of a heavy knit sweater.</dd><dt>Personality</dt><dd>Quiet and cautious.</dd><dt>Voice</dt><dd>Uses short, soft-spoken observations. Notices shelter and exposed squares first.</dd><dt>Tactics</dt><dd>Exchanges attacking pieces and blocks checks with protected pieces.</dd><dt>Strategy</dt><dd>Castles early, keeps the pawn shelter intact and consolidates before expanding.</dd><dt>Weakness</dt><dd>Spends a tempo on insurance while a temporary tactical opportunity passes.</dd></dl><h4>At the board</h4><div class="quotes"><p>“Three pawns in front of my king. I can breathe.”</p><p>“That exchange took your bishop off the long diagonal. It feels quieter here.”</p></div></div></article>
+<article id="rivet" aria-labelledby="rivet-name">
+<div class="title"><h3 id="rivet-name">Rivet</h3><span class="rating">1400 Elo</span></div>
+<div class="plate"><figure><img class="sprite large" src="assets/agents/rivet-portrait.png" alt="Rivet portrait" ><figcaption>Portrait</figcaption></figure><figure><img class="sprite body" src="assets/agents/rivet-body.png" alt="Stocky mechanic with a trimmed beard, rolled cuffs, a shop spanner and heavy utility boots." ><figcaption>Full body</figcaption></figure></div>
+<div class="samples" aria-label="Avatar at native 32 px and scaled 48 px"><img class="sprite " src="assets/agents/rivet-portrait.png" alt="" width="32" height="32"><span>32 px</span><img class="sprite " src="assets/agents/rivet-portrait.png" alt="" width="48" height="48"><span>48 px</span></div>
+<div class="content"><blockquote class="intro">“Set the pieces down. I’ll keep count.”</blockquote><p class="about">Rivet collects sound material gains and trades toward endings that are easy to handle.</p>
+<dl><dt>Appearance</dt><dd>Stocky mechanic with a trimmed beard, rolled cuffs, a shop spanner and heavy utility boots.</dd><dt>Personality</dt><dd>Practical and good-humored.</dd><dt>Voice</dt><dd>Keeps a running inventory and slips in dry shop-floor humor.</dd><dt>Tactics</dt><dd>Recaptures with tempo, trades defenders and picks up hanging material.</dd><dt>Strategy</dt><dd>Simplifies when ahead and favors easy-to-count advantages.</dd><dt>Weakness</dt><dd>Accepts a favorable exchange count even when the opponent gains lasting piece activity.</dd></dl><h4>At the board</h4><div class="quotes"><p>“Two rooks apiece before the trade, one apiece after. Inventory checks out.”</p><p>“A whole extra pawn. Small parts count too.”</p></div></div></article>
+<article id="juno" aria-labelledby="juno-name">
+<div class="title"><h3 id="juno-name">Juno</h3><span class="rating">1550 Elo</span></div>
+<div class="plate"><figure><img class="sprite large" src="assets/agents/juno-portrait.png" alt="Juno portrait" ><figcaption>Portrait</figcaption></figure><figure><img class="sprite body" src="assets/agents/juno-body.png" alt="Side-shaved asymmetrical hair, a fitted burgundy tactical jacket and one foot poised to turn." ><figcaption>Full body</figcaption></figure></div>
+<div class="samples" aria-label="Avatar at native 32 px and scaled 48 px"><img class="sprite " src="assets/agents/juno-portrait.png" alt="" width="32" height="32"><span>32 px</span><img class="sprite " src="assets/agents/juno-portrait.png" alt="" width="48" height="48"><span>48 px</span></div>
+<div class="content"><blockquote class="intro">“You look ready. Good.”</blockquote><p class="about">Juno seeks forcing combinations, especially when two opposing pieces line up or share a defender.</p>
+<dl><dt>Appearance</dt><dd>Side-shaved asymmetrical hair, a fitted burgundy tactical jacket and one foot poised to turn.</dd><dt>Personality</dt><dd>Competitive and confident.</dd><dt>Voice</dt><dd>Addresses the player directly. Calls out tactical details with the brevity of a match report.</dd><dt>Tactics</dt><dd>Knight forks, absolute pins and removing the defender.</dd><dt>Strategy</dt><dd>Develops toward crowded squares where several threats can coincide.</dd><dt>Weakness</dt><dd>Keeps hunting a combination after the position calls for a quiet improvement.</dd></dl><h4>At the board</h4><div class="quotes"><p>“Your king and rook both felt that knight check.”</p><p>“That knight of yours is pinned to the king. Tough assignment.”</p></div></div></article>
+<article id="flint" aria-labelledby="flint-name">
+<div class="title"><h3 id="flint-name">Flint</h3><span class="rating">1700 Elo</span></div>
+<div class="plate"><figure><img class="sprite large" src="assets/agents/flint-portrait.png" alt="Flint portrait" ><figcaption>Portrait</figcaption></figure><figure><img class="sprite body" src="assets/agents/flint-body.png" alt="Shaved head, broad shoulders and a double-breasted charcoal field coat. Both boots are planted." ><figcaption>Full body</figcaption></figure></div>
+<div class="samples" aria-label="Avatar at native 32 px and scaled 48 px"><img class="sprite " src="assets/agents/flint-portrait.png" alt="" width="32" height="32"><span>32 px</span><img class="sprite " src="assets/agents/flint-portrait.png" alt="" width="48" height="48"><span>48 px</span></div>
+<div class="content"><blockquote class="intro">“You can have the pawn. I want the move.”</blockquote><p class="about">Flint spends material to seize the initiative and keep the opposing king under pressure.</p>
+<dl><dt>Appearance</dt><dd>Shaved head, broad shoulders and a double-breasted charcoal field coat. Both boots are planted.</dd><dt>Personality</dt><dd>Bold and uncompromising.</dd><dt>Voice</dt><dd>Clipped declarations. Accounts for tempi before counting pieces.</dd><dt>Tactics</dt><dd>Clearance sacrifices, forcing checks and pawn breaks around the king.</dd><dt>Strategy</dt><dd>Opens lines before the defender can complete development.</dd><dt>Weakness</dt><dd>Pushes past the point where the attack pays for the sacrificed material.</dd></dl><h4>At the board</h4><div class="quotes"><p>“Down a pawn. Both my rooks are in the fight.”</p><p>“Your king lost its pawn cover in that exchange.”</p></div></div></article>
+<article id="nyx" aria-labelledby="nyx-name">
+<div class="title"><h3 id="nyx-name">Nyx</h3><span class="rating">1850 Elo</span></div>
+<div class="plate"><figure><img class="sprite large" src="assets/agents/nyx-portrait.png" alt="Nyx portrait" ><figcaption>Portrait</figcaption></figure><figure><img class="sprite body" src="assets/agents/nyx-body.png" alt="A deep hood and high collar obscure the face except for a narrow mint visor. The split coat trails a bent knee." ><figcaption>Full body</figcaption></figure></div>
+<div class="samples" aria-label="Avatar at native 32 px and scaled 48 px"><img class="sprite " src="assets/agents/nyx-portrait.png" alt="" width="32" height="32"><span>32 px</span><img class="sprite " src="assets/agents/nyx-portrait.png" alt="" width="48" height="48"><span>48 px</span></div>
+<div class="content"><blockquote class="intro">“Come in. I left you some space.”</blockquote><p class="about">Nyx invites an advance, then attacks the space or pieces it leaves behind.</p>
+<dl><dt>Appearance</dt><dd>A deep hood and high collar obscure the face except for a narrow mint visor. The split coat trails a bent knee.</dd><dt>Personality</dt><dd>Witty and elusive.</dd><dt>Voice</dt><dd>Lets the opponent’s last move set up a dry punchline.</dd><dt>Tactics</dt><dd>Counterchecks, intermezzos and attacks on overextended pieces.</dd><dt>Strategy</dt><dd>Leaves tempting squares open and holds reserves for a counterattack.</dd><dt>Weakness</dt><dd>Waits too long for an opponent who is content to consolidate.</dd></dl><h4>At the board</h4><div class="quotes"><p>“Your queen came a long way. Her escort seems to have stayed home.”</p><p>“All that noise on the kingside, and your back rank is still empty.”</p></div></div></article>
+<article id="sable" aria-labelledby="sable-name">
+<div class="title"><h3 id="sable-name">Sable</h3><span class="rating">2000 Elo</span></div>
+<div class="plate"><figure><img class="sprite large" src="assets/agents/sable-portrait.png" alt="Sable portrait" ><figcaption>Portrait</figcaption></figure><figure><img class="sprite body" src="assets/agents/sable-body.png" alt="Slicked-back hair, a sharply cut dark suit and metallic gloves, one hand adjusting a cuff." ><figcaption>Full body</figcaption></figure></div>
+<div class="samples" aria-label="Avatar at native 32 px and scaled 48 px"><img class="sprite " src="assets/agents/sable-portrait.png" alt="" width="32" height="32"><span>32 px</span><img class="sprite " src="assets/agents/sable-portrait.png" alt="" width="48" height="48"><span>48 px</span></div>
+<div class="content"><blockquote class="intro">“We have time. The pawns will tell us where to play.”</blockquote><p class="about">Sable fixes structural weaknesses and increases the pressure on them one piece at a time.</p>
+<dl><dt>Appearance</dt><dd>Slicked-back hair, a sharply cut dark suit and metallic gloves, one hand adjusting a cuff.</dd><dt>Personality</dt><dd>Reserved and disciplined.</dd><dt>Voice</dt><dd>Uses restrained, complete statements and names the exact structural feature under discussion.</dd><dt>Tactics</dt><dd>Pins a defender in place and adds a second attacker to a fixed target.</dd><dt>Strategy</dt><dd>Creates weak squares and restricts counterplay before entering an ending.</dd><dt>Weakness</dt><dd>Can lose time improving a small advantage while a dynamic pawn break is available.</dd></dl><h4>At the board</h4><div class="quotes"><p>“Your isolated pawn has to rely on a piece for protection.”</p><p>“My knight occupies the outpost. Neither neighboring file has an enemy pawn.”</p></div></div></article>
+<article id="cipher" aria-labelledby="cipher-name">
+<div class="title"><h3 id="cipher-name">Cipher</h3><span class="rating">2150 Elo</span></div>
+<div class="plate"><figure><img class="sprite large" src="assets/agents/cipher-portrait.png" alt="Cipher portrait" ><figcaption>Portrait</figcaption></figure><figure><img class="sprite body" src="assets/agents/cipher-body.png" alt="Stepped cybernetic plates replace one eye. A pale laboratory coat falls open as one finger rises." ><figcaption>Full body</figcaption></figure></div>
+<div class="samples" aria-label="Avatar at native 32 px and scaled 48 px"><img class="sprite " src="assets/agents/cipher-portrait.png" alt="" width="32" height="32"><span>32 px</span><img class="sprite " src="assets/agents/cipher-portrait.png" alt="" width="48" height="48"><span>48 px</span></div>
+<div class="content"><blockquote class="intro">“Position recorded. I’m interested in what changes.”</blockquote><p class="about">Cipher calculates forcing sequences and tracks how each exchange alters the network of defenders.</p>
+<dl><dt>Appearance</dt><dd>Stepped cybernetic plates replace one eye. A pale laboratory coat falls open as one finger rises.</dd><dt>Personality</dt><dd>Methodical and analytical.</dd><dt>Voice</dt><dd>Counts first, then describes the dependency those numbers reveal.</dd><dt>Tactics</dt><dd>Overloads, intermediate checks and tactical sequences with multiple recaptures.</dd><dt>Strategy</dt><dd>Coordinates forcing threats and tests the defender’s resources in detail.</dd><dt>Weakness</dt><dd>Prefers a calculable continuation and can underweight a slow improvement in a quiet position.</dd></dl><h4>At the board</h4><div class="quotes"><p>“One rook, two pieces to protect. Both depend on it.”</p><p>“After the recapture, the bishop’s diagonal reaches the king. Check.”</p></div></div></article>
+<article id="vesper" aria-labelledby="vesper-name">
+<div class="title"><h3 id="vesper-name">Vesper</h3><span class="rating">2300 Elo</span></div>
+<div class="plate"><figure><img class="sprite large" src="assets/agents/vesper-portrait.png" alt="Vesper portrait" ><figcaption>Portrait</figcaption></figure><figure><img class="sprite body" src="assets/agents/vesper-body.png" alt="Long white hair falls behind a sweeping overcoat. Stepped diamonds follow its lifted hem." ><figcaption>Full body</figcaption></figure></div>
+<div class="samples" aria-label="Avatar at native 32 px and scaled 48 px"><img class="sprite " src="assets/agents/vesper-portrait.png" alt="" width="32" height="32"><span>32 px</span><img class="sprite " src="assets/agents/vesper-portrait.png" alt="" width="48" height="48"><span>48 px</span></div>
+<div class="content"><blockquote class="intro">“There is plenty of time for the ending.”</blockquote><p class="about">Vesper improves the least active piece and steers toward endings where a single tempo matters.</p>
+<dl><dt>Appearance</dt><dd>Long white hair falls behind a sweeping overcoat. Stepped diamonds follow its lifted hem.</dd><dt>Personality</dt><dd>Refined and patient.</dd><dt>Voice</dt><dd>Speaks in measured phrases and gives small positional changes their due.</dd><dt>Tactics</dt><dd>Opposition, reserve pawn tempi and creating a distant passed pawn.</dd><dt>Strategy</dt><dd>Maneuvers until a favorable exchange converts a subtle edge into an endgame advantage.</dd><dt>Weakness</dt><dd>Sometimes allows a fleeting middlegame initiative to pass in pursuit of a clean ending.</dd></dl><h4>At the board</h4><div class="quotes"><p>“Our kings face each other across one empty square. It is your turn.”</p><p>“Your king is on the far wing. My passed pawn enjoys the distance.”</p></div></div></article>
+<article id="axiom" aria-labelledby="axiom-name">
+<div class="title"><h3 id="axiom-name">Axiom</h3><span class="rating">2400 Elo</span></div>
+<div class="plate"><figure><img class="sprite large" src="assets/agents/axiom-portrait.png" alt="Axiom portrait" ><figcaption>Portrait</figcaption></figure><figure><img class="sprite body" src="assets/agents/axiom-body.png" alt="Tall humanoid android in angular black tailoring. A faceted porcelain face sits above an exposed neck joint." ><figcaption>Full body</figcaption></figure></div>
+<div class="samples" aria-label="Avatar at native 32 px and scaled 48 px"><img class="sprite " src="assets/agents/axiom-portrait.png" alt="" width="32" height="32"><span>32 px</span><img class="sprite " src="assets/agents/axiom-portrait.png" alt="" width="48" height="48"><span>48 px</span></div>
+<div class="content"><blockquote class="intro">“The position is yours to change.”</blockquote><p class="about">Axiom adapts to the opponent and weighs the position on its merits, from sharp attacks to technical endings.</p>
+<dl><dt>Appearance</dt><dd>Tall humanoid android in angular black tailoring. A faceted porcelain face sits above an exposed neck joint.</dd><dt>Personality</dt><dd>Calm and enigmatic.</dd><dt>Voice</dt><dd>Uses spare, balanced sentences. Describes the board without judging the player.</dd><dt>Tactics</dt><dd>Switches between forcing tactics and prophylaxis as the position demands.</dd><dt>Strategy</dt><dd>Changes plans when the structure changes and places objective value ahead of stylistic preference.</dd><dt>Weakness</dt><dd>Can choose a narrow continuation whose small evaluation edge is difficult to convert in practice.</dd></dl><h4>At the board</h4><div class="quotes"><p>“The queens are gone. The exposed king is now an active piece.”</p><p>“Material is level. Access to the open file is unequal.”</p></div></div></article>
+</div><footer><a href="#roster">Back to roster ↑</a><a href="assets/agents/profiles.json">Agent profiles · JSON</a></footer></main></body></html>

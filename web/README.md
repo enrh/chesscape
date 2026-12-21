@@ -1,0 +1,20 @@
+# Web application
+
+Use Node 24 and npm 11. From this directory run `npm ci`, then `npm run dev` or `npm run build`. Vite serves the project on loopback and proxies `/api/` to the loopback API, stripping the prefix. Set `WEB_PORT` and `API_PORT` for local development.
+
+## Mode integration
+
+The app discovers default React components in `src/modes/*/index.tsx`. The supported keys and hashes are open, vision, puzzles and agents. The app renders the page heading and navigation. Each mounted mode owns its activity and ephemeral work. Use the existing `.play` grid with the Board and an adjacent `aside`. Panel sections, switches, action buttons, turn indicators and feedback use styles in `src/app/style.css` and the published identity tokens.
+
+- Import Board from `src/board/index.tsx` as a named export. Supply a FEN placement string, square selection callback and optional flipped, coordinates, selected, destinations, lastMove and quality props. lastMove is canonical UCI. A changed placement slides the destination piece and the rook on castling. Flip changes only presentation. For a two-ply transition, present the intermediate placement before the second move. Reduced-motion preferences disable slides.
+- Use `replay(initialFen, moves)` from `src/rules.ts`. Omit the starting FEN by passing undefined for standard chess. Replay checks the full legal UCI and terminal state before each move. It returns the game, FEN, placement, turn, legal UCI strings, recent SAN, last move and outcome. When multiple moves have the same origin and destination, prompt for the promotion piece before committing.
+- Call `readRecord(mode, validator, defaults)` with a validator for the entire durable record, including replay. Use `writeRecord(mode, value)` on committed changes and `clearRecord(mode)` when resetting to defaults. The path-scoped storage module outlives individual mounts and keeps memory copies for browser storage failures. Render `StorageNotice` from `src/app/controls.tsx` inside the panel to announce fallback. The same module exports the labeled Toggle component.
+- The default analysis hook at `src/analysis/index.ts` takes initialFen, complete moves and enabled, and returns the destination badge for the Board quality prop. Analysis implementation belongs to ticket 06.
+- Vite stages local design assets under `./assets/`, including marks, font, pieces and all Agent artwork. Use relative URLs. Add independent build validation and staging steps as `scripts/build/*.mjs`, each exporting an async default function receiving `{outDir,root,development}`. root is the absolute web directory and outDir is Vite's generated public directory. Throw to reject an invalid build. Vite copies staged assets to dist.
+- Run `npm test` for all Vitest files ending in .test.ts or .test.tsx. Run `npm run build && npm run test:e2e` for production browser checks, or append `-- open.spec.ts` to the latter script to select the Open Board suite. Specs under tests/e2e can import test and expect from ./site. The site fixture hosts dist at /chesscape/ on an ephemeral loopback port. Both desktop and touch/mobile projects run by default. Install Playwright Chromium, or set PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH to a local compatible Chromium executable.
+
+## Static distribution
+
+Publish the contents of `dist/` after `npm run build`. The index uses relative links and the production worker installs the entire release on HTTPS or loopback. Once the worker controls the page, all local modes and the bundled Agent roster can reload offline. An update waits for the previous release's tabs to close. Each deployment directory has its own cache. Distribution notices and engine source instructions are in `dist/NOTICES.txt`.
+
+Compose builds its nginx image from this same local output. Run the repository's prescribed preflight before starting services. For the offline deployment smoke test, export the project, model and port settings from PREFLIGHT.md and run `bash tests/distribution.sh` from the repository root. It builds images, tests static hosting during API absence and recovery, compares the served image tree to dist, and tears down the project.

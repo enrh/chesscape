@@ -1,0 +1,26 @@
+name: ${COMPOSE_PROJECT_NAME:?export chesscape-agent-play- plus run ID}
+x-build: &build
+  context: ../..
+  dockerfile: prototypes/agent-play/Dockerfile
+
+services:
+  api:
+    build: *build
+    environment:
+      CHESSCAPE_MODEL: ${CHESSCAPE_MODEL:?set provider and model}
+      CHESSCAPE_EFFORT: ${CHESSCAPE_EFFORT-low}
+      OPENAI_API_KEY: ${OPENAI_API_KEY-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY-}
+    command: python -m uvicorn api:app --host 0.0.0.0 --port 8000 --no-access-log
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/agents', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+  smoke:
+    build: *build
+    profiles: [live]
+    depends_on:
+      api:
+        condition: service_healthy
+    command: python smoke.py

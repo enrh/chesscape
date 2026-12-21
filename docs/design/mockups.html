@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#151515">
+<title>Chesscape · Visual mockups</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/icon.svg">
+<link rel="stylesheet" href="tokens.css">
+<style>
+* {box-sizing:border-box}
+body {
+  --board-size:clamp(460px,calc(100vh - 230px),704px);
+  --gap:clamp(20px,2.7vw,40px);
+  --panel-size:clamp(304px,29vw,364px);
+  margin:0; background:var(--canvas); color:var(--text); font:15px/1.5 var(--font-body)
+}
+.wrap {width:min(94%,calc(var(--board-size) + var(--gap) + var(--panel-size))); margin:auto}
+.review {display:flex; align-items:center; justify-content:center; gap:14px; padding:6px 10px;
+  color:var(--canvas); background:var(--square-light); font:12px/1.2 var(--font-mono)}
+.review select {min-width:0; background:var(--text); color:var(--canvas); font:inherit; padding:5px; border:1px solid var(--border); border-radius:3px}
+.review select:focus-visible {outline-color:var(--canvas)}
+header {background:var(--panel); border-bottom:1px solid var(--border)}
+header .wrap,nav,nav a,.row,.between,.inline,.turn,.setting,button,.event {display:flex;align-items:center}
+header .wrap,.between,.setting,.event {justify-content:space-between}
+header img {display:block;width:160px}
+nav {gap:clamp(20px,2.5vw,36px)}
+nav a {text-decoration:none;color:var(--muted);font-size:14px;font-weight:600;gap:9px;min-height:68px}
+nav a:hover {color:var(--text)}
+nav a[aria-current] {color:var(--accent);box-shadow:inset 0 -3px}
+.icon {flex:none; width:18px; height:18px; color:inherit}
+main {padding:22px 0 32px}
+h1,h2,h3,p,figure {margin:0}
+h1,h2,h3 {font:600 36px/1.04 var(--font-display);letter-spacing:-.015em}
+h1 {font-size:clamp(42px,4.2vw,54px);margin:0 0 20px;letter-spacing:-.025em}
+h3 {font-size:25px}
+p {color:var(--muted)}
+code,.meta,.event,.rating {font:13px/1.5 var(--font-mono)}
+.meta {font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.09em}
+.row,.between,.inline,.event {gap:10px}
+.row {flex-wrap:wrap}
+.play {display:grid;grid-template-columns:minmax(0,1fr) var(--panel-size);gap:var(--gap);align-items:start}
+.board {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));
+  aspect-ratio:1;container-type:inline-size}
+.sq {position:relative;min-width:0; min-height:0; display:grid; place-items:center;
+  background:var(--square-light);color:var(--board-ink-light);line-height:1}
+.dark {background:var(--square-dark);color:var(--board-ink-dark)}
+.pc {position:absolute;width:88%;height:88%}
+.coord {position:absolute;font:600 clamp(8px,1.8cqw,13px)/1 var(--font-mono)}
+.file {bottom:3%;right:4%}
+.rank {top:3%;left:4%}
+.last::before,.selected::after {content:"";position:absolute;inset:4%;border:clamp(1px,.34cqw,2px) solid var(--last-move);outline:1px solid var(--board-keyline)}
+.origin::before {border-style:dashed;border-color:currentColor;outline:none}
+.selected::after {inset:2%;border-color:var(--selected);border-width:clamp(2px,.5cqw,4px);box-shadow:inset 0 0 0 1px var(--board-keyline)}
+:is(.last,.selected) .coord {padding:0 1px;background:inherit;z-index:1}
+.dest::after {content:"";width:20%;aspect-ratio:1;border-radius:50%;background:var(--legal-move);box-shadow:0 0 0 clamp(1px,.3cqw,2px) var(--board-halo)}
+.badge {border-radius:50%;background:var(--quality);color:var(--indicator-ink);font:800 13px/1 var(--font-body);
+  border:1px solid var(--board-keyline);display:inline-grid;place-items:center;width:24px;aspect-ratio:1}
+.sq .badge {position:absolute;right:0;top:0;width:26%;font-size:clamp(8px,2cqw,16px);z-index:2}
+/* Leave the outer crenellation and crown visible below the badge. */
+.sq:has(.badge) .pc:is([src$="rook.svg"],[src$="queen.svg"]) {width:81%;height:81%;left:5%;bottom:6%}
+.sq .double {font-size:clamp(7px,1.65cqw,13px);letter-spacing:-.07em}
+[data-square][role=button] {cursor:pointer}
+[data-square]:focus-visible {outline-offset:-4px;z-index:3}
+aside {background:var(--panel);border:1px solid var(--border);border-radius:5px;padding:clamp(18px,2vw,26px)}
+section+section {margin-top:20px;padding-top:20px;border-top:1px solid var(--border)}
+.stack {display:grid;gap:12px}
+.turn {gap:12px}
+.stone {width:17px;height:17px;display:inline-block;border-radius:50%;background:var(--piece-white-fill)}
+.stone.black {background:var(--piece-black-fill);border:2px solid var(--piece-black-edge)}
+.inline code {padding:5px 9px;background:var(--raised);border-radius:3px;color:var(--text);font-size:14px}
+.inline {font-size:14px}
+button,input,select {font:inherit;color:inherit}
+button,select,label {cursor:pointer}
+button,.rating {border:1px solid var(--control-edge);border-radius:4px;padding:9px 15px;min-height:44px;background:var(--secondary-fill);color:var(--secondary-text)}
+button {gap:8px;font-weight:600;font-size:14px;line-height:1.25;justify-content:center}
+button:hover {background:var(--secondary-hover)}
+.primary {background:var(--primary-fill);border-color:var(--primary-fill);color:var(--primary-text)}
+.primary:hover {background:var(--primary-hover);border-color:var(--primary-hover)}
+button:disabled,input:disabled {opacity:.48;cursor:default}
+:focus-visible {outline:2px solid var(--focus);outline-offset:3px}
+.setting {min-height:44px;gap:12px}
+.setting input {appearance:none;flex:none;cursor:pointer;margin:0;width:42px;height:24px;border-radius:16px;
+  background:var(--raised);border:1px solid var(--control-edge);padding:3px}
+.setting input::before {content:"";display:block;border-radius:50%;width:16px;height:16px;background:var(--muted)}
+.setting input:checked {background:var(--accent);border-color:var(--accent)}
+.setting input:checked::before {transform:translateX(18px);background:var(--primary-text)}
+.options .actions {margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions button {padding:10px 5px}
+.feedback {display:flex;gap:10px;color:var(--text);background:var(--raised);border-radius:4px;font-size:14px;padding:12px}
+.feedback .icon {margin-top:2px}
+.ok {color:var(--feedback-success)}
+.warn {color:var(--feedback-warning)}
+.error {color:var(--feedback-error)}
+.loading {width:16px;height:16px;display:inline-block;border:2px solid currentColor;border-right-color:transparent;border-radius:50%}
+.target {display:grid;place-items:center;width:clamp(96px,9vw,120px);aspect-ratio:1;border:1px solid var(--control-edge);
+  background:var(--piece-black-fill);color:var(--piece-black-edge);font:600 48px/1 var(--font-mono)}
+.target.light {background:var(--piece-white-fill);color:var(--piece-white-edge)}
+.score {font:600 31px var(--font-mono);white-space:nowrap}
+.score span {color:var(--muted);font-weight:400}
+.segments {display:flex}
+.segments button {flex:1;padding:8px 4px;border-radius:0}
+.segments :first-child {border-radius:4px 0 0 4px}
+.segments :last-child {border-radius:0 4px 4px 0}
+.segments button+button {margin-left:-1px}
+.segments [aria-pressed=true] {background:var(--accent);color:var(--primary-text);border-color:var(--accent)}
+.rating {width:92px;font-size:16px}
+.cards {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.profile {display:flex;flex-direction:column;gap:12px;align-items:stretch;background:var(--panel);border:1px solid var(--border);border-radius:5px;padding:16px}
+.profile.chosen {border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.profile h2 {font-size:30px;margin-top:3px}
+.profile p {font-size:14px;flex:1}
+.art {image-rendering:pixelated;flex:none;width:54px;height:54px;background:var(--raised);border-radius:3px}
+.notice {margin-bottom:18px;background:var(--raised);padding:16px 18px;border-radius:4px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.notice p {margin-top:6px}
+.bar {margin-bottom:18px}
+.quote {margin:6px 0 10px;padding:12px 14px;background:var(--raised);border-radius:4px;line-height:1.55}
+.event {min-height:30px;color:var(--muted)}
+.event span {display:flex;align-items:center;gap:6px}
+.event .icon,.event .loading {width:14px;height:14px}
+.inspect {display:grid;grid-template-columns:1.25fr 1fr;gap:var(--gap);align-items:start}
+.samples {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));container-type:inline-size}
+.samples .sq {aspect-ratio:1}
+.samples .badge {font-size:2.5cqw}
+.samples .double {font-size:2cqw}
+.samples span {text-align:center;color:var(--muted);font-size:12px;padding-bottom:9px}
+.legend {display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.legend div {display:flex;align-items:center;gap:6px;font-size:14px}
+.inspect h3 {margin-bottom:10px}
+.inspect h3:not(:first-child) {margin-top:24px}
+.inspect p {font-size:14px;margin-top:12px}
+@media(max-width:960px) {
+  .cards {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .actions .icon {display:none}
+  .inspect {grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px) {
+  .wrap {width:min(94%,540px)}
+  .review {gap:8px;font-size:11px}
+  .review label {white-space:nowrap}
+  header .wrap {display:block;padding-top:13px}
+  header img {width:124px}
+  nav {justify-content:space-between;gap:0}
+  nav a {font-size:14px;min-height:46px}
+  main {padding-top:14px}
+  h1 {margin-bottom:14px;font-size:38px}
+  h2 {font-size:32px}
+  .play,.inspect {grid-template-columns:1fr;gap:14px}
+  aside {padding:16px}
+  section+section {margin-top:14px;padding-top:14px}
+  .cards {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .profile {padding:13px;gap:10px}
+  .profile button {padding-inline:4px}
+  .profile h2 {font-size:26px}
+  .profile .art {width:42px;height:42px}
+  .notice {padding:14px}
+  .restoring section:first-child {display:none}
+  .restoring section:nth-child(2) {border:none;padding:0;margin:0}
+  .restoring .setting {margin-bottom:6px}
+  .target {width:88px;font-size:40px}
+  .actions .icon {display:block}
+  .samples span {font-size:11px}
+}
+@media(max-width:465px) {
+  nav .icon {display:none}
+  .actions .icon {display:none}
+  .profile .between {flex-direction:column-reverse;align-items:start}
+  .profile .art {width:48px;height:48px}
+  .row button {flex:auto}
+  .feedback {padding:10px}
+}
+@media(max-width:360px) {
+  nav a {font-size:13px}
+  .review {font-size:10px;gap:4px}
+  .legend div {font-size:12px}
+  .samples span {font-size:10px}
+  .profile {padding:10px}
+  button {font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="review"><label for="states">Mockup review</label><select id="states"></select></div>
+<header><div class="wrap">
+  <img src="assets/logo.svg" alt="Chesscape">
+  <nav aria-label="Modes"></nav>
+</div></header>
+<main class="wrap"><h1></h1><div id="view"></div></main>
+<script>
+// This is a gallery of fixed positions. Controls link the examples together.
+const states = {
+  open:'Open Board · Standard', selected:'Open Board · Selected knight',
+  free:'Open Board · Free move', restore:'Open Board · Restore game', reset:'Open Board · Reset',
+  vision:'Vision · Dark target', 'vision-miss':'Vision · Miss', 'vision-hit':'Vision · Light target',
+  puzzles:'Puzzles · Opening applied', 'puzzle-miss':'Puzzles · Wrong attempt',
+  'puzzle-solved':'Puzzles · Complete', 'puzzle-loading':'Puzzles · Loading',
+  offline:'Agents · Offline roster', roster:'Agents · Online roster', reconnected:'Agents · Access restored',
+  game:'Agents · Playing', thinking:'Agents · Tool activity', retry:'Agents · Interrupted turn',
+  browsing:'Agents · Browse during game', replace:'Agents · Replace game', finished:'Agents · Checkmate',
+  pieces:'Design · Pieces & badges'
+};
+const artwork = {
+  open:'M3 3h18v18H3z M3 12h18 M12 3v18',
+  vision:'M12 2v4m0 12v4M2 12h4m12 0h4 M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0 M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0',
+  puzzles:'M4 4h6a2.5 2.5 0 1 1 5 0h5v6a2.5 2.5 0 1 0 0 5v5h-6a2.5 2.5 0 1 0-5 0H4v-6a2.5 2.5 0 1 1 0-5z',
+  roster:'M15 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 20v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1 M19 4q5 3 0 6M20 14q3 1 3 5',
+  flip:'M3 8h17l-4-4M21 16H4l4 4',
+  reset:'M4 4v6h6 M4 10a8 8 0 1 1 1 7',
+  check:'M4 12l5 5L20 6', warning:'M12 3 2 20h20z M12 9v4m0 3v.2',
+  error:'M5 5l14 14M19 5 5 19'
+};
+function icon(id, tone='') {
+  return '<svg aria-hidden="true" class="icon '+tone+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="'+artwork[id]+'"/></svg>';
+}
+const select=document.querySelector('#states'), view=document.querySelector('#view');
+for (const [id,label] of Object.entries(states)) select.add(new Option(label,id));
+const modes=['Open Board','Vision','Puzzles','Agents'];
+const links=['open','vision','puzzles','roster'];
+const names=['Pip','Patch','Kite','Mica','Rivet','Juno','Flint','Nyx','Sable','Cipher','Vesper','Axiom'];
+const styles=['Impulsive attacks','Inventive sacrifices','Rapid development','Patient defense','Straight exchanges','Tactical combinations','Attacking initiative','Calculated counterattacks','Positional pressure','Complex tactics','Precise endgames','Adaptive play'];
+const elo=i=>i===11?2400:800+150*i;
+const pieceNames={k:'King',q:'Queen',r:'Rook',b:'Bishop',n:'Knight',p:'Pawn'};
+const qualities={Book:'▤',Excellent:'!',Good:'✓',Inaccuracy:'?!',Mistake:'?',Blunder:'??'};
+let state,mode,agent=0,opponent=1,returnRoster='browsing',savedState='game';
+let target='d4',firstTry=4,solved=5,missed=false,orientation='White',visionStep=false;
+const options={flip:false,coords:true,quality:true,comment:true,tools:true};
+const btn=(text,id,primary=false)=>'<button class="'+(primary?'primary':'')+'" data-go="'+id+'">'+text+'</button>';
+const heading=label=>'<div class="meta">'+label+'</div>';
+const status=(text,side='')=>'<h2 class="turn">'+(side?'<i class="stone '+side+'"></i>':'')+text+'</h2>';
+const feedback=(text,tone='ok')=>'<div class="feedback">'+icon(({ok:'check',warn:'warning',error:'error'})[tone],tone)+text+'</div>';
+const toggle=(text,key,enabled=options[key],disabled=false)=>'<label class="setting">'+text+'<input type="checkbox" role="switch" data-option="'+key+'" '+(enabled?'checked':'')+(disabled?' disabled':'')+'></label>';
+const spinner='<i class="loading" aria-hidden="true"></i>';
+
+function piece(p) {
+  const side=p===p.toUpperCase()?'White':'Black',name=pieceNames[p.toLowerCase()];
+  return '<img class="pc" draggable="false" src="assets/pieces/'+side.toLowerCase()+'-'+name.toLowerCase()+'.svg" alt="'+side+' '+name.toLowerCase()+'">';
+}
+function badge(name) {
+  const symbol=qualities[name];
+  return '<b class="badge '+(symbol.length===2?'double':'')+'" style="--quality:var(--quality-'+name.toLowerCase()+')" role="img" aria-label="'+name+'">'+symbol+'</b>';
+}
+// Each miniature consists of piece placement, origin, destination and optional quality.
+const initial='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR';
+const e4='rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR';
+const e5='rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR';
+const free='rnbqkbnr/pppppppp/8/6N1/4P3/8/PPPP1PPP/RNBQKB1R';
+// haGiN after 18…Bxd5 and 19.Qxg7#.
+const puzzle='2r2rk1/p2nqppp/8/1p1b4/1P1Q4/P5P1/1B2PP1P/R4RK1';
+const solvedPuzzle='2r2rk1/p2nqpQp/8/1p1b4/1P6/P5P1/1B2PP1P/R4RK1';
+const empty='8/8/8/8/8/8/8/8';
+function position() {
+  if(mode===1) return [empty];
+  if(mode===2) return state==='puzzle-solved'?[solvedPuzzle,'d4','g7','Excellent']:[puzzle,'e6','d5'];
+  switch(state) {
+    case 'reset': return [initial];
+    case 'free': case 'restore': return [free,'g1','g5'];
+    case 'game': return [e5,'e7','e5','Book'];
+    case 'finished': return ['r1bqkb1r/pppp1Qpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR','h5','f7','Excellent'];
+    case 'pieces': return ['r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R','g8','f6','Book'];
+    default: return [e4,'e2','e4','Book'];
+  }
+}
+function board() {
+  const [fen,from,to,quality]=position();
+  const squares=fen.replace(/[1-8]/g,n=>' '.repeat(+n)).replaceAll('/','');
+  const flip=state!=='pieces'&&options.flip;
+  let cells='';
+  for(let i=0;i<64;i++) {
+    const j=flip?63-i:i,f=j%8,r=8-Math.floor(j/8),file='abcdefgh'[f],key=file+r,p=squares[j];
+    let cls=(f+r)%2?'sq dark':'sq';
+    if(key===from) cls+=' last origin';
+    if(key===to) cls+=' last arrival';
+    if(state==='selected'&&key==='b8') cls+=' selected';
+    if(state==='selected'&&['c6','a6'].includes(key)) cls+=' dest';
+    const sample=mode===1||['puzzles','puzzle-miss'].includes(state)||(['open','selected'].includes(state)&&key==='b8');
+    const action=sample?' role="button" tabindex="0" aria-label="'+key+(p!==' '?' '+pieceNames[p.toLowerCase()]:'')+'"':'';
+    cells+='<div data-square="'+key+'" class="'+cls+'"'+action+'>';
+    if(p!==' ') cells+=piece(p);
+    if(options.coords||state==='pieces') {
+      if(i%8===0) cells+='<small class="coord rank">'+r+'</small>';
+      if(i>=56) cells+='<small class="coord file">'+file+'</small>';
+    }
+    if((options.quality||state==='pieces')&&quality&&key===to) cells+=badge(quality);
+    cells+='</div>';
+  }
+  return '<div class="board" role="group" aria-label="Chessboard, '+(flip?'Black':'White')+' at bottom">'+cells+'</div>';
+}
+function specimens() {
+  const keys=Object.keys(pieceNames),quality=Object.keys(qualities);
+  let grid=Object.values(pieceNames).map(name=>'<span>'+name+'</span>').join('');
+  for(let row=0;row<4;row++) {
+    grid+=keys.map((key,i)=>'<div class="sq '+((row+i)%2?'dark':'')+'">'+piece(row<2?key.toUpperCase():key)+'</div>').join('');
+  }
+  const examples=['N','p','K','b','R','q'].map((p,i)=>'<div class="sq '+(i%2?'dark':'')+'">'+piece(p)+badge(quality[i])+'</div>').join('');
+  return '<div class="inspect"><figure>'+board()+'<p>Italian Game · 4. c3 Nf6</p></figure><div><h3>White &amp; Black</h3>'+
+    '<div class="samples">'+grid+'</div><h3>Move quality</h3><div class="samples">'+examples+'</div>'+
+    '<div class="legend" style="margin-top:14px">'+quality.map(q=>'<div>'+badge(q)+q+'</div>').join('')+'</div>'+
+    '<p>Place one badge at the upper right of the destination piece. A known book move takes precedence.</p></div></div>';
+}
+function openPanel() {
+  const exploring=['free','restore'].includes(state);
+  const info=exploring?'Move any piece to an empty square.':state==='reset'?'Standard starting position':
+    '<code>1. e4</code>King’s Pawn Opening';
+  const headingText=exploring?status('Free movement'):state==='reset'?status('White to move','white'):status('Black to move','black');
+  return '<section class="stack">'+heading('Position')+headingText+'<p class="inline">'+info+'</p></section>'+
+    '<section>'+toggle('Validate moves','validate',!exploring)+(state==='restore'?
+      '<div class="stack">'+feedback('Discard free moves and resume the saved game after 1. e4?','warn')+
+      '<div class="row">'+btn('Resume saved game','open',true)+btn('Cancel','free')+'</div></div>':'')+'</section>';
+}
+function visionPanel() {
+  const result=state==='vision-miss'?feedback('Try '+target+' again.','warn'):state==='vision-hit'?
+    feedback('Correct. Find the next square.'):'<p>Select the matching square.</p>';
+  return '<section class="stack">'+heading('Find this square')+'<div class="target '+(target==='c6'?'light':'')+'">'+target+'</div>'+result+'</section>'+
+    '<section class="stack">'+heading('Session')+'<div class="score">'+firstTry+' <span>/ '+solved+'</span></div><p>First-try solves / targets solved</p></section>'+
+    '<section class="stack">'+heading('Orientation')+'<div class="segments">'+['White','Black','Random'].map(name=>
+      '<button data-orientation="'+name+'" aria-pressed="'+(orientation===name)+'">'+name+'</button>').join('')+'</div></section>';
+}
+function puzzlePanel() {
+  const complete=state==='puzzle-solved',busy=state==='puzzle-loading';
+  const headline=busy?status(spinner+'Loading puzzle'):complete?status('Puzzle solved'):status('White to move','white');
+  const info=busy?'<p>Finding the closest rating…</p>':complete?feedback('19. Qxg7# · Checkmate'):
+    '<p class="inline"><code>18… Bxd5</code>Find mate in one.</p>';
+  return '<section class="stack">'+heading('Puzzle · 500 Elo')+headline+info+
+    (state==='puzzle-miss'?feedback('Try again. The position is unchanged.','warn'):'')+'</section>'+
+    '<section class="stack"><label class="between">Target rating <input class="rating" type="number" value="500" min="500" step="100" '+(busy?'disabled':'')+'></label>'+
+    (busy?'<button class="primary" disabled>'+spinner+'Loading…</button>':btn('New puzzle','puzzle-loading',true))+'</section>';
+}
+function portrait(index) {
+  const id = names[index].toLowerCase();
+  return '<img class="art" alt="" src="assets/agents/'+id+'-portrait.png">';
+}
+function agentPanel() {
+  const name=names[agent],thinking=state==='thinking',done=state==='finished',waiting=thinking||state==='retry';
+  const headline=done?'You won':waiting?'Agent turn':'Your turn';
+  const recent=waiting?'1. e4':done?'4. Qxf7#':'1. e4 e5';
+  const intro='<section class="stack"><div class="between"><div class="stack">'+heading(name+' · '+elo(agent)+' Elo')+
+    status((thinking?spinner:'')+headline)+'</div>'+portrait(agent)+'</div><p class="inline"><code>'+recent+'</code>'+
+    (done?'Checkmate':waiting?'Reply pending':'You play White')+'</p>';
+  const error=state==='retry'?feedback('Reply interrupted. Your move is saved.','error')+btn(icon('reset')+'Retry','thinking',true):'';
+  const quote=options.comment&&state==='game'?'<div class="quote">“'+(agent===0?'Your pawn’s in the center. Mine too! Now we’ve got a fight.':'Our pawns meet in the center. Neither of us has given an inch.')+'”</div>':'';
+  const tools=options.tools&&thinking?'<div class="event">Legal moves<span class="ok">'+icon('check')+'Complete</span></div><div class="event">Stockfish<span>'+spinner+'Started</span></div>':'';
+  return intro+error+'</section><section>'+toggle('Agent commentary','comment')+quote+toggle('Show tool activity','tools')+tools+'</section>'+
+    '<section class="stack">'+btn('Browse opponents','browsing')+'</section>';
+}
+function optionsPanel() {
+  const clear=['Reset board','Clear session','Clear puzzle','Clear game'][mode];
+
+  return '<section class="options">'+toggle('Board coordinates','coords')+
+    (mode===1?'':toggle('Move evaluation','quality',['free','restore'].includes(state)?false:options.quality,['free','restore'].includes(state)))+
+    '<div class="actions"><button data-flip>'+icon('flip')+'Flip board</button>'+btn(icon('reset')+clear,['reset','vision','puzzles','roster'][mode])+'</div></section>';
+}
+function roster() {
+  const offline=state==='offline',saved=!offline&&state!=='roster',replacing=state==='replace';
+  const resume=returnRoster==='reconnected'?'thinking':savedState;
+  let intro='';
+  if(replacing) intro='<div class="notice"><div><h3>Replace your game against '+names[agent]+'?</h3><p>Starting with '+names[opponent]+' clears the saved game.</p></div>'+
+    '<div class="row"><button class="primary" data-confirm>Replace game</button>'+btn('Cancel',returnRoster)+'</div></div>';
+  else if(saved) intro='<div class="notice"><div>'+heading(state==='reconnected'?'Access restored':'Saved game')+'<h3>'+names[agent]+' · '+elo(agent)+' Elo</h3></div>'+
+    btn('Resume '+names[agent],resume,true)+'</div>';
+  else if(!offline) intro='<p class="bar">Choose an opponent to start a game.</p>';
+  return intro+'<div class="cards">'+names.map((name,i)=>{
+    const active=saved&&i===agent,selected=saved&&i===(replacing?opponent:agent);
+    const action=offline?'':'<button data-agent="'+i+'" '+(replacing?'disabled':'')+'>'+(active?'Resume ':'Play ')+name+'</button>';
+    return '<article class="profile '+(selected?'chosen':'')+'"><div class="between"><div>'+heading(elo(i)+' Elo')+'<h2>'+name+'</h2></div>'+portrait(i)+'</div><p>'+styles[i]+'</p>'+action+'</article>';
+  }).join('')+'</div>';
+}
+function render() {
+  select.value=state;
+  const page=states[state].split(' · ')[0];
+  mode=modes.indexOf(page);
+  document.querySelector('h1').textContent=mode===-1?'Pieces & badges':page;
+  document.querySelector('nav').innerHTML=modes.map((name,i)=>'<a href="#'+links[i]+'" '+(i===mode?'aria-current="page"':'')+'>'+icon(links[i])+name+'</a>').join('');
+  if(mode===-1) view.innerHTML=specimens();
+  else if(['offline','roster','reconnected','browsing','replace'].includes(state)) view.innerHTML=roster();
+  else view.innerHTML='<div class="play">'+board()+'<aside class="'+(state==='restore'?'restoring':'')+'">'+[openPanel,visionPanel,puzzlePanel,agentPanel][mode]()+optionsPanel()+'</aside></div>';
+}
+function enter() {
+  state=Object.hasOwn(states,location.hash.slice(1))?location.hash.slice(1):'open';
+  if(state.startsWith('vision')&&!visionStep) {
+    target=state==='vision-hit'?'c6':'d4';
+    firstTry=4; solved=state==='vision-hit'?6:5; missed=state==='vision-miss';
+  }
+  if(['browsing','reconnected'].includes(state)) returnRoster=state;
+  if(state==='replace'&&opponent===agent) opponent=(agent+1)%12;
+  visionStep=false;
+  render();
+  if(mode===3||mode===-1) window.scrollTo(0,0);
+  if(state==='restore') view.querySelector('.row').scrollIntoView({block:'nearest'});
+}
+function go(id) {
+  if(location.hash==='#'+id) enter();
+  else location.hash=id;
+}
+select.onchange=()=>{
+  Object.assign(options,{flip:false,coords:true,quality:true,comment:true,tools:true});
+  orientation='White';agent=0;opponent=1;savedState='game';returnRoster='browsing';
+  go(select.value);
+};
+view.onkeydown=e=>{
+  if(e.target.matches('[data-square][role=button]')&&['Enter',' '].includes(e.key)) {
+    e.preventDefault();e.target.click();
+  }
+};
+view.onclick=e=>{
+  const t=e.target.closest('button,[data-square][role=button]');
+  if(!t) return;
+  const d=t.dataset;
+  if(d.go) {
+    if(d.go==='browsing') savedState=state;
+    if(d.go==='vision') {
+      firstTry=0;solved=0;target='d4';missed=false;visionStep=true;
+    }
+    go(d.go);
+  } else if('flip' in d) {
+    options.flip=!options.flip;
+    orientation=options.flip?'Black':'White';
+    render();
+  } else if(d.orientation) {
+    orientation=d.orientation;
+    options.flip=orientation==='Black'||(orientation==='Random'&&Math.random()<.5);
+    render();
+  } else if('confirm' in d) {
+    agent=opponent;go('game');
+  } else if('agent' in d) {
+    opponent=Number(d.agent);
+    if(state==='roster') {agent=opponent;go('game')}
+    else go(opponent!==agent?'replace':state==='reconnected'?'thinking':savedState);
+  } else if(d.square&&mode===1) {
+    visionStep=true;
+    if(d.square===target) {
+      solved++;
+      if(!missed) firstTry++;
+      missed=false;target=target==='d4'?'c6':'d4';
+      go('vision-hit');
+    } else {missed=true;go('vision-miss')}
+  } else if(d.square&&mode===2) go(d.square==='g7'?'puzzle-solved':'puzzle-miss');
+  else if(d.square&&mode===0) go(state==='open'?'selected':'open');
+};
+view.onchange=e=>{
+  const key=e.target.dataset.option;
+  if(key==='validate') go(e.target.checked?'restore':'free');
+  else if(key) {options[key]=e.target.checked;render()}
+};
+window.onhashchange=enter;
+enter();
+</script>
+</body>
+</html>

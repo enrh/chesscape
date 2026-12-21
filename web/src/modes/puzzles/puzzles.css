@@ -1,0 +1,11 @@
+@media (prefers-reduced-motion: no-preference) {
+  .puzzles-loading .loading {
+    animation: puzzle-spin 0.8s linear infinite;
+  }
+}
+
+@keyframes puzzle-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

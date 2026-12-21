@@ -1,0 +1,31 @@
+{
+  "name": "chesscape",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x",
+    "npm": "11.x"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/offline.mjs",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "chess.js": "1.4.0",
+    "react": "^19",
+    "react-dom": "^19",
+    "stockfish": "19.0.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "~5.9",
+    "vite": "^7",
+    "vitest": "^4"
+  }
+}

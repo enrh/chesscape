@@ -1,0 +1,16 @@
+/.scratch/runs/
+/.venv/
+/.agents/
+/.aws/
+/.codex/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.npmrc
+compose.override.yaml
+compose.override.yml

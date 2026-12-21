@@ -1,0 +1,34 @@
+import { test, expect } from "./site";
+
+test("Book and local WASM evaluation follow the committed destination", async ({page, site}) => {
+  await page.goto(site);
+  const square = (s: string) => page.locator('[data-square="' + s + '"]');
+  await square("e2").click();
+  await square("e4").click();
+  const badge = square("e4").locator(".quality-badge");
+  await expect(badge).toHaveAccessibleName("Book");
+  await expect(square("e4")).toHaveAccessibleName("e4, white pawn");
+  await expect(square("e4")).toHaveAccessibleDescription("Book");
+  await expect(badge).toHaveClass(/\bbadge\b/);
+  const cell = (await square("e4").boundingBox())!;
+  const box = (await badge.boundingBox())!;
+  expect(box.x).toBeGreaterThan(cell.x + cell.width / 2);
+  expect(box.y + box.height).toBeLessThan(cell.y + cell.height / 2);
+  const wasm = page.waitForResponse(response => response.url() === site + "engine/stockfish-19-lite-single.wasm");
+  await square("c7").click();
+  await square("c5").click();
+  const scored = square("c5").locator(".quality-badge");
+  await expect(scored).toHaveAccessibleName(/Excellent|Good|Inaccuracy|Mistake|Blunder/, {timeout: 20000});
+  expect((await wasm).headers()["content-type"]).toBe("application/wasm");
+  await expect(page.locator(".quality-badge")).toHaveCount(1);
+  await page.getByRole("switch", {name: "Move evaluation"}).click();
+  await expect(scored).toHaveCount(0);
+  await expect(square("c5")).toHaveAccessibleDescription("");
+  await page.getByRole("switch", {name: "Move evaluation"}).click();
+  await expect(scored).toBeVisible();
+  await page.getByRole("switch", {name: "Validate moves"}).click();
+  await expect(page.getByRole("switch", {name: "Move evaluation"})).toBeDisabled();
+  await square("c5").click();
+  await square("c4").click();
+  await expect(page.locator(".quality-badge")).toHaveCount(0);
+});

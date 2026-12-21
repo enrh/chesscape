@@ -1,0 +1,165 @@
+{
+  "pending": [
+    "e2e4",
+    "e7e5",
+    "g1f3"
+  ],
+  "histories": [
+    {
+      "name": "pending",
+      "moves": [
+        "e2e4",
+        "e7e5",
+        "g1f3"
+      ],
+      "accepted": true
+    },
+    {
+      "name": "third occurrence",
+      "moves": [
+        "g1f3",
+        "g8f6",
+        "f3g1",
+        "f6g8",
+        "g1f3",
+        "g8f6",
+        "f3g1",
+        "f6g8"
+      ],
+      "accepted": false
+    },
+    {
+      "name": "second occurrence",
+      "moves": [
+        "g1f3",
+        "g8f6",
+        "f3g1",
+        "f6g8"
+      ],
+      "accepted": true
+    },
+    {
+      "name": "mate",
+      "moves": [
+        "f2f3",
+        "e7e5",
+        "g2g4",
+        "d8h4"
+      ],
+      "accepted": false
+    },
+    {
+      "name": "'0000'",
+      "moves": [
+        "0000"
+      ],
+      "accepted": false
+    },
+    {
+      "name": "'G1F3'",
+      "moves": [
+        "G1F3"
+      ],
+      "accepted": false
+    },
+    {
+      "name": "'g1f3 '",
+      "moves": [
+        "g1f3 "
+      ],
+      "accepted": false
+    },
+    {
+      "name": "'e2e5'",
+      "moves": [
+        "e2e5"
+      ],
+      "accepted": false
+    },
+    {
+      "name": "'e2e4q'",
+      "moves": [
+        "e2e4q"
+      ],
+      "accepted": false
+    }
+  ],
+  "streams": [
+    {
+      "name": "zero tools",
+      "ndjson": "{\"event\":\"result\",\"move\":\"b8c6\",\"about\":\"White’s knight attacks my pawn.\"}\n",
+      "outcome": "commit"
+    },
+    {
+      "name": "split UTF-8",
+      "ndjson": "{\"event\":\"tool\",\"tool\":\"legal_moves\",\"status\":\"started\"}\n{\"event\":\"tool\",\"tool\":\"legal_moves\",\"status\":\"complete\"}\n{\"event\":\"result\",\"move\":\"b8c6\",\"about\":\"White’s knight attacks my pawn.\"}\n",
+      "outcome": "commit",
+      "splitByte": 162
+    },
+    {
+      "name": "unmatched",
+      "ndjson": "{\"event\":\"tool\",\"tool\":\"legal_moves\",\"status\":\"complete\"}\n{\"event\":\"result\",\"move\":\"b8c6\",\"about\":\"White’s knight attacks my pawn.\"}\n",
+      "outcome": "reject"
+    },
+    {
+      "name": "unfinished",
+      "ndjson": "{\"event\":\"tool\",\"tool\":\"legal_moves\",\"status\":\"started\"}\n{\"event\":\"result\",\"move\":\"b8c6\",\"about\":\"White’s knight attacks my pawn.\"}\n",
+      "outcome": "reject"
+    },
+    {
+      "name": "extra field",
+      "ndjson": "{\"extra\":0,\"event\":\"result\",\"move\":\"b8c6\",\"about\":\"White’s knight attacks my pawn.\"}\n",
+      "outcome": "reject"
+    },
+    {
+      "name": "missing newline",
+      "ndjson": "{\"event\":\"result\",\"move\":\"b8c6\",\"about\":\"White’s knight attacks my pawn.\"}",
+      "outcome": "reject"
+    },
+    {
+      "name": "duplicate",
+      "ndjson": "{\"event\":\"result\",\"move\":\"b8c6\",\"about\":\"White’s knight attacks my pawn.\"}\n{\"event\":\"result\",\"move\":\"b8c6\",\"about\":\"White’s knight attacks my pawn.\"}\n",
+      "outcome": "reject"
+    },
+    {
+      "name": "trailing",
+      "ndjson": "{\"event\":\"result\",\"move\":\"b8c6\",\"about\":\"White’s knight attacks my pawn.\"}\n{\"event\":\"tool\",\"tool\":\"legal_moves\",\"status\":\"started\"}\n",
+      "outcome": "reject"
+    },
+    {
+      "name": "provider error",
+      "ndjson": "{\"event\":\"tool\",\"tool\":\"legal_moves\",\"status\":\"started\"}\n{\"event\":\"error\",\"category\":\"model_unavailable\"}\n",
+      "outcome": "reject"
+    },
+    {
+      "name": "disconnect after result",
+      "ndjson": "{\"event\":\"result\",\"move\":\"b8c6\",\"about\":\"White’s knight attacks my pawn.\"}\n",
+      "outcome": "disconnect"
+    },
+    {
+      "name": "after reset",
+      "ndjson": "{\"event\":\"result\",\"move\":\"b8c6\",\"about\":\"White’s knight attacks my pawn.\"}\n",
+      "outcome": "stale"
+    },
+    {
+      "name": "after replacement",
+      "ndjson": "{\"event\":\"result\",\"move\":\"b8c6\",\"about\":\"White’s knight attacks my pawn.\"}\n",
+      "outcome": "stale"
+    },
+    {
+      "name": "0000",
+      "ndjson": "{\"event\":\"result\",\"move\":\"0000\",\"about\":\"White’s knight attacks my pawn.\"}\n",
+      "outcome": "reject"
+    },
+    {
+      "name": "a1a2",
+      "ndjson": "{\"event\":\"result\",\"move\":\"a1a2\",\"about\":\"White’s knight attacks my pawn.\"}\n",
+      "outcome": "reject"
+    },
+    {
+      "name": "B8C6",
+      "ndjson": "{\"event\":\"result\",\"move\":\"B8C6\",\"about\":\"White’s knight attacks my pawn.\"}\n",
+      "outcome": "reject"
+    }
+  ]
+}

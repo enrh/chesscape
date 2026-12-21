@@ -1,0 +1,48 @@
+import { test, expect } from "./site";
+
+test("practice, restore a missed target, solve both colors and clear the session", async ({ page, site }) => {
+  // With d4 excluded this draw selects b1, a light square.
+  await page.addInitScript(() => { Math.random = () => 0.02; });
+  await page.goto(site + "#vision");
+  const target = page.locator(".target");
+  const score = page.locator(".score");
+  const button = (name: string) => page.getByRole("button", { name, exact: true });
+  await expect(target).toHaveText("d4");
+  const dark = await target.evaluate(el => getComputedStyle(el).backgroundColor);
+  await expect(page.locator(".board img")).toHaveCount(0);
+  await button("Random").click();
+  await expect(page.getByRole("group", { name: "Chessboard, Black at bottom" })).toBeVisible();
+  const announcement = page.locator("aside [aria-live=polite] .feedback");
+  await button("a1, empty").click();
+  await expect(announcement).toHaveText("Selection 1. Try d4 again.");
+  await button("a1, empty").click();
+  await expect(announcement).toHaveText("Selection 2. Try d4 again.");
+  await page.getByRole("switch", { name: "Board coordinates" }).click();
+  const orientation = page.locator("aside").getByText("Orientation · Black at bottom");
+  await expect(orientation).toBeVisible();
+  await page.getByRole("link", { name: "Open Board" }).click();
+  await page.getByRole("link", { name: "Vision" }).click();
+  await page.reload();
+  await expect(orientation).toBeVisible();
+  await expect(button("Random")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".coord")).toHaveCount(0);
+  await expect(page.getByText("Try d4 again.")).toBeVisible();
+  await button("Flip board").click();
+  await expect(page.getByRole("group", { name: "Chessboard, White at bottom" })).toBeVisible();
+  await expect(target).toHaveText("d4");
+  await expect(score).toHaveText("0 / 0");
+  await button("d4, empty").click();
+  await expect(target).toHaveText("b1");
+  expect(await target.evaluate(el => getComputedStyle(el).backgroundColor)).not.toBe(dark);
+  await expect(score).toHaveText("0 / 1");
+  await button("b1, empty").click();
+  await expect(score).toHaveText("1 / 2");
+  await page.reload();
+  await expect(score).toHaveText("1 / 2");
+  await button("Clear session").click();
+  await page.reload();
+  await expect(score).toHaveText("0 / 0");
+  await expect(target).toHaveText("d4");
+  await expect(page.getByText("Select the matching square.")).toBeVisible();
+  await expect(page.getByRole("switch", { name: "Board coordinates" })).toBeChecked();
+});

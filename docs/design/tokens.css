@@ -1,0 +1,52 @@
+/* Enasis Network Palette • current and future palettes in pixelena/palette.html */
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("assets/fonts/BarlowCondensed-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --canvas: #151515;
+  --panel: #191919;
+  --raised: #272727;
+  --border: #444444;
+  --control-edge: #8B8B8B;
+  --text: #E9E9E9;
+  --muted: #B7B7B7;
+  --accent: #66FFCC;
+  --primary-fill: var(--accent);
+  --primary-text: #151515;
+  --primary-hover: #E9E9E9;
+  --secondary-fill: #272727;
+  --secondary-text: var(--text);
+  --secondary-hover: #444444;
+  --focus: var(--accent);
+  --square-light: #B7B7B7;
+  --square-dark: #595959;
+  --board-ink-light: #151515;
+  --board-ink-dark: #E9E9E9;
+  --piece-white-fill: #E9E9E9;
+  --piece-white-edge: #151515;
+  --piece-black-fill: #151515;
+  --piece-black-edge: #E9E9E9;
+  --selected: var(--accent);
+  --last-move: #E9E9E9;
+  --legal-move: #191919;
+  --board-keyline: #151515;
+  --board-halo: #E9E9E9;
+  --quality-book: #66CCFF;
+  --quality-excellent: #66FFCC;
+  --quality-good: #B7B7B7;
+  --quality-inaccuracy: #FFFF66;
+  --quality-mistake: #FF9900;
+  --quality-blunder: #FF6666;
+  --feedback-success: var(--quality-excellent);
+  --feedback-warning: var(--quality-inaccuracy);
+  --feedback-error: var(--quality-blunder);
+  --indicator-ink: #151515;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+}

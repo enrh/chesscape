@@ -1,0 +1,7 @@
+ARG API_IMAGE
+FROM ${API_IMAGE}
+USER root
+COPY controlled.py /app/controlled.py
+RUN chmod 0444 /app/controlled.py
+USER nobody
+CMD ["python", "-m", "uvicorn", "controlled:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]

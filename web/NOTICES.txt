@@ -1,0 +1,31 @@
+Chesscape distribution notices
+
+Puzzles: 5,000 positions from the Lichess puzzle database (CC0).
+https://database.lichess.org/#puzzles
+puzzles.json SHA-256: 7a7feadad04e3f32292b4aecddd2c4ff4e3d22b5e228a974549d40e4ac5d03d0
+
+Barlow Condensed SemiBold: SIL Open Font License, assets/fonts/OFL.txt.
+chess.js: BSD-2-Clause. React, React DOM and Scheduler: MIT.
+See licenses/ for the complete bundled library notices and versions.
+
+Stockfish.js 19.0.2, Stockfish 19 lite single-threaded JS and WASM:
+GPL version 3, licenses/stockfish.txt. Source and build scripts:
+https://github.com/nmrugg/stockfish.js/tree/v19.0.2
+With Node.js, make and Emscripten 6.0.9 on PATH:
+git clone --branch v19.0.2 https://github.com/nmrugg/stockfish.js.git
+cd stockfish.js
+node build.js --single-threaded --lite -f
+The build downloads the lite network, nn-61e7af4bb97d.nnue:
+https://tests.stockfishchess.org/api/nn/nn-61e7af4bb97d.nnue
+
+The API image includes Debian bookworm stockfish 15.1-4, GPL version 3.
+The source package descriptor lists both the upstream archive (containing
+src/nn-ad9b42354671.nnue) and Debian packaging and patches:
+https://deb.debian.org/debian/pool/main/s/stockfish/stockfish_15.1-4.dsc
+https://deb.debian.org/debian/pool/main/s/stockfish/stockfish_15.1.orig.tar.gz
+https://deb.debian.org/debian/pool/main/s/stockfish/stockfish_15.1-4.debian.tar.xz
+On bookworm with deb-src enabled and build-essential installed:
+apt-get build-dep stockfish=15.1-4
+apt-get source --compile stockfish=15.1-4
+Packaged copyright and license: /usr/share/doc/stockfish/copyright and
+/usr/share/common-licenses/GPL-3 in the API image.

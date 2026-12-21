@@ -1,0 +1,11 @@
+**
+!chesscape/provider.py
+!prototypes/agent-play/api.py
+!prototypes/agent-play/events.py
+!prototypes/agent-play/smoke.py
+!prototypes/agent-play/requirements.txt
+!require/api.txt
+!chesscape/api.py
+!chesscape/events.py
+!docs/design/assets/agents/profiles.json
+!web/NOTICES.txt

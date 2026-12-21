@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 72 72" role="img" aria-label="White bishop">
+  <g fill="#E9E9E9" stroke="#151515" stroke-width="4.5" fill-rule="evenodd" stroke-linejoin="round" paint-order="stroke fill">
+    <path d="M29 13a5 5 0 1 1 6 0l4 4-10 13 4 3 10-13q12 14-2 23H23Q6 32 29 13z"/>
+    <path d="M23 46h18l6 5H17z"/>
+    <path d="M16 54h32l6 7H10z"/>
+  </g>
+</svg>

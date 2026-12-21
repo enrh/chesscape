@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 72 72" role="img" aria-label="White pawn">
+  <g fill="#E9E9E9" stroke="#151515" stroke-width="4.5" fill-rule="evenodd" stroke-linejoin="round" paint-order="stroke fill">
+    <path d="M25 35a11 11 0 1 1 14 0l2 7 5 6v3H18v-3l5-6z"/>
+    <path d="M17 54h30l5 7H12z"/>
+  </g>
+</svg>

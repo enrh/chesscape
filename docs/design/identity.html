@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#151515"><title>Visual identity · Chesscape</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--text);font:16px/1.55 var(--font-body)}
+a{color:inherit;text-underline-offset:.25em}
+a:hover{color:var(--accent)}
+a:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+header{background:var(--panel);border-bottom:1px solid var(--border)}
+.wrap{width:min(1200px,calc(100% - 8vw));margin:auto}
+header .wrap,footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:70px}
+header img{width:143px;display:block}
+nav{display:flex;gap:24px;font:12px var(--font-mono);color:var(--muted)}
+nav a{text-decoration:none}
+main{padding:52px 0 32px}
+h1,h2,h3,h4,p,figure{margin:0}
+h1,h2,h3,.display{font-family:var(--font-display);font-weight:600;line-height:.97}
+h1{font-size:clamp(60px,8vw,108px);letter-spacing:-.035em}
+h2{font-size:clamp(42px,5vw,68px);letter-spacing:-.025em}
+h3{font-size:32px}
+.heading,.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.heading{margin:0 0 28px}.section-head{margin:64px 0 22px}
+.heading p,.section-head p{max-width:35ch;color:var(--muted);font-size:14px}
+.plate{display:grid;grid-template-columns:1.65fr 1fr;min-height:clamp(220px,24vw,310px)}
+.signature,.construction{position:relative;display:grid;place-items:center;overflow:hidden}
+.signature{background:var(--raised);padding:42px 8%}
+.signature>img{width:100%;max-width:530px}
+.caption,dt,.meta,.sample-name,code,.measure{font:12px/1.5 var(--font-mono)}
+.caption{position:absolute;bottom:16px;left:20px;color:var(--muted);font-size:11px}
+.construction{background:var(--accent);color:var(--primary-text);background-image:linear-gradient(#15151514 1px,transparent 1px),linear-gradient(90deg,#15151514 1px,transparent 1px);background-size:calc(100% / 12) calc(100% / 8)}
+.construction svg{width:48%;height:74%;overflow:visible}.construction .caption{color:inherit}
+.signature:before,.signature:after{content:'';position:absolute;width:10px;height:10px;border-color:var(--control-edge);border-style:solid}
+.signature:before{left:16px;top:16px;border-width:1px 0 0 1px}.signature:after{right:16px;bottom:16px;border-width:0 1px 1px 0}
+.marks{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:28px;background:var(--panel);padding:24px}
+.marks strong{font-weight:600}.marks p,.note{color:var(--muted);font-size:14px}.scale{display:flex;align-items:end;gap:24px;justify-content:flex-end}
+.scale figure{text-align:center}.scale img{display:block;margin:0 auto 6px}.scale figcaption{font:10px var(--font-mono);color:var(--muted)}
+.swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
+.swatches article{padding:64px 14px 12px;color:var(--text)}.swatches strong,.swatches code{display:block}
+.swatches strong{font-size:14px}.swatches code{font-size:11px}
+.swatches .darkink{color:var(--indicator-ink)}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:24px}
+.roles>div,.type>article,.feedback,.quality,.moves{background:var(--panel);padding:24px}
+dl{margin:16px 0 0}dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:6px 0}
+dt{color:var(--muted)}dd{margin:0;text-align:right;font:12px var(--font-mono)}
+.examples{display:flex;flex-wrap:wrap;gap:14px;margin:21px 0 12px}.example{display:inline-block;font-size:14px;font-weight:650;padding:9px 18px;border-radius:4px}
+.primary{background:var(--primary-fill);color:var(--primary-text)}.secondary{background:var(--secondary-fill);color:var(--secondary-text);border:1px solid var(--control-edge)}
+.focused{outline:2px solid var(--focus);outline-offset:3px}
+.type{display:grid;grid-template-columns:1.35fr 1fr;gap:2px}.type>article:first-child{background:var(--raised)}
+.sample-name{color:var(--muted)}.display{font-size:clamp(54px,7vw,96px);letter-spacing:-.03em;margin:24px 0}
+.reading{font-size:22px;line-height:1.3;margin:18px 0 25px}.mono{font:18px var(--font-mono);margin-top:10px}
+.board-section{display:grid;grid-template-columns:1.12fr 1fr;gap:2px}
+.board{display:grid;grid-template-columns:repeat(4,1fr);align-self:start}
+.square{position:relative;aspect-ratio:1;background:var(--square-dark);color:var(--board-ink-dark);display:grid;place-items:center}
+.light{background:var(--square-light);color:var(--board-ink-light)}
+.square small{position:absolute;bottom:4px;left:6px;font:11px var(--font-mono)}.square svg{width:65%;height:65%}
+.chosen:before,.past:before,.arrival:before{content:'';position:absolute;inset:3px;border:3px solid var(--selected);outline:2px solid var(--board-keyline);box-shadow:inset 0 0 0 2px var(--board-keyline)}
+.past:before,.arrival:before{inset:6px;border:2px dashed var(--last-move);outline:1px solid var(--board-keyline);box-shadow:none}
+.past:before{border-color:var(--board-ink-dark);outline:0}.light.past:before{border-color:var(--board-ink-light)}.arrival:before{border-style:solid}
+.dot{width:20%;aspect-ratio:1;border-radius:50%;background:var(--legal-move);box-shadow:0 0 0 2px var(--board-halo)}
+.chosen small,.past small,.arrival small{bottom:11px;left:11px}
+.moves ul{padding:0;margin:16px 0;list-style:none}.moves li{margin:6px 0;font-size:14px;color:var(--muted)}.moves b{color:var(--text)}
+.context{display:grid;grid-template-columns:1.35fr 1fr;gap:2px;margin-top:16px}
+.quality-list{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin:22px 0}
+.quality-list div,.feedback p{display:flex;align-items:center;gap:10px;font-size:14px}
+.badge{display:inline-grid;place-items:center;width:25px;height:25px;border:1px solid var(--board-keyline);border-radius:50%;color:var(--indicator-ink);font:bold 15px/1 var(--font-body)}
+.square .badge{position:absolute;top:12%;right:10%}.feedback p{margin-top:15px}.feedback b{font:600 16px var(--font-mono)}
+footer{background:var(--panel);padding:12px 0}footer .wrap{flex-wrap:wrap;font:12px var(--font-mono);color:var(--muted)}footer a{margin-right:12px}
+@media(max-width:750px){.heading,.section-head{align-items:flex-start;flex-direction:column;gap:12px}.section-head{margin-top:44px}.roles,.context,.board-section{grid-template-columns:1fr}.roles{gap:2px}.swatches{grid-template-columns:repeat(3,1fr)}.board{max-width:540px;width:100%}.marks{padding:18px}.scale{gap:16px}nav{gap:12px}}
+@media(max-width:540px){main{padding-top:32px}nav a[href="#type"]{display:none}header img{width:112px}header .wrap{gap:12px;min-height:56px}.plate{grid-template-columns:1.5fr 1fr;min-height:156px}.caption{bottom:8px;left:9px;font-size:9px}.construction svg{width:68%}.signature{padding:24px 5%}.marks,.type{grid-template-columns:1fr}.scale{justify-content:flex-start}.swatches article{padding:42px 8px 9px}.board small{font-size:9px}.square .badge{height:19px;width:19px;font-size:12px}.display{margin:16px 0}.roles>div,.type>article,.quality,.feedback,.moves{padding:18px}}
+</style></head>
+<body><header><div class="wrap"><a href="#marks" aria-label="Chesscape visual identity"><img src="assets/logo.svg" alt="Chesscape"></a><nav aria-label="Reference sections"><a href="#palette">Palette</a><a href="#type">Type</a><a href="#board">Board</a></nav></div></header>
+<main class="wrap"><section id="marks"><div class="heading"><h1>Visual identity</h1><p>The marks, colors and notation used across Chesscape’s four board activities.</p></div>
+<div class="plate"><figure class="signature"><img src="assets/logo.svg" alt="Chesscape horizontal signature"><figcaption class="caption">Horizontal signature</figcaption></figure>
+<figure class="construction"><svg viewBox="0 0 64 64" role="img" aria-label="Knight silhouette on its construction grid"><g stroke="#151515" opacity=".25" fill="none" stroke-width=".24"><path d="M-20 3h104M-20 61h104M5-12v90M57-12v90M-10 51 56-27M-15 88 75-2"/><circle cx="32" cy="32" r="31"/></g><g fill="#151515" fill-rule="evenodd"><g fill="#151515" fill-rule="evenodd"><path d="M5 33 21 14 23 3 31 9 38 5 50 17 57 32 57 43 49 51H20v-5l15-16-7-1-8 8h-9z M20 24h6l4-5h-6z M39 12l9 16 4 3-5-12z"/><path d="M18 54h32l5 7H12z"/></g></g></svg><figcaption class="caption">Knight · 64-unit master</figcaption></figure></div>
+<div class="marks"><div><strong>Application marks</strong><p>The cutout eye, stepped muzzle and split plinth carry through to the compact icon. Use the simplified favicon at 16 px.</p></div><div class="scale"><figure><img src="assets/icon.svg" width="64" height="64" alt="Application icon"><figcaption>64 px</figcaption></figure><figure><img src="assets/icon.svg" width="32" height="32" alt="Application icon"><figcaption>32 px</figcaption></figure><figure><img src="assets/favicon.svg" width="16" height="16" alt="Browser favicon"><figcaption>16 px</figcaption></figure></div></div></section>
+<section id="palette"><div class="section-head"><h2>Palette</h2><p>Grayscale defines the playing surface. Mint marks the primary action, selection and focus.</p></div><div class="swatches"><article class="" style="background:#151515"><strong>Canvas</strong><code>#151515</code></article><article class="" style="background:#272727"><strong>Raised</strong><code>#272727</code></article><article class="" style="background:#444444"><strong>Divider</strong><code>#444444</code></article><article class="darkink" style="background:#B7B7B7"><strong>Muted</strong><code>#B7B7B7</code></article><article class="darkink" style="background:#E9E9E9"><strong>Text</strong><code>#E9E9E9</code></article><article class="darkink" style="background:#66FFCC"><strong>Accent</strong><code>#66FFCC</code></article></div>
+<div class="roles"><div><h3>Surfaces &amp; text</h3><dl><div><dt>Application / panel</dt><dd>#151515 / #191919</dd></div><div><dt>Raised surface / divider</dt><dd>#272727 / #444444</dd></div><div><dt>Control edge</dt><dd>#8B8B8B</dd></div><div><dt>Primary / secondary text</dt><dd>#E9E9E9 / #B7B7B7</dd></div></dl></div><div><h3>Interaction</h3><div class="examples" aria-label="Static control appearance samples"><span class="example primary">Primary</span><span class="example secondary">Secondary</span><span class="example secondary focused">Focus</span></div><p class="note">Use dark ink on mint. Primary hover turns pale gray. Secondary controls use a gray edge and lighten on hover. A separate mint outline identifies keyboard focus.</p></div></div></section>
+<section id="type"><div class="section-head"><h2>Typography</h2></div><div class="type"><article><p class="sample-name">Barlow Condensed · Semibold</p><p class="display">Open Board</p><p class="note">Compact headings leave room for the board at narrow widths.</p></article><article><p class="sample-name">System sans · Regular</p><p class="reading">White to move.</p><p class="sample-name">System monospace · Regular</p><p class="mono">a1 &nbsp;d4 &nbsp;Nf3 &nbsp;O-O</p></article></div></section>
+<section id="board"><div class="section-head"><h2>Board language</h2><p>Square treatments stay legible on both values. Each state has a distinct shape or line style.</p></div>
+<div class="board-section"><div class="board" role="img" aria-label="Board sample with d4 selected, f5 available, e6 previous origin and g5 previous destination, with a white knight on d4 and a black knight on g5"><div class="square  "><small>d6</small></div><div class="square light past"><small>e6</small></div><div class="square  "><small>f6</small></div><div class="square light "><small>g6</small></div><div class="square light "><small>d5</small></div><div class="square  "><small>e5</small></div><div class="square light "><i class="dot"></i><small>f5</small></div><div class="square  arrival"><svg class="piece-black" viewBox="-2 -2 68 68" aria-hidden="true"><g fill="var(--piece-black-fill)" stroke="var(--piece-black-edge)" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill" fill-rule="evenodd"><path d="M5 33 21 14 23 3 31 9 38 5 50 17 57 32 57 43 49 51H20v-5l15-16-7-1-8 8h-9z M20 24h6l4-5h-6z M39 12l9 16 4 3-5-12z"/><path d="M18 54h32l5 7H12z"/></g></svg><b class="badge" style="background:var(--quality-excellent)">!</b><small>g5</small></div><div class="square  chosen"><svg class="piece-white" viewBox="-2 -2 68 68" aria-hidden="true"><g fill="var(--piece-white-fill)" stroke="var(--piece-white-edge)" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill" fill-rule="evenodd"><path d="M5 33 21 14 23 3 31 9 38 5 50 17 57 32 57 43 49 51H20v-5l15-16-7-1-8 8h-9z M20 24h6l4-5h-6z M39 12l9 16 4 3-5-12z"/><path d="M18 54h32l5 7H12z"/></g></svg><small>d4</small></div><div class="square light "><small>e4</small></div><div class="square  "><small>f4</small></div><div class="square light "><small>g4</small></div></div><div class="moves"><h3>Squares &amp; moves</h3><dl><div><dt>Light / dark square</dt><dd>#B7B7B7 / #595959</dd></div></dl><ul><li><b>Selected</b> · Mint frame with an ink keyline</li><li><b>Valid destination</b> · Dark dot with a pale halo</li><li><b>Previous origin</b> · Dashed inset frame</li><li><b>Previous destination</b> · Solid inset frame</li></ul><p class="note">Use dark coordinates on light squares and pale coordinates on dark squares. Keep selection outermost when states overlap.</p></div></div>
+<div class="context"><div class="quality"><h3>Move quality</h3><div class="quality-list"><div><b class="badge" style="background:var(--quality-book)">▤</b>Book</div><div><b class="badge" style="background:var(--quality-excellent)">!</b>Excellent</div><div><b class="badge" style="background:var(--quality-good)">✓</b>Good</div><div><b class="badge" style="background:var(--quality-inaccuracy)">?!</b>Inaccuracy</div><div><b class="badge" style="background:var(--quality-mistake)">?</b>Mistake</div><div><b class="badge" style="background:var(--quality-blunder)">??</b>Blunder</div></div><p class="note">Attach one badge to the upper-right of the piece. Supply the classification as its accessible name.</p></div><div class="feedback"><h3>Panel feedback</h3><p><b style="color:var(--feedback-success)">✓</b> Correct square</p><p><b style="color:var(--feedback-warning)">△</b> Try another square</p><p><b style="color:var(--feedback-error)">×</b> Agent turn failed</p></div></div></section></main>
+<footer><div class="wrap"><span>Chesscape / Identity sources</span><div><a href="tokens.css">Design tokens</a><a href="assets/logo.svg">Logo</a><a href="assets/icon.svg">App icon</a><a href="assets/favicon.svg">Favicon</a><a href="https://github.com/enasisnetwork/pixelena/blob/main/palette.html">Enasis palette ↗</a></div></div></footer></body></html>

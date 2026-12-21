@@ -1,0 +1,13 @@
+FROM python:3.13-slim-bookworm
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends stockfish=15.1-4 && rm -rf /var/lib/apt/lists/*
+COPY web/NOTICES.txt /usr/share/doc/chesscape/NOTICES.txt
+RUN chmod 0444 /usr/share/doc/chesscape/NOTICES.txt
+COPY require/api.txt requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+COPY chesscape/api.py chesscape/events.py chesscape/provider.py chesscape/
+COPY docs/design/assets/agents/profiles.json docs/design/assets/agents/
+ENV PYDANTIC_AI_NO_BANNER=1 PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+RUN chmod -R a+rX /app
+USER nobody
+CMD ["python", "-m", "uvicorn", "chesscape.api:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
