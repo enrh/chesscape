@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Black knight">
+  <path fill="none" stroke="#b7b7b7" stroke-linejoin="round" stroke-width="4.7" d="M12 39L6 32L22 14L24 7L31 12L36 7L48 19L53 32V46H27L35 36L37 27L32 30L24 31L18 38ZM21 46H53L58 55H16Z"/>
+  <path fill="#191919" d="M12 39L6 32L22 14L24 7L31 12L36 7L48 19L53 32V46H27L35 36L37 27L32 30L24 31L18 38ZM21 46H53L58 55H16Z"/>
+  <path fill="#444444" d="M32 12L44 22L48 33V46H53V32L48 19L36 7ZM47 46H53L58 55H52Z"/>
+  <path fill="none" stroke="#0d0d0d" stroke-linejoin="round" stroke-width="2.5" d="M12 39L6 32L22 14L24 7L31 12L36 7L48 19L53 32V46H27L35 36L37 27L32 30L24 31L18 38ZM21 46H53L58 55H16Z"/>
+  <path fill="none" stroke="#b7b7b7" stroke-width="2.5" d="M31 12L40 21M22 46H52"/>
+  <path fill="#b7b7b7" d="M22 23H28L30 18H25Z"/>
+</svg>

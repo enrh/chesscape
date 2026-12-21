@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chesscape · Visual identity</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="reference.css">
+</head><body>
+<header><div class="mast"><img src="assets/app-icon.svg" alt=""><h1>Chesscape / Visual identity</h1></div>
+<nav aria-label="Reference sections"><a href="#signature">Signature</a><a href="#palette">Palette</a><a href="#board">Board</a></nav></header>
+<main>
+<section class="hero" id="signature" aria-label="Signature and app icons">
+<figure class="signature"><figcaption class="eyebrow">Primary signature</figcaption>
+<img src="assets/logo.svg" alt="Chesscape, with a turquoise knight">
+<div class="assetline"><span>Stepped knight / cut lettering</span><a href="assets/logo.svg">Logo SVG</a></div></figure>
+<div class="icons"><span class="eyebrow">Icon scale</span>
+<div class="specimens">
+<figure><img class="large" width="72" height="72" src="assets/app-icon.svg" alt="Chesscape app icon"><figcaption>App icon</figcaption></figure>
+<figure><img width="32" height="32" src="assets/mark.svg" alt="Knight mark"><figcaption>Mark</figcaption></figure>
+<figure><img width="16" height="16" src="assets/favicon.svg" alt="Chesscape favicon"><figcaption>16 px</figcaption></figure></div>
+<div class="assetline"><a href="assets/app-icon.svg">App icon</a><a href="assets/mark.svg">Mark</a><a href="assets/favicon.svg">Favicon</a></div></div></section>
+<div class="pair">
+<section class="card" id="palette"><h2>Core palette</h2><dl class="swatches"><div><dt><i style="--sample:var(--canvas)"></i>Canvas</dt><dd>#0D0D0D</dd></div>
+<div><dt><i style="--sample:var(--surface)"></i>Panel</dt><dd>#191919</dd></div>
+<div><dt><i style="--sample:var(--surface-raised)"></i>Raised</dt><dd>#272727</dd></div>
+<div><dt><i style="--sample:var(--border)"></i>Border</dt><dd>#444444</dd></div>
+<div><dt><i style="--sample:var(--ink)"></i>Text</dt><dd>#E9E9E9</dd></div>
+<div><dt><i style="--sample:var(--accent)"></i>Accent</dt><dd>#66FFCC</dd></div></dl>
+<p class="note">Charcoal surfaces frame the board. Turquoise picks out the selected square, keyboard focus and primary action.</p>
+</section>
+<section class="card"><h2>Type &amp; controls</h2>
+<div class="type-row"><span class="display">Open Board</span><small>Display / bold</small></div>
+<div class="type-row"><span>White to move</span><small>System / regular</small></div>
+<div class="type-row"><code>21. Nf3+ Kd7</code><small>Mono / notation</small></div>
+<div class="controls" aria-label="Control appearance samples"><span class="sample primary">Primary</span><span class="sample secondary">Secondary</span><span class="sample secondary focus">Focused</span></div>
+</section></div>
+<div class="pair">
+<section class="card" id="board"><h2>Board language</h2>
+<div class="study"><figure><div class="board" role="img" aria-label="Board detail. Knight selected on b2. Dots on a4, c4 and d1 mark legal moves. A capture ring surrounds a pawn that moved from d4 to d3.">
+<span class="tile" data-rank="4"><i class="dot"></i></span>
+<span class="tile dark"></span>
+<span class="tile"><i class="dot"></i></span>
+<span class="tile dark"><i class="origin"></i></span>
+<span class="tile dark" data-rank="3"></span>
+<span class="tile"></span>
+<span class="tile dark"></span>
+<span class="tile">♟︎<i class="ring"></i><i class="dest"></i></span>
+<span class="tile" data-rank="2"></span>
+<span class="tile dark selected">♘</span>
+<span class="tile"></span>
+<span class="tile dark"></span>
+<span class="tile dark" data-file="a" data-rank="1"></span>
+<span class="tile" data-file="b"></span>
+<span class="tile dark" data-file="c"></span>
+<span class="tile" data-file="d"><i class="dot"></i></span></div><figcaption class="board-caption">#B7B7B7 / #595959</figcaption></figure>
+<dl class="key"><div><dt class="selected"></dt><dd>Selected square</dd></div>
+<div><dt class=""><i class="dot"></i></dt><dd>Legal move</dd></div>
+<div><dt class=""><i class="ring"></i></dt><dd>Legal capture</dd></div>
+<div><dt class=""><i class="origin"></i></dt><dd>Last move · from</dd></div>
+<div><dt class=""><i class="dest"></i></dt><dd>Last move · to</dd></div></dl></div>
+</section>
+<section class="card"><h2>Move quality</h2>
+<div class="qualities"><span class="chip"><b class="badge" style="--quality:var(--move-book)" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 5Q6 2 2 4v11q4-2 8 1 4-3 8-1V4q-4-2-8 1Zm0 0v11"/></svg></b>Book</span>
+<span class="chip"><b class="badge" style="--quality:var(--move-excellent)" aria-hidden="true">!</b>Excellent</span>
+<span class="chip"><b class="badge" style="--quality:var(--move-good)" aria-hidden="true">✓</b>Good</span>
+<span class="chip"><b class="badge" style="--quality:var(--move-inaccuracy)" aria-hidden="true">?!</b>Inaccuracy</span>
+<span class="chip"><b class="badge" style="--quality:var(--move-mistake)" aria-hidden="true">?</b>Mistake</span>
+<span class="chip"><b class="badge" style="--quality:var(--move-blunder)" aria-hidden="true">??</b>Blunder</span></div>
+<p class="note">Anchor the badge to the upper-right of the piece. Keep its symbol clear of the silhouette and include the classification in the accessible move description. Book takes precedence when known.</p>
+<h3 style="margin-top:19px">Activity feedback</h3>
+<div class="signal"><span><b style="color:var(--status-success)">✓</b>Correct</span><span><b style="color:var(--status-waiting)">◷</b>Agent turn</span><span><b style="color:var(--status-error)">×</b>Interrupted</span></div></section></div>
+</main><footer><span>Palette source · <a href="https://github.com/enasisnetwork/pixelena/blob/main/palette.html">Enasis Network / Pixelena</a></span><a href="tokens.css">Design tokens ↗</a></footer>
+</body></html>

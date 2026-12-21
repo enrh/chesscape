@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="White king">
+  <path fill="#e9e9e9" d="M29 4H35V9H41V15H35V21L43 17H49L54 22V28L43 40L47 46H17L21 40L10 28V22L15 17H21L29 21V15H23V9H29ZM15 46H49L54 55H10Z"/>
+  <path fill="#b7b7b7" d="M50 21V27L39 39L42 46H47L43 40L54 28V22L49 17H44ZM43 46H49L54 55H48Z"/>
+  <path fill="none" stroke="#0d0d0d" stroke-linejoin="round" stroke-width="2.5" d="M29 4H35V9H41V15H35V21L43 17H49L54 22V28L43 40L47 46H17L21 40L10 28V22L15 17H21L29 21V15H23V9H29ZM15 46H49L54 55H10Z"/>
+  <path fill="none" stroke="#0d0d0d" stroke-width="2.5" d="M20 39H44M32 21V31M16 46H48"/>
+</svg>

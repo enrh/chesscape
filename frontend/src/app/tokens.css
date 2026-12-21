@@ -1,0 +1,39 @@
+/* Enasis Network · Pixelena GRAY 1L, GRAY 1D, TURQ 1L and legacy GRAY.
+   Contextual hues are reserved for classified moves and status messages. */
+:root {
+  color-scheme: dark;
+  --canvas: #0d0d0d;
+  --surface: #191919;
+  --surface-raised: #272727;
+  --border: #444444;
+  --control-border: #8b8b8b;
+  --ink: #e9e9e9;
+  --ink-secondary: #b7b7b7;
+  --accent: #66ffcc;
+  --on-accent: #071a13;
+  --primary: var(--accent);
+  --primary-ink: var(--on-accent);
+  --secondary: var(--surface-raised);
+  --secondary-ink: var(--ink);
+  --focus: var(--accent);
+  --square-light: #b7b7b7;
+  --square-dark: #595959;
+  --board-ink: #0d0d0d;
+  --board-paper: #e9e9e9;
+  --move-selection: var(--accent);
+  --move-last: var(--board-paper);
+  --move-legal: var(--board-ink);
+  --move-capture: var(--board-ink);
+  --move-book: #66ccff;
+  --move-excellent: #66ffcc;
+  --move-good: #e9e9e9;
+  --move-inaccuracy: #ffff66;
+  --move-mistake: #ff9900;
+  --move-blunder: #ff6666;
+  --status-success: var(--accent);
+  --status-waiting: var(--ink-secondary);
+  --status-error: var(--move-blunder);
+  --type-display: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  --type-body: system-ui, sans-serif;
+  --type-notation: ui-monospace, "Cascadia Mono", "Liberation Mono", monospace;
+}

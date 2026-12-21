@@ -1,0 +1,21 @@
+.layout.agents-roster { grid-template-columns: minmax(0, 1fr) }
+.agents-roster .person { border: 0; text-align: left }
+.agents-roster [data-portrait] { width: 48px; height: 48px; image-rendering: pixelated }
+.agents-roster .agent-figure { width: clamp(90px, 11vw, 144px); height: auto; image-rendering: pixelated }
+.agents-roster .profile { align-items: center }
+.roster-actions:empty { display: none }
+@media (max-width: 690px) {
+  .agents-roster .people { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .agents-roster .person { grid-template-columns: 1fr auto; gap: 5px }
+  .agents-roster [data-portrait] { grid-column: 1 / -1; width: 36px; height: 36px }
+}
+.agents-roster .profile [data-portrait] { width: clamp(36px, 6vw, 72px); height: auto }
+@media (max-width: 420px) {
+  .agents-roster .agent-figure { width: 72px }
+  .agents-roster .profile h2 small { display: block; margin: 3px 0 0 }
+}
+
+.agent-confirm { border: 0; padding: 0; color: inherit; background: transparent; max-width: min(28rem, 90vw) }
+.agent-confirm::backdrop { background: rgb(0 0 0 / 65%) }
+.roster-actions { display: flex; gap: 0.6rem; flex-wrap: wrap }
+.roster-actions .button.primary:hover, .panel .actions button.primary[data-action="retry"]:hover { color: var(--primary-ink) }

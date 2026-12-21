@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")/.."
+# Check exactly what the wrapper passes to the Compose executable.
+temp=$(mktemp -d)
+trap 'rm -rf "$temp"' EXIT
+cat > "$temp/docker" <<'MOCK'
+#!/usr/bin/env bash
+set -eu
+[[ ! -v COMPOSE_ENV_FILES && $COMPOSE_DISABLE_ENV_FILE == 1 ]]
+case $expected in
+  openai) [[ $OPENAI_API_KEY == test-openai && ! -v ANTHROPIC_API_KEY ]] ;;
+  anthropic) [[ $ANTHROPIC_API_KEY == test-anthropic && ! -v OPENAI_API_KEY ]] ;;
+  none) [[ ! -v ANTHROPIC_API_KEY && ! -v OPENAI_API_KEY ]] ;;
+esac
+MOCK
+chmod +x "$temp/docker"
+export PATH="$temp:$PATH" COMPOSE_ENV_FILES="$temp/unused"
+export OPENAI_API_KEY=test-openai ANTHROPIC_API_KEY=test-anthropic
+export CHESSCAPE_MODEL=openai:test expected=none CHESSCAPE_SCRIPTED=0
+for command in build config ps logs down; do deploy/compose "$command"; done
+deploy/compose run --rm frontend true
+if deploy/compose config --environment > "$temp/output" 2>&1; then exit 1; fi
+if grep -qE 'test-openai|test-anthropic' "$temp/output"; then exit 1; fi
+if deploy/compose up --env-file="$temp/unused"; then exit 1; fi
+for provider in openai anthropic; do
+  CHESSCAPE_MODEL="$provider:test" expected="$provider" deploy/compose up -d --no-build
+  CHESSCAPE_MODEL="$provider:test" expected="$provider" deploy/compose run --rm api true
+  CHESSCAPE_MODEL="$provider:test" CHESSCAPE_SCRIPTED=1 deploy/compose up api
+done
+if CHESSCAPE_DIST=alternate deploy/accept; then exit 1; else [[ $? == 2 ]]; fi
+echo "Deployment environment regressions passed"

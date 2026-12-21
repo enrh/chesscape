@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Chesscape">
+<rect width="80" height="80" rx="15" fill="#151515"/>
+<g transform="translate(8 9)" fill="#66ffcc"><path fill-rule="evenodd" d="M12 40 6 33 22 14 24 6 31 11 36 6 48 19 53 32 53 43 31 43 35 36 37 27 32 30 24 31 18 39ZM23 22h5l2-4h-5Z"/><path d="M21 47h32l5 9H16z"/></g>
+</svg>

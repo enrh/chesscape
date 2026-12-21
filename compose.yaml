@@ -1,0 +1,18 @@
+name: ${COMPOSE_PROJECT_NAME:?set a unique run project}
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: deploy/frontend.Dockerfile
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:?assign frontend port}:80"
+  api:
+    build:
+      context: .
+      dockerfile: deploy/api.Dockerfile
+    environment:
+      - CHESSCAPE_MODEL
+      - CHESSCAPE_EFFORT
+      - ${CHESSCAPE_KEY_NAME:?use deploy/compose to select the provider}
+    ports:
+      - "127.0.0.1:${API_PORT:?assign api port}:8080"

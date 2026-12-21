@@ -1,0 +1,23 @@
+name: ${COMPOSE_PROJECT_NAME:?set a unique chesscape-agent-play project for this run}
+services:
+  api:
+    build: .
+    volumes:
+      - ../../backend/provider.py:/app/backend/provider.py:ro
+    environment:
+      CHESSCAPE_MODEL: ${CHESSCAPE_MODEL:-}
+      CHESSCAPE_EFFORT: ${CHESSCAPE_EFFORT:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    command: python api.py
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/ready', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 12
+  smoke:
+    build: .
+    depends_on:
+      api:
+        condition: service_healthy
+    command: python smoke.py

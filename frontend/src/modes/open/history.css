@@ -1,0 +1,16 @@
+td.open-current {
+  padding-right: 36px;
+}
+
+.open-symbol {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+}
+
+.open-current .open-symbol .icon {
+  position: static;
+}

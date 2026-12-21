@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Black bishop">
+  <path fill="none" stroke="#b7b7b7" stroke-linejoin="round" stroke-width="4.7" d="M14 46L17 41L26 38L19 30V24L29 13L28 11V8L30 6H34L36 8V11L35 13L45 24V30L38 38L47 41L50 46ZM14 46H50L55 55H9Z"/>
+  <path fill="#191919" d="M14 46L17 41L26 38L19 30V24L29 13L28 11V8L30 6H34L36 8V11L35 13L45 24V30L38 38L47 41L50 46ZM14 46H50L55 55H9Z"/>
+  <path fill="#444444" d="M32 14L40 24V30L33 38L42 41L44 46H50L47 41L38 38L45 30V24L35 13ZM44 46H50L55 55H49Z"/>
+  <path fill="none" stroke="#0d0d0d" stroke-linejoin="round" stroke-width="2.5" d="M14 46L17 41L26 38L19 30V24L29 13L28 11V8L30 6H34L36 8V11L35 13L45 24V30L38 38L47 41L50 46ZM14 46H50L55 55H9Z"/>
+  <path fill="none" stroke="#b7b7b7" stroke-width="2.5" d="M25 38H39M31 29L40 19M15 46H49"/>
+</svg>

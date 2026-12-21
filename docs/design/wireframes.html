@@ -1,0 +1,316 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chesscape · Wireframes</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#101111;color:#e9e9e9;font:16px/1.45 system-ui,sans-serif}header,main{width:min(940px,calc(100% - 48px));margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:25px 0;border-bottom:1px solid #454949;gap:14px}header img{width:173px;height:auto;display:block}nav{display:flex;gap:4px;flex-wrap:wrap}a{color:inherit;text-decoration:none}nav a,.button{display:inline-block;padding:8px 12px;border:1px solid #565a59;font-size:14px;font-weight:600}nav a{border-color:transparent}a:hover,a:focus-visible{outline:2px solid #6fc}section{padding:38px 0 48px;border-bottom:1px solid #434646;scroll-margin-top:10px}h1,h2,h3,p,figure,ol{margin:0}h1{font-size:clamp(32px,4vw,47px);letter-spacing:-.055em;line-height:1.1;margin:0 0 20px}h2{font-size:22px;letter-spacing:-.03em}h3{font-size:12px;font-weight:650;color:#bdbfbf;letter-spacing:.09em;text-transform:uppercase;margin-bottom:9px}.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(265px,1fr);gap:20px;align-items:start}.board{display:grid;grid-template-rows:repeat(8,minmax(0,1fr));grid-template-columns:repeat(8,1fr);aspect-ratio:1;container-type:inline-size;overflow:hidden}.sq{position:relative;display:grid;place-items:center;background:#b7b7b7;color:#151616;font:9.6cqw/1 'DejaVu Sans',serif}.dark{background:#595959}.white{color:#fafafa;-webkit-text-stroke:.22cqw #212121}.sq small{position:absolute;font:600 max(10px,1.9cqw) monospace;color:#292929}.dark small{color:white}.rank{left:3%;top:3%}.file{bottom:1%;right:4%}.from::after,.to::after{content:"";position:absolute;bottom:4%;left:7%;height:4px;width:22%;border:1px solid #0d0d0d;background:#e9e9e9}.to::after{width:43%;background:linear-gradient(90deg,#e9e9e9 42%,#0d0d0d 42% calc(42% + 2px),#e9e9e9 calc(42% + 2px))}.quality{position:absolute;right:2%;top:2%;border-radius:50%;background:#e9e9e9;color:#171717;font:bold 2.3cqw/1.4 system-ui;padding:0 .5cqw}.panel,.roster{background:#1d1e1e;border:1px solid #444848;padding:22px;display:grid;gap:20px}.group{display:grid;gap:7px}.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.value,code{font-family:monospace;color:#d5d8d7}.actions{display:flex;flex-wrap:wrap;gap:6px}.primary{background:#6fc;color:#121715;border-color:#6fc}.note{color:#bfc3c1;font-size:14px}.target{display:grid;width:94px;aspect-ratio:1;place-items:center;background:#eee;color:#151515;font:700 48px monospace}.roster{grid-template-columns:repeat(3,1fr);gap:0 20px}.person{display:grid;grid-template-columns:35px 1fr auto;align-items:center;gap:8px;padding:12px 0;border-top:1px solid #454847}.portrait{background:repeating-linear-gradient(135deg,#313434 0 6px,#373a39 6px 8px);color:#ddd;text-align:center;font:19px/36px monospace}.roster h2,.roster>p,.roster>.actions{grid-column:1/-1;margin-bottom:12px}.person small{color:#bfc3c1}.sub{margin-top:16px}.sub h2{margin-bottom:5px}.sample{border-left:2px solid #858f8b;padding-left:11px}.panel p{max-width:43ch}@media(max-width:680px){header,main{width:calc(100% - 28px)}header{align-items:flex-start;flex-direction:column;padding:18px 0 10px}nav a{padding:7px 10px}.layout{grid-template-columns:1fr;gap:10px}.panel,.roster{padding:16px}.roster{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.person{grid-template-columns:1fr auto}.portrait{display:none}section{padding:26px 0 32px}h1{margin-bottom:14px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.alternative{padding:14px;border:1px dashed #727b77;background:#282b29}.alternative h3{color:#e1e6e3}</style></head><body>
+<header><img src="assets/logo.svg" alt="Chesscape">
+<nav aria-label="Modes"><a href="#open">Open Board</a><a href="#vision">Vision</a><a href="#puzzles">Puzzles</a><a href="#agents">Agents</a></nav></header>
+<main>
+<section id="open">
+<h1>Open Board</h1><div class="layout">
+<figure class="board" role="img" aria-label="Chess position, last move g1 to f3 rated good">
+<span class="sq  "><span class="">♜︎</span><small class="rank">8</small></span>
+<span class="sq dark "><span class="">♞︎</span></span>
+<span class="sq  "><span class="">♝︎</span></span>
+<span class="sq dark "><span class="">♛︎</span></span>
+<span class="sq  "><span class="">♚︎</span></span>
+<span class="sq dark "><span class="">♝︎</span></span>
+<span class="sq  "><span class="">♞︎</span></span>
+<span class="sq dark "><span class="">♜︎</span></span>
+<span class="sq dark "><span class="">♟︎</span><small class="rank">7</small></span>
+<span class="sq  "><span class="">♟︎</span></span>
+<span class="sq dark "><span class="">♟︎</span></span>
+<span class="sq  "><span class="">♟︎</span></span>
+<span class="sq dark "></span>
+<span class="sq  "><span class="">♟︎</span></span>
+<span class="sq dark "><span class="">♟︎</span></span>
+<span class="sq  "><span class="">♟︎</span></span>
+<span class="sq  "><small class="rank">6</small></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq dark "><small class="rank">5</small></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "><span class="">♟︎</span></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq  "><small class="rank">4</small></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "><span class="white">♟︎</span></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq dark "><small class="rank">3</small></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  to"><span class="white">♞︎</span><b class="quality">✓</b></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq  "><span class="white">♟︎</span><small class="rank">2</small></span>
+<span class="sq dark "><span class="white">♟︎</span></span>
+<span class="sq  "><span class="white">♟︎</span></span>
+<span class="sq dark "><span class="white">♟︎</span></span>
+<span class="sq  "></span>
+<span class="sq dark "><span class="white">♟︎</span></span>
+<span class="sq  "><span class="white">♟︎</span></span>
+<span class="sq dark "><span class="white">♟︎</span></span>
+<span class="sq dark "><span class="white">♜︎</span><small class="rank">1</small><small class="file">a</small></span>
+<span class="sq  "><span class="white">♞︎</span><small class="file">b</small></span>
+<span class="sq dark "><span class="white">♝︎</span><small class="file">c</small></span>
+<span class="sq  "><span class="white">♛︎</span><small class="file">d</small></span>
+<span class="sq dark "><span class="white">♚︎</span><small class="file">e</small></span>
+<span class="sq  "><span class="white">♝︎</span><small class="file">f</small></span>
+<span class="sq dark from"><small class="file">g</small></span>
+<span class="sq  "><span class="white">♜︎</span><small class="file">h</small></span></figure>
+<aside class="panel"><div><h3>Standard game</h3>
+<h2>Black to move</h2></div><div><h3>Move history</h3>
+<div class="group"><code>1. e4　e5<br>2. Nf3　✓ Good</code></div></div><div><h3>Board options</h3>
+<div class="group"><div class="row"><span>Move validation</span><code>On</code></div><div class="row"><span>Coordinates</span><code>On</code></div><div class="row"><span>Move evaluation</span><code>On</code></div><div class="actions"><span class="button">Flip board</span><span class="button">Reset board</span></div></div></div><div class="alternative"><h3>Alternate state · Validation off</h3><p>After a free move</p>
+<div class="group"><p class="note">Restore the last legal position to enable validation?</p><div class="actions"><span class="button">Restore position</span><span class="button">Cancel</span></div></div></div><div class="actions"><span class="button">Clear activity</span></div></aside></div></section>
+<section id="vision">
+<h1>Vision</h1><div class="layout">
+<figure class="board" role="img" aria-label="Empty Vision practice board">
+<span class="sq  "><small class="rank">8</small></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq dark "><small class="rank">7</small></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq  "><small class="rank">6</small></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq dark "><small class="rank">5</small></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq  "><small class="rank">4</small></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq dark "><small class="rank">3</small></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq  "><small class="rank">2</small></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq dark "><small class="rank">1</small><small class="file">a</small></span>
+<span class="sq  "><small class="file">b</small></span>
+<span class="sq dark "><small class="file">c</small></span>
+<span class="sq  "><small class="file">d</small></span>
+<span class="sq dark "><small class="file">e</small></span>
+<span class="sq  "><small class="file">f</small></span>
+<span class="sq dark "><small class="file">g</small></span>
+<span class="sq  "><small class="file">h</small></span></figure>
+<aside class="panel"><div><h3>Find the square</h3>
+<div class="group"><strong class="target">f3</strong></div></div><div><h3>Current session</h3>
+<div class="group"><div class="row"><span>Correct</span><code>8 / 10</code></div><div class="row"><span>Last answer</span><code>✓ Correct</code></div></div></div><div><h3>Practice side</h3>
+<div class="group"><div class="actions"><span class="button">White ✓</span><span class="button">Black</span><span class="button">Random</span></div></div></div><div><h3>Board options</h3>
+<div class="group"><div class="row"><span>Coordinates</span><code>On</code></div><div class="actions"><span class="button">Flip board</span><span class="button">End session</span></div></div></div><div class="actions"><span class="button">Clear activity</span></div></aside></div></section>
+<section id="puzzles">
+<h1>Puzzles</h1><div class="layout">
+<figure class="board" role="img" aria-label="Chess position, last move g8 to f6">
+<span class="sq  "><span class="">♜︎</span><small class="rank">8</small></span>
+<span class="sq dark "></span>
+<span class="sq  "><span class="">♝︎</span></span>
+<span class="sq dark "><span class="">♛︎</span></span>
+<span class="sq  "><span class="">♚︎</span></span>
+<span class="sq dark "><span class="">♝︎</span></span>
+<span class="sq  from"></span>
+<span class="sq dark "><span class="">♜︎</span></span>
+<span class="sq dark "><span class="">♟︎</span><small class="rank">7</small></span>
+<span class="sq  "><span class="">♟︎</span></span>
+<span class="sq dark "><span class="">♟︎</span></span>
+<span class="sq  "><span class="">♟︎</span></span>
+<span class="sq dark "></span>
+<span class="sq  "><span class="">♟︎</span></span>
+<span class="sq dark "><span class="">♟︎</span></span>
+<span class="sq  "><span class="">♟︎</span></span>
+<span class="sq  "><small class="rank">6</small></span>
+<span class="sq dark "></span>
+<span class="sq  "><span class="">♞︎</span></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark to"><span class="">♞︎</span></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq dark "><small class="rank">5</small></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "><span class="">♟︎</span></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "><span class="white">♛︎</span></span>
+<span class="sq  "><small class="rank">4</small></span>
+<span class="sq dark "></span>
+<span class="sq  "><span class="white">♝︎</span></span>
+<span class="sq dark "></span>
+<span class="sq  "><span class="white">♟︎</span></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq dark "><small class="rank">3</small></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq  "><span class="white">♟︎</span><small class="rank">2</small></span>
+<span class="sq dark "><span class="white">♟︎</span></span>
+<span class="sq  "><span class="white">♟︎</span></span>
+<span class="sq dark "><span class="white">♟︎</span></span>
+<span class="sq  "></span>
+<span class="sq dark "><span class="white">♟︎</span></span>
+<span class="sq  "><span class="white">♟︎</span></span>
+<span class="sq dark "><span class="white">♟︎</span></span>
+<span class="sq dark "><span class="white">♜︎</span><small class="rank">1</small><small class="file">a</small></span>
+<span class="sq  "><span class="white">♞︎</span><small class="file">b</small></span>
+<span class="sq dark "><span class="white">♝︎</span><small class="file">c</small></span>
+<span class="sq  "><small class="file">d</small></span>
+<span class="sq dark "><span class="white">♚︎</span><small class="file">e</small></span>
+<span class="sq  "><small class="file">f</small></span>
+<span class="sq dark "><span class="white">♞︎</span><small class="file">g</small></span>
+<span class="sq  "><span class="white">♜︎</span><small class="file">h</small></span></figure>
+<aside class="panel"><div><h3>Puzzle in progress</h3>
+<h2>White to move</h2><p>Find checkmate in one.</p></div><div><h3>Training</h3>
+<div class="group"><div class="row"><span>Difficulty</span><code>800–1000 ▾</code></div><div class="row"><span>Solved</span><code>3</code></div><div class="actions"><span class="button">Next puzzle</span></div></div></div><div><h3>Feedback</h3>
+<div class="group"><p class="sample">Try again. Look for a check.</p></div></div><div><h3>Board options</h3>
+<div class="group"><div class="row"><span>Coordinates</span><code>On</code></div><div class="row"><span>Move evaluation</span><code>On</code></div><div class="actions"><span class="button">Flip board</span><span class="button">Reset board</span></div></div></div><div class="actions"><span class="button">Clear activity</span></div></aside></div></section>
+<section id="agents">
+<h1>Agents</h1><div class="roster">
+<h2>Opponent roster</h2><p class="note">API unavailable · Browse the 12 opponents.</p>
+<div class="person"><span class="portrait" aria-hidden="true">P</span><b>Pip</b><small>800</small></div>
+<div class="person"><span class="portrait" aria-hidden="true">P</span><b>Patch</b><small>950</small></div>
+<div class="person"><span class="portrait" aria-hidden="true">K</span><b>Kite</b><small>1100</small></div>
+<div class="person"><span class="portrait" aria-hidden="true">M</span><b>Mica</b><small>1250</small></div>
+<div class="person"><span class="portrait" aria-hidden="true">R</span><b>Rivet</b><small>1400</small></div>
+<div class="person"><span class="portrait" aria-hidden="true">J</span><b>Juno</b><small>1550</small></div>
+<div class="person"><span class="portrait" aria-hidden="true">F</span><b>Flint</b><small>1700</small></div>
+<div class="person"><span class="portrait" aria-hidden="true">N</span><b>Nyx</b><small>1850</small></div>
+<div class="person"><span class="portrait" aria-hidden="true">S</span><b>Sable</b><small>2000</small></div>
+<div class="person"><span class="portrait" aria-hidden="true">C</span><b>Cipher</b><small>2150</small></div>
+<div class="person"><span class="portrait" aria-hidden="true">V</span><b>Vesper</b><small>2300</small></div>
+<div class="person"><span class="portrait" aria-hidden="true">A</span><b>Axiom</b><small>2400</small></div><div class="sub" style="grid-column:1/-1"><h3>Selected profile</h3>
+<h2>Pip · 800 Elo</h2><p>Enthusiastic and impulsive. Attacks quickly and sometimes overlooks threats.</p></div></div>
+<aside class="panel sub"><div id="connected-saved"><h3>Connected roster · Saved game</h3>
+<h2>Pip · 800 Elo</h2><p class="note">Choose any opponent to play. Your saved game is ready.</p></div><div class="actions"><a class="button primary" href="#game">Resume against Pip</a><a class="button" href="#replace">Start new game</a></div>
+<div class="group alternative"><h3>Alternate state · No saved game</h3><div class="actions"><a class="button primary" href="#game">Play against Pip</a></div></div><div id="replace" class="group alternative"><h3>Confirm replacement</h3><p>Replace your current game?</p><div class="actions"><a class="button" href="#game">Replace and play</a><a class="button" href="#connected-saved">Cancel</a></div></div></aside></section>
+<section id="game">
+<h1>Agents</h1><div class="layout">
+<figure class="board" role="img" aria-label="Chess position, last move g1 to f3">
+<span class="sq  "><span class="">♜︎</span><small class="rank">8</small></span>
+<span class="sq dark "><span class="">♞︎</span></span>
+<span class="sq  "><span class="">♝︎</span></span>
+<span class="sq dark "><span class="">♛︎</span></span>
+<span class="sq  "><span class="">♚︎</span></span>
+<span class="sq dark "><span class="">♝︎</span></span>
+<span class="sq  "><span class="">♞︎</span></span>
+<span class="sq dark "><span class="">♜︎</span></span>
+<span class="sq dark "><span class="">♟︎</span><small class="rank">7</small></span>
+<span class="sq  "><span class="">♟︎</span></span>
+<span class="sq dark "><span class="">♟︎</span></span>
+<span class="sq  "><span class="">♟︎</span></span>
+<span class="sq dark "></span>
+<span class="sq  "><span class="">♟︎</span></span>
+<span class="sq dark "><span class="">♟︎</span></span>
+<span class="sq  "><span class="">♟︎</span></span>
+<span class="sq  "><small class="rank">6</small></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq dark "><small class="rank">5</small></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "><span class="">♟︎</span></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq  "><small class="rank">4</small></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "><span class="white">♟︎</span></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq dark "><small class="rank">3</small></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq dark "></span>
+<span class="sq  to"><span class="white">♞︎</span></span>
+<span class="sq dark "></span>
+<span class="sq  "></span>
+<span class="sq  "><span class="white">♟︎</span><small class="rank">2</small></span>
+<span class="sq dark "><span class="white">♟︎</span></span>
+<span class="sq  "><span class="white">♟︎</span></span>
+<span class="sq dark "><span class="white">♟︎</span></span>
+<span class="sq  "></span>
+<span class="sq dark "><span class="white">♟︎</span></span>
+<span class="sq  "><span class="white">♟︎</span></span>
+<span class="sq dark "><span class="white">♟︎</span></span>
+<span class="sq dark "><span class="white">♜︎</span><small class="rank">1</small><small class="file">a</small></span>
+<span class="sq  "><span class="white">♞︎</span><small class="file">b</small></span>
+<span class="sq dark "><span class="white">♝︎</span><small class="file">c</small></span>
+<span class="sq  "><span class="white">♛︎</span><small class="file">d</small></span>
+<span class="sq dark "><span class="white">♚︎</span><small class="file">e</small></span>
+<span class="sq  "><span class="white">♝︎</span><small class="file">f</small></span>
+<span class="sq dark from"><small class="file">g</small></span>
+<span class="sq  "><span class="white">♜︎</span><small class="file">h</small></span></figure>
+<aside class="panel"><div><h3>Pip · 800 Elo</h3>
+<h2>Pip is thinking</h2></div><div><h3>Tool activity · On</h3>
+<div class="group"><code>✓ Checked legal moves<br>◷ Evaluating position</code></div></div><div><h3>Commentary · On</h3>
+<div class="group"><p class="sample">“Your knight came out quick!”</p></div></div><div><h3>Display</h3>
+<div class="group"><div class="actions"><span class="button">Hide activity</span><span class="button">Mute commentary</span></div></div></div><div class="alternative"><h3>Alternate state · Turn interrupted</h3>
+<div class="group"><p class="note">Your move is saved. Retry Pip’s turn when ready.</p><div class="actions"><span class="button">Retry turn</span></div></div></div><div><h3>Board options</h3>
+<div class="group"><div class="row"><span>Coordinates</span><code>On</code></div><div class="row"><span>Move evaluation</span><code>On</code></div><div class="actions"><span class="button">Flip board</span><span class="button">Reset board</span></div></div></div><div class="actions"><span class="button">Return to roster</span><span class="button">Clear activity</span></div></aside></div></section></main></body></html>

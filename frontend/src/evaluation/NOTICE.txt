@@ -1,0 +1,16 @@
+Stockfish.js 19, npm release 19.0.2. The adjacent SHA256SUMS identifies
+the unchanged lite single-thread JavaScript and WebAssembly executables.
+
+Stockfish.js (c) 2026 Chess.com, LLC. Based on Stockfish (c) T. Romstad,
+M. Costalba, J. Kiiski, G. Linscott and other contributors. GPLv3 terms
+are included in COPYING.txt. Lite network by Chris Bao (sscg13).
+
+Corresponding source including the build scripts:
+https://github.com/nmrugg/stockfish.js/tree/v19.0.2
+https://github.com/nmrugg/stockfish.js/archive/refs/tags/v19.0.2.tar.gz
+With Emscripten 6.0.9 on PATH, use npm run build-single-lite in that source.
+https://github.com/nmrugg/stockfish.js/blob/v19.0.2/README.md#how-do-i-compile-the-engine
+
+Embedded network (download verified by full SHA-256):
+https://tests.stockfishchess.org/api/nn/nn-61e7af4bb97d.nnue
+61e7af4bb97d51eeeb25d322916f86513b5cd3a827ce189c98c6e31946f99e5b

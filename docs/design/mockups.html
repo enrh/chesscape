@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chesscape · Visual mockups</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="mockups.css">
+  <script defer src="mockups.js"></script>
+</head>
+<body>
+<main>
+  <section id="open" class="screen">
+    <h1>Open Board</h1>
+    <div class="layout">
+      <figure class="board" data-position="opening" role="img"
+        aria-label="After 4…Nf6, a book move from g8 to f6. White knight selected on f3. Legal moves to g1, h4, d4 and g5 and capture on e5."></figure>
+      <aside class="panel">
+        <div class="turn">
+          <img src="assets/pieces/white-king.svg" alt="">
+          <div><h3>Standard game</h3><h2>White to move</h2></div>
+        </div>
+        <div>
+          <div class="row"><h3>Move history</h3><span class="mark"><i data-quality="Book"></i>Book</span></div>
+          <table aria-label="Ruy Lopez opening">
+            <thead><tr><th scope="col">#</th><th scope="col">White</th><th scope="col">Black</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1.</th><td>e4</td><td>e5</td></tr>
+              <tr><th scope="row">2.</th><td>Nf3</td><td>Nc6</td></tr>
+              <tr><th scope="row">3.</th><td>Bb5</td><td>a6</td></tr>
+              <tr><th scope="row">4.</th><td>Ba4</td><td class="current">Nf6 <i data-icon="book"></i></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div data-options="standard"></div>
+        <div class="foot"><span><i data-icon="clear"></i>Clear activity</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="vision" class="screen">
+    <h1>Vision</h1>
+    <div class="layout">
+      <figure class="board" data-position="empty" role="img" aria-label="Empty practice board viewed from White."></figure>
+      <aside class="panel">
+        <div class="target-row">
+          <strong class="target">f3</strong>
+          <div><h3>Find the square</h3><h2>Light square</h2></div>
+        </div>
+        <div>
+          <h3>Current session</h3>
+          <div class="row score"><span>Correct</span><strong>8 <small>/ 10</small></strong></div>
+          <div class="row"><span>Last answer</span><span class="ok"><i data-icon="check"></i>Correct</span></div>
+        </div>
+        <div>
+          <h3>Practice side</h3>
+          <div class="segments"><span class="chosen"><i data-icon="check"></i>White</span><span>Black</span><span>Random</span></div>
+        </div>
+        <div data-options="vision"></div>
+        <div class="foot"><span><i data-icon="clear"></i>Clear activity</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="puzzles" class="screen">
+    <h1>Puzzles</h1>
+    <div class="layout">
+      <figure class="board" data-position="puzzle" role="img"
+        aria-label="Puzzle IxSSN after 27…Nxg7, from e6 to g7. White to move."></figure>
+      <aside class="panel">
+        <div>
+          <div class="turn">
+            <img src="assets/pieces/white-king.svg" alt="">
+            <div><h3>Puzzle in progress</h3><h2>White to move</h2></div>
+          </div>
+          <p class="lead">Find checkmate in one.</p>
+        </div>
+        <div>
+          <h3>Training</h3>
+          <div class="row"><span>Difficulty</span><span class="select">800 <i data-icon="down"></i></span></div>
+          <div class="row"><span>Solved</span><code>3</code></div>
+          <div class="actions"><span class="button primary">Next puzzle<i data-icon="arrow"></i></span></div>
+        </div>
+        <div class="message"><i data-icon="error"></i><p><strong>Try again.</strong> Look for a check.</p></div>
+        <div data-options="game"></div>
+        <div class="foot"><span><i data-icon="clear"></i>Clear activity</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- The disconnected screen contains only profiles. Connected examples follow separately. -->
+  <section id="agents" class="screen">
+    <h1>Agents</h1>
+    <div class="panel roster">
+      <div>
+        <h2>Opponent roster</h2>
+        <p class="availability"><i data-icon="offline"></i>API unavailable. Browse all 12 opponents.</p>
+      </div>
+      <div class="people"></div>
+      <div class="profile">
+        <span data-portrait="Pip"></span>
+        <div><h3>Selected profile</h3><h2>Pip <small>800 Elo</small></h2>
+        <p>Enthusiastic and impulsive. Attacks quickly and sometimes overlooks threats.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="game" class="screen">
+    <h1>Agents</h1>
+    <div class="layout">
+      <figure class="board" data-position="pip" role="img"
+        aria-label="After 1.e4 e5 2.Nf3 Nc6, Pip has moved the knight from b8 to c6. White to move."></figure>
+      <aside class="panel">
+        <div class="turn">
+          <span data-portrait="Pip"></span>
+          <div><h3>Pip · 800 Elo</h3><h2>Your move</h2></div>
+        </div>
+        <div>
+          <div class="row"><span>Commentary</span><i data-switch="on"></i></div>
+          <blockquote>“Your knight is attacking my e-pawn, so I’m developing a piece and adding pressure in the center!”</blockquote>
+        </div>
+        <div>
+          <div class="row"><span>Tool activity</span><i data-switch="on"></i></div>
+          <p class="event"><i data-icon="check"></i>Checked legal moves</p>
+          <p class="event"><i data-icon="check"></i>Evaluated position with Stockfish</p>
+        </div>
+        <div data-options="agent"></div>
+        <div class="foot"><a href="#agents"><i data-icon="back"></i>Return to roster</a><span><i data-icon="clear"></i>Clear activity</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sheet" id="states">
+    <h2>Alternate panel states</h2>
+    <div class="examples">
+      <article class="panel">
+        <h3>Open Board · Free moves</h3>
+        <div class="row">Move validation<i data-switch="off"></i></div>
+        <div class="row muted">Move evaluation<i data-switch="disabled"></i></div>
+        <p>Restore the last legal position to enable validation? Cancel to keep your free moves.</p>
+        <div class="actions"><span class="button primary">Restore position</span><span class="button">Cancel</span></div>
+      </article>
+      <article class="panel">
+        <h3>Vision · Find the square</h3>
+        <div class="target-row"><strong class="target dark">c5</strong><h2>Dark square</h2></div>
+        <div class="row">Last answer<span class="error"><i data-icon="error"></i>Incorrect</span></div>
+        <div class="segments"><span>White</span><span class="chosen"><i data-icon="check"></i>Black</span><span>Random</span></div>
+      </article>
+      <article class="panel">
+        <h3>Puzzles · 800</h3>
+        <h2 class="ok"><i data-icon="check"></i>Puzzle solved</h2>
+        <p>Checkmate in one with <code>Qh8#</code>.</p>
+        <div class="row"><span>Solved</span><code>4</code></div>
+        <div class="actions"><span class="button primary">Next puzzle<i data-icon="arrow"></i></span></div>
+      </article>
+    </div>
+    <h2>Connected roster</h2>
+    <div class="examples">
+      <article class="panel">
+        <h3>Selected profile</h3>
+        <div class="turn"><span data-portrait="Pip"></span><h2>Pip <small>800 Elo</small></h2></div>
+        <p>Enthusiastic and impulsive. Attacks quickly and sometimes overlooks threats.</p>
+        <div class="actions"><a class="button primary" href="#game">Play against Pip<i data-icon="arrow"></i></a></div>
+      </article>
+      <article class="panel" id="resume">
+        <h3>Saved game</h3>
+        <div class="turn"><span data-portrait="Pip"></span><h2>Pip <small>800 Elo</small></h2></div>
+        <p>Your game is ready to resume.</p>
+        <div class="actions stacked"><a class="button primary" href="#game">Resume against Pip<i data-icon="arrow"></i></a><a class="button" href="#replace">Start new game</a></div>
+      </article>
+      <article class="panel" id="replace">
+        <h3>New game</h3>
+        <h2>Replace your current game?</h2>
+        <p>Starting over will erase your saved game against Pip.</p>
+        <div class="actions"><a class="button primary" href="#game">Replace and play</a><a class="button" href="#resume">Cancel</a></div>
+      </article>
+    </div>
+    <h2>Agent turn</h2>
+    <div class="examples">
+      <article class="panel">
+        <h3>Pip · 800 Elo</h3>
+        <h2 class="waiting"><i data-icon="pending"></i>Pip is thinking</h2>
+        <div class="row">Commentary<i data-switch="off"></i></div>
+        <div class="row">Tool activity<i data-switch="on"></i></div>
+        <div>
+          <p class="event"><i data-icon="check"></i>Checked legal moves</p>
+          <p class="event"><i data-icon="pending"></i>Evaluating with Stockfish</p>
+        </div>
+      </article>
+      <article class="panel">
+        <h3>Pip · 800 Elo</h3>
+        <h2 class="error"><i data-icon="error"></i>Turn interrupted</h2>
+        <p>Your knight is still on f3. Retry Pip’s turn when you’re ready.</p>
+        <div class="actions"><span class="button primary"><i data-icon="reset"></i>Retry turn</span></div>
+      </article>
+      <article class="panel">
+        <h3>Pip · 800 Elo</h3>
+        <h2 class="ok"><i data-icon="check"></i>You won</h2>
+        <p>Checkmate. White wins.</p>
+        <div class="actions stacked"><a href="#agents" class="button primary">Return to roster<i data-icon="arrow"></i></a><span class="button">Reset board</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sheet" id="pieces">
+    <h2>Chess pieces</h2>
+    <div class="piece-set"></div>
+    <h2>Move quality</h2>
+    <div class="quality-set"></div>
+  </section>
+</main>
+<footer><span><img src="assets/app-icon.svg" alt="">Chesscape / Visual mockups</span>
+  <a href="#open">Back to top ↑</a>
+</footer>
+</body>
+</html>

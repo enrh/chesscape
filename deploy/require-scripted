@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")/.."
+[[ ${CHESSCAPE_SCRIPTED:-} == 1 ]]
+[[ $(deploy/compose port frontend 80) == "127.0.0.1:$FRONTEND_PORT" ]]
+[[ $(deploy/compose port api 8080) == "127.0.0.1:$API_PORT" ]]
+deploy/compose exec -T api python -c '
+import os
+from pathlib import Path
+assert Path("/proc/1/cmdline").read_bytes().split(b"\0")[:-1] == [b"python", b"-m", b"backend.scripted_server"]
+assert os.environ.get("OPENAI_API_KEY", "") == os.environ.get("ANTHROPIC_API_KEY", "") == ""
+'

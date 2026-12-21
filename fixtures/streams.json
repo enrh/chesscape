@@ -1,0 +1,8 @@
+[
+  {"name":"direct","moves":["e2e4"],"valid":true,"body":"{\"event\":\"result\",\"move\":\"e7e5\",\"about\":\"A lively début!\"}\n"},
+  {"name":"tool pair","moves":["e2e4"],"valid":true,"body":"{\"event\":\"tool\",\"tool\":\"legal_moves\",\"status\":\"started\"}\n{\"event\":\"tool\",\"tool\":\"legal_moves\",\"status\":\"complete\"}\n{\"event\":\"result\",\"move\":\"e7e5\",\"about\":\"An energetic start.\"}\n"},
+  {"name":"missing newline","moves":["e2e4"],"valid":false,"body":"{\"event\":\"result\",\"move\":\"e7e5\",\"about\":\"Sharp opening.\"}"},
+  {"name":"unmatched completion","moves":["e2e4"],"valid":false,"body":"{\"event\":\"tool\",\"tool\":\"stockfish\",\"status\":\"complete\"}\n"},
+  {"name":"trailing error","moves":["e2e4"],"valid":false,"body":"{\"event\":\"result\",\"move\":\"e7e5\",\"about\":\"Sharp opening.\"}\n{\"event\":\"error\",\"category\":\"validation\"}\n"},
+  {"name":"illegal reply","moves":["e2e4"],"valid":false,"body":"{\"event\":\"result\",\"move\":\"e2e4\",\"about\":\"Sharp opening.\"}\n"}
+]

@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+set -eu -o pipefail
+cd "$(dirname "$0")/.."
+unset OPENAI_API_KEY ANTHROPIC_API_KEY
+umask 077
+evidence=$(mktemp -d /tmp/chesscape-verification.XXXXXXXX)
+echo "Evidence: $evidence"
+exec > >(tee "$evidence/run.log") 2>&1
+step=setup
+trap 'status=$?; echo "$(date -u +%FT%TZ) step=$step exit=$status"' EXIT
+run() {
+  step=$1
+  shift
+  printf '%s %s ' "$(date -u +%FT%TZ)" "$step"
+  printf '%q ' "$@"
+  echo
+  "$@"
+}
+export CHESSCAPE_DIST=dist CHESSCAPE_SCRIPTED=1 CHESSCAPE_USE_BUILT_DIST=1
+export CHESSCAPE_SCREENSHOTS="$evidence/compose" CHESSCAPE_TEST_RESULTS="$evidence/static"
+export CHROMIUM_PATH=${CHROMIUM_PATH:-/usr/bin/chromium-browser}
+run preflight deploy/compose preflight
+run node node --version
+run npm npm --version
+run chromium "$CHROMIUM_PATH" --version
+run docker docker --version
+run compose docker compose version
+cd frontend
+run dependencies npm ci
+run versions npm ls --depth=0
+run build npm run build
+run frontend npm test
+run browsers npm run e2e -- --workers=2
+cd ..
+export CHESSCAPE_TEST_RESULTS="$evidence/deployment"
+run deployment deploy/accept
+api_image="$COMPOSE_PROJECT_NAME-api"
+run python docker run --rm --network none "$api_image" python --version
+run backend-versions docker run --rm --network none "$api_image" pip freeze
+run stockfish docker run --rm --network none "$api_image" dpkg-query -W stockfish
+run backend docker run --rm --network none -v "$PWD/backend:/app/backend:ro" -v "$PWD/docs/design:/app/docs/design:ro" -v "$PWD/fixtures:/app/fixtures:ro" "$api_image" python -m unittest discover -v -s backend
+run isolation deploy/check-isolation
+step=complete

@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")/.."
+unset OPENAI_API_KEY ANTHROPIC_API_KEY CHESSCAPE_SCRIPTED
+deploy/test-environment
+deploy/compose preflight
+trap 'deploy/compose down' EXIT
+export OPENAI_API_KEY=chesscape-openai-test-only ANTHROPIC_API_KEY=chesscape-anthropic-test-only
+for provider in openai anthropic; do
+  export CHESSCAPE_MODEL="$provider:local-test"
+  deploy/compose run --rm --no-deps -T api python -c '
+import os
+from pathlib import Path
+provider = os.environ["CHESSCAPE_MODEL"].split(":")[0]
+keys = {key for key in os.environ if key in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY")}
+assert keys == {provider.upper() + "_API_KEY"}
+assert os.environ[next(iter(keys))] == "chesscape-" + provider + "-test-only"
+assert {p.name for p in Path("/app/backend").iterdir()} == {"api.py","profiles.py","provider.py","turn.py","wire.py","requirements.txt"}
+'
+done
+deploy/compose run --rm --no-deps -T frontend sh -ec 'test -z "${OPENAI_API_KEY+x}${ANTHROPIC_API_KEY+x}"'
+# Production readiness checks local setup. This test never requests a turn.
+deploy/compose up -d --no-build
+origin="http://127.0.0.1:$FRONTEND_PORT"
+for attempt in {1..30}; do
+  status=$(curl --noproxy '*' -s -o /dev/null -w '%{http_code}' "$origin/ready") || status=000
+  if [[ $status == 204 ]]; then break; fi
+  sleep 1
+done
+[[ $status == 204 ]]
+deploy/compose exec -T api python -c '
+import os
+from pathlib import Path
+assert Path("/proc/1/cmdline").read_bytes().split(b"\0")[:-1] == [b"python", b"-m", b"backend.api"]
+assert os.environ["ANTHROPIC_API_KEY"] == "chesscape-anthropic-test-only"
+assert "OPENAI_API_KEY" not in os.environ
+'
+for service in frontend api; do
+  docker image inspect "$COMPOSE_PROJECT_NAME-$service" | python3 -c '
+import json,sys
+image, = json.load(sys.stdin)
+assert not any(e.startswith(("ANTHROPIC_API_KEY=", "OPENAI_API_KEY=")) for e in image["Config"]["Env"])
+'
+done
+echo "Selected-key isolation passed for both providers, frontend and production images"

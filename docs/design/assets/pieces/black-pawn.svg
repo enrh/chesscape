@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Black pawn">
+  <path fill="none" stroke="#b7b7b7" stroke-linejoin="round" stroke-width="4.7" d="M16 46L20 41L25 38L27 32L22 27V19L28 13H36L42 19V27L37 32L39 38L44 41L48 46ZM16 46H48L53 55H11Z"/>
+  <path fill="#191919" d="M16 46L20 41L25 38L27 32L22 27V19L28 13H36L42 19V27L37 32L39 38L44 41L48 46ZM16 46H48L53 55H11Z"/>
+  <path fill="#444444" d="M31 13L37 19V27L32 32L34 39L41 46H48L44 41L39 38L37 32L42 27V19L36 13ZM42 46H48L53 55H47Z"/>
+  <path fill="none" stroke="#0d0d0d" stroke-linejoin="round" stroke-width="2.5" d="M16 46L20 41L25 38L27 32L22 27V19L28 13H36L42 19V27L37 32L39 38L44 41L48 46ZM16 46H48L53 55H11Z"/>
+  <path fill="none" stroke="#b7b7b7" stroke-width="2.5" d="M26 32H38M17 46H47"/>
+</svg>

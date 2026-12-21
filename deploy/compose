@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")/.."
+case ${CHESSCAPE_MODEL%%:*} in
+  openai) export CHESSCAPE_KEY_NAME=OPENAI_API_KEY ;;
+  anthropic) export CHESSCAPE_KEY_NAME=ANTHROPIC_API_KEY ;;
+  *) echo "Select an openai or anthropic model" >&2; exit 1 ;;
+esac
+unset COMPOSE_ENV_FILES
+# Accept the subcommand first so global CLI flags cannot load another env file.
+case ${1:-} in
+  ""|-*) echo "Specify a Compose subcommand first" >&2; exit 2 ;;
+esac
+for argument in "$@"; do
+  case $argument in
+    --env-file|--env-file=*) echo "Use exported variables for Compose" >&2; exit 2 ;;
+  esac
+done
+api_creation=false
+case "$1" in
+  run|create|up)
+    # A command without a service creates both services (except for run).
+    api_creation=true
+    for argument in "${@:2}"; do
+      case $argument in
+        api) api_creation=true; break ;;
+        frontend) api_creation=false; [[ $1 != run ]] || break ;;
+      esac
+    done ;;
+esac
+if [[ $api_creation == false || ${CHESSCAPE_SCRIPTED:-} == 1 ]]; then
+  unset OPENAI_API_KEY ANTHROPIC_API_KEY
+elif [[ $CHESSCAPE_KEY_NAME == OPENAI_API_KEY ]]; then
+  unset ANTHROPIC_API_KEY
+else
+  unset OPENAI_API_KEY
+fi
+export DOCKER_BUILDKIT=0 COMPOSE_BAKE=false COMPOSE_DISABLE_ENV_FILE=1
+export COMPOSE_FILE="$PWD/compose.yaml"
+if [[ ${CHESSCAPE_SCRIPTED:-} == 1 ]]; then
+  export COMPOSE_FILE="$COMPOSE_FILE:$PWD/deploy/scripted.yaml"
+fi
+if [[ -n ${CHESSCAPE_NETWORK_OVERRIDE:-} ]]; then
+  export COMPOSE_FILE="$COMPOSE_FILE:$CHESSCAPE_NETWORK_OVERRIDE"
+fi
+if [[ $1 == config ]]; then
+  if [[ $# -gt 2 || ( $# -eq 2 && $2 != -q && $2 != --quiet ) ]]; then
+    echo "Only quiet configuration validation is supported" >&2
+    exit 2
+  fi
+  exec docker compose config --quiet
+fi
+if [[ $1 == preflight ]]; then
+  effort=()
+  if [[ -n ${CHESSCAPE_EFFORT:-} ]]; then effort=(--effort "$CHESSCAPE_EFFORT"); fi
+  .venv/bin/python preflight.py --model "$CHESSCAPE_MODEL" "${effort[@]}" local --project "$COMPOSE_PROJECT_NAME" --frontend-port "$FRONTEND_PORT" --api-port "$API_PORT"
+  set -o pipefail
+  docker compose config --format json | .venv/bin/python -c '
+import json, os, sys
+services = json.load(sys.stdin)["services"]
+assert set(services) == {"api", "frontend"}, "Unexpected service"
+for service, var, target in [("api","API_PORT",8080), ("frontend","FRONTEND_PORT",80)]:
+    binding, = services[service]["ports"]
+    assert (binding["host_ip"], str(binding["published"]), binding["target"]) == ("127.0.0.1", os.environ[var], target), "Unexpected loopback binding"
+'
+  exit
+fi
+exec docker compose "$@"

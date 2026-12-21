@@ -1,0 +1,22 @@
+const icons: Record<string, string> = {
+  open: "M3 3H21V21H3ZM3 12H21M12 3V21M3 3L12 12M12 12L21 21",
+  vision: "M2 12Q12-4 22 12Q12 28 2 12ZM15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12",
+  puzzles:
+    "M4 4H10A3 3 0 1 1 16 4H20V10A3 3 0 1 0 20 16V20H14A3 3 0 1 0 8 20H4V14A3 3 0 1 1 4 8Z",
+  agents: "M12 2V6M4 6H20V20H4ZM1 12H4M20 12H23M9 11V14M15 11V14",
+  book: "M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6ZM12 6V20",
+  clear: "M3 6H21M9 6V3H15V6M6 6L7 21H17L18 6M10 10V17M14 10V17",
+  reset: "M4 4V10H10M4 10A8.4 8.4 0 1 1 5 17",
+  flip: "M3 8H20L15 3M21 16H4L9 21",
+  stop: "M5 5H19V19H5Z",
+  arrow: "M3 12H21M14 5L21 12L14 19",
+  back: "M21 12H3M10 5L3 12L10 19",
+  down: "M6 9L12 15L18 9",
+  check: "M4 12L9 17L20 6",
+  error: "M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M12 7V13M12 16V16.2",
+  pending: "M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M12 7V12L15 14",
+  offline:
+    "M3 3L21 21M5 8Q3 9 2 10M9 6Q16 4 22 10M5 14Q9 10 12 12M18 13L19 14M10 18Q12 16 14 18",
+};
+export const icon = (name: string) =>
+  `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[name]}"/></svg>`;

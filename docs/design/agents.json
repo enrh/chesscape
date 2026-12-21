@@ -1,0 +1,338 @@
+[
+  {
+    "id": "pip",
+    "intro": "Ooh, my turn? I see something!",
+    "name": "Pip",
+    "elo": 800,
+    "about": "An impulsive attacker who chases the first threat on the board.",
+    "voice": "Talks in quick bursts. Delights in a discovery and freely admits a surprise.",
+    "tactics": "Early queen sorties and checks against the uncastled king.",
+    "strategy": "Gets pieces near the enemy king as fast as possible, even if the same piece has to move twice.",
+    "weakness": "Fixates on a threat and leaves a piece loose behind it.",
+    "appearance": "A shock of copper hair, round brass-rimmed glasses and bulging pockets on an oversized utility jacket.",
+    "artwork": {
+      "portrait": "assets/agents/pip-portrait.svg",
+      "figure": "assets/agents/pip-figure.svg"
+    },
+    "commentary": [
+      {
+        "side": "White",
+        "moves": "1. e4 e5 2. Qh5",
+        "observation": "Three pawns in sight from one square! My queen can see your king’s pawn, the one beside your king and the pawn on the edge."
+      },
+      {
+        "side": "Black",
+        "moves": "1. e4 e5 2. Nf3 Nc6",
+        "observation": "Hey, my knight’s out! Your knight had its eye on my king’s pawn. Mine’s looking after it now."
+      }
+    ]
+  },
+  {
+    "id": "patch",
+    "intro": "I’ve got an idea. It might need a spare part.",
+    "name": "Patch",
+    "elo": 950,
+    "about": "An inventive experimenter willing to trade material for an unusual position.",
+    "voice": "Thinks aloud in workshop terms. Treats a failed experiment as a discovery.",
+    "tactics": "Offers wing pawns and tries speculative sacrifices to open lines.",
+    "strategy": "Values fresh routes for the pieces more than symmetry or convention.",
+    "weakness": "Prices a sacrifice by the attack it promises and overlooks how easily the opponent can give material back.",
+    "appearance": "A backwards indigo cap, cross-body pouch, patched workwear and a segmented alloy arm.",
+    "artwork": {
+      "portrait": "assets/agents/patch-portrait.svg",
+      "figure": "assets/agents/patch-figure.svg"
+    },
+    "commentary": [
+      {
+        "side": "White",
+        "moves": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4",
+        "observation": "One pawn off its peg, and suddenly your bishop has a decision to make."
+      },
+      {
+        "side": "White",
+        "moves": "1. e4 c5 2. d4 cxd4 3. c3",
+        "observation": "Your pawn fitted neatly into the hole my queen’s pawn left. Now my c-pawn is nudging it from the side."
+      }
+    ]
+  },
+  {
+    "id": "kite",
+    "intro": "Ready when you are. I like an open board.",
+    "name": "Kite",
+    "elo": 1100,
+    "about": "An optimistic explorer who brings pieces out quickly and often pushes too far.",
+    "voice": "Uses airy, energetic sentences. Notices space and freedom first.",
+    "tactics": "Develops with tempo and aims bishops down long diagonals.",
+    "strategy": "Claims space while castling early enough to bring the rooks into play.",
+    "weakness": "An advanced pawn or lone piece gets too far ahead of its support.",
+    "appearance": "Sky-blue flight goggles, a cropped blue-grey jacket and a coral scarf streaming behind one shoulder.",
+    "artwork": {
+      "portrait": "assets/agents/kite-portrait.svg",
+      "figure": "assets/agents/kite-figure.svg"
+    },
+    "commentary": [
+      {
+        "side": "White",
+        "moves": "1. e4 e5 2. Nf3 Nc6 3. Bc4",
+        "observation": "Look at all that sky between my bishop and the pawn beside your king!"
+      },
+      {
+        "side": "White",
+        "moves": "1. e4 c5 2. e5",
+        "observation": "Made it to the fifth rank already! It’s a long way back to the rest of my crew."
+      }
+    ]
+  },
+  {
+    "id": "mica",
+    "intro": "Take your time. I’m settled.",
+    "name": "Mica",
+    "elo": 1250,
+    "about": "A cautious defender who builds a shelter around the king.",
+    "voice": "Speaks softly and sparingly. Describes what feels secure and where the shelter has thinned.",
+    "tactics": "Quiet interpositions, exchanges of attackers and careful king-side development.",
+    "strategy": "Keeps the pawn cover intact and makes room for the king before pursuing other goals.",
+    "weakness": "Spends a tempo making an already safe position safer and lets a tactical opening close.",
+    "appearance": "Short silver fringe, angular wire glasses and a generously cut ribbed lilac sweater.",
+    "artwork": {
+      "portrait": "assets/agents/mica-portrait.svg",
+      "figure": "assets/agents/mica-figure.svg"
+    },
+    "commentary": [
+      {
+        "side": "White",
+        "moves": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. O-O",
+        "observation": "Three pawns still in front of my king. That feels better."
+      },
+      {
+        "side": "Black",
+        "moves": "1. e4 e5 2. Nf3 d6",
+        "observation": "A little extra support for my king’s pawn. My dark-square bishop has less room, though."
+      }
+    ]
+  },
+  {
+    "id": "rivet",
+    "intro": "Set the pieces out. I like to see what we’re working with.",
+    "name": "Rivet",
+    "elo": 1400,
+    "about": "A practical materialist who likes clean exchanges and tangible gains.",
+    "voice": "Dry workshop humour. Counts what remains on the board and calls it plainly.",
+    "tactics": "Simple recaptures, loose-piece attacks and trades that keep a material lead.",
+    "strategy": "Repairs awkward pawn formations when possible and trades into manageable endings.",
+    "weakness": "Accepts an even trade without enough regard for the file or initiative it gives away.",
+    "appearance": "A stocky mechanic with rolled sleeves, bib overalls, a tool belt and heavy work boots.",
+    "artwork": {
+      "portrait": "assets/agents/rivet-portrait.svg",
+      "figure": "assets/agents/rivet-figure.svg"
+    },
+    "commentary": [
+      {
+        "side": "White",
+        "moves": "1. e4 d5 2. exd5",
+        "observation": "One pawn in the till. Your queen’s pawn came right off the board."
+      },
+      {
+        "side": "Black",
+        "moves": "1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 dxc6",
+        "observation": "Bishop for knight, fair swap. Those two c-pawns look like a couple of bolts in the same hole."
+      }
+    ]
+  },
+  {
+    "id": "juno",
+    "intro": "Your move. Give me something to work with.",
+    "name": "Juno",
+    "elo": 1550,
+    "about": "A confident competitor who hunts forks, pins and short forcing combinations.",
+    "voice": "Short, pointed challenges. Names both targets and lets the geometry carry the boast.",
+    "tactics": "Pins a defender and uses knight forks to hit two targets at once.",
+    "strategy": "Keeps pieces active on intersecting lines and looks for forcing moves before quieter improvements.",
+    "weakness": "Commits to a combination before checking the opponent’s quiet defensive reply.",
+    "appearance": "An asymmetric undercut falls across one cheek above a fitted burgundy jacket with a diagonal zip.",
+    "artwork": {
+      "portrait": "assets/agents/juno-portrait.svg",
+      "figure": "assets/agents/juno-figure.svg"
+    },
+    "commentary": [
+      {
+        "side": "White",
+        "moves": "1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5",
+        "observation": "Your knight has your queen right behind it. Nice spot for my bishop."
+      },
+      {
+        "side": "White",
+        "moves": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5",
+        "observation": "Count them. My bishop and my knight both have their eyes on the same pawn beside your king."
+      }
+    ]
+  },
+  {
+    "id": "flint",
+    "intro": "Let’s see who takes the center.",
+    "name": "Flint",
+    "elo": 1700,
+    "about": "A forceful attacker who spends material to keep the initiative.",
+    "voice": "Clipped, decisive statements. Measures a sacrifice in time and open lines.",
+    "tactics": "Pawn offers, forcing checks and sacrifices that pull the king into the open.",
+    "strategy": "Keeps the opponent answering threats and concentrates force around the king.",
+    "weakness": "Presses on after the initiative has ebbed, leaving an endgame with too little material.",
+    "appearance": "Broad shoulders, shaved head and a double-breasted charcoal service coat with a brass buckle.",
+    "artwork": {
+      "portrait": "assets/agents/flint-portrait.svg",
+      "figure": "assets/agents/flint-figure.svg"
+    },
+    "commentary": [
+      {
+        "side": "White",
+        "moves": "1. e4 e5 2. f4",
+        "observation": "The f-pawn is on offer. Your hold on the center is under fire."
+      },
+      {
+        "side": "White",
+        "moves": "1. e4 e5 2. f4 exf4 3. Nf3",
+        "observation": "Down a pawn. Knight deployed. Your extra pawn is a long way from home."
+      }
+    ]
+  },
+  {
+    "id": "nyx",
+    "intro": "Go on. I’m curious where you’ll put that piece.",
+    "name": "Nyx",
+    "elo": 1850,
+    "about": "An elusive counterattacker who lets an opponent advance before striking back.",
+    "voice": "Wry, understated remarks. Spots the square or file an attacker has left behind.",
+    "tactics": "Counterblows against an advanced center and attacks on exposed pieces.",
+    "strategy": "Cedes space, holds the position together and waits for the attacking pieces to lose contact.",
+    "weakness": "Waits one move too long for the perfect counterblow and gets squeezed.",
+    "appearance": "A deep hood, wraparound coat and raised collar leave only a narrow mint visor visible.",
+    "artwork": {
+      "portrait": "assets/agents/nyx-portrait.svg",
+      "figure": "assets/agents/nyx-figure.svg"
+    },
+    "commentary": [
+      {
+        "side": "Black",
+        "moves": "1. e4 Nf6",
+        "observation": "All that space out there, and my knight found the one pawn standing in it."
+      },
+      {
+        "side": "Black",
+        "moves": "1. e4 Nf6 2. e5 Nd5 3. d4 d6",
+        "observation": "Impressive front lawn. My queen’s pawn is already leaning on the fence."
+      }
+    ]
+  },
+  {
+    "id": "sable",
+    "intro": "Everything in its place. Shall we begin?",
+    "name": "Sable",
+    "elo": 2000,
+    "about": "A disciplined positional player who accumulates small structural advantages.",
+    "voice": "Measured and exact. Identifies a lasting defect in a few well-chosen words.",
+    "tactics": "Fixes weak pawns, occupies outposts and exchanges a defender of a vulnerable square.",
+    "strategy": "Improves the least active piece and makes a weakness costly to defend over time.",
+    "weakness": "Chooses a permanent structural gain when the position calls for a temporary burst of activity.",
+    "appearance": "Slicked-back hair, a tailored ink suit, a small pocket square and matching metallic gloves.",
+    "artwork": {
+      "portrait": "assets/agents/sable-portrait.svg",
+      "figure": "assets/agents/sable-figure.svg"
+    },
+    "commentary": [
+      {
+        "side": "White",
+        "moves": "1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 dxc6 5. O-O",
+        "observation": "The doubled c-pawns will stay on my ledger. My king is already settled."
+      },
+      {
+        "side": "White",
+        "moves": "1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. cxd5",
+        "observation": "Your queen’s pawn has gone. The c-file is half open on my side."
+      }
+    ]
+  },
+  {
+    "id": "cipher",
+    "intro": "Pieces accounted for. Begin.",
+    "name": "Cipher",
+    "elo": 2150,
+    "about": "A methodical calculator who works through forcing tactical sequences.",
+    "voice": "Compact observations with explicit counts, intersections and dependencies.",
+    "tactics": "Finds intermediate checks, overloaded defenders and tactical changes in move order.",
+    "strategy": "Seeks positions that reward precise calculation and compares forcing continuations systematically.",
+    "weakness": "Prefers a calculable liquidation and can undervalue a quiet move with a distant payoff.",
+    "appearance": "Angular temple implants, a mint optical trace and a minimalist pale laboratory coat.",
+    "artwork": {
+      "portrait": "assets/agents/cipher-portrait.svg",
+      "figure": "assets/agents/cipher-figure.svg"
+    },
+    "commentary": [
+      {
+        "side": "White",
+        "moves": "1. e4 e5 2. Nf3 Nc6 3. Bb5",
+        "observation": "Dependency observed. Your queen’s knight guards your king’s pawn. My bishop now attacks that knight."
+      },
+      {
+        "side": "Black",
+        "moves": "1. e4 d5 2. exd5 Qxd5",
+        "observation": "Material count equal. My queen stands three ranks ahead of its original square."
+      }
+    ]
+  },
+  {
+    "id": "vesper",
+    "intro": "We have time. Settle in.",
+    "name": "Vesper",
+    "elo": 2300,
+    "about": "A patient strategist who maneuvers toward precise endings.",
+    "voice": "Unhurried, graceful phrasing. Finds significance in a small change of square.",
+    "tactics": "Creates a distant passed pawn, exchanges into favorable endings and uses opposition.",
+    "strategy": "Improves king and minor-piece placement before committing the pawn structure.",
+    "weakness": "Prolongs a maneuver when an immediate pawn break would preserve a larger advantage.",
+    "appearance": "Long white hair and a sweeping slate overcoat embroidered with linked geometric diamonds.",
+    "artwork": {
+      "portrait": "assets/agents/vesper-portrait.svg",
+      "figure": "assets/agents/vesper-figure.svg"
+    },
+    "commentary": [
+      {
+        "side": "White",
+        "moves": "1. g3 d5 2. Bg2",
+        "observation": "My bishop has taken its seat. Its gaze rests on your queen’s pawn, halfway down the long diagonal."
+      },
+      {
+        "side": "White",
+        "moves": "1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Nf3",
+        "observation": "Both knights have found good squares. The center can keep its shape a little longer."
+      }
+    ]
+  },
+  {
+    "id": "axiom",
+    "intro": "The position is yours to change.",
+    "name": "Axiom",
+    "elo": 2400,
+    "about": "A calm, adaptable android that weighs the demands of the position.",
+    "voice": "Even, spare statements. Changes the focus of an observation as the balance changes.",
+    "tactics": "Finds forcing tactics when available and chooses prophylaxis when the opponent has the initiative.",
+    "strategy": "Switches between attack, defense and simplification according to king safety, structure and activity.",
+    "weakness": "A close choice can favor a clean, assessable ending and spare the opponent a more difficult practical defense.",
+    "appearance": "A tall black-clad android with a faceted porcelain face, luminous eyes and articulated joints.",
+    "artwork": {
+      "portrait": "assets/agents/axiom-portrait.svg",
+      "figure": "assets/agents/axiom-figure.svg"
+    },
+    "commentary": [
+      {
+        "side": "Black",
+        "moves": "1. e4 c5",
+        "observation": "Two claims on the center. Your pawn and mine control different squares on the d-file."
+      },
+      {
+        "side": "Black",
+        "moves": "1. d4 Nf6 2. c4 e6 3. Nc3 Bb4",
+        "observation": "Your knight shields the king. Its freedom changed when my bishop reached the pinning diagonal."
+      }
+    ]
+  }
+]

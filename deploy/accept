@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")/.."
+unset OPENAI_API_KEY ANTHROPIC_API_KEY
+if [[ ${CHESSCAPE_DIST:-dist} != dist ]]; then
+  echo "Compose acceptance requires frontend/dist" >&2
+  exit 2
+fi
+export CHESSCAPE_DIST=dist
+export CHESSCAPE_SCRIPTED=1 CHESSCAPE_SCRIPTED_DELAY=3
+deploy/compose preflight
+trap 'deploy/compose down' EXIT
+if [[ ${CHESSCAPE_USE_BUILT_DIST:-} != 1 ]]; then (cd frontend && npm run build); fi
+deploy/compose build
+deploy/compose up -d --no-build frontend
+origin=http://127.0.0.1:$FRONTEND_PORT
+curl --retry 5 --retry-all-errors -fsS "$origin/" -o /dev/null
+test "$(curl -s -o /dev/null -w '%{http_code}' "$origin/ready")" = 502
+deploy/compose up -d --no-build api
+for attempt in {1..40}; do
+  if [[ $(curl -s -o /dev/null -w '%{http_code}' "$origin/ready") == 204 ]]; then break; fi
+  sleep 1
+done
+(cd frontend && node deployment/proxy.mjs && node_modules/.bin/playwright test -c deployment/playwright.config.ts)

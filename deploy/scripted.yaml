@@ -1,0 +1,7 @@
+services:
+  api:
+    command: python -m backend.scripted_server
+    volumes:
+      - ./backend/scripted_server.py:/app/backend/scripted_server.py:ro
+    environment:
+      CHESSCAPE_SCRIPTED_DELAY: ${CHESSCAPE_SCRIPTED_DELAY:-3}

@@ -1,0 +1,85 @@
+[
+  {
+    "name": "standard opening",
+    "moves": [
+      "e2e4",
+      "e7e5",
+      "g1f3"
+    ],
+    "outcome": null
+  },
+  {
+    "name": "mate",
+    "moves": [
+      "f2f3",
+      "e7e5",
+      "g2g4",
+      "d8h4"
+    ],
+    "outcome": "Black wins by checkmate"
+  },
+  {
+    "name": "current threefold",
+    "moves": [
+      "g1f3",
+      "g8f6",
+      "f3g1",
+      "f6g8",
+      "g1f3",
+      "g8f6",
+      "f3g1",
+      "f6g8"
+    ],
+    "outcome": "Draw by threefold repetition"
+  },
+  {
+    "name": "100 halfmoves",
+    "fen": "7k/8/8/8/8/8/R7/K7 w - - 99 51",
+    "moves": [
+      "a2b2"
+    ],
+    "outcome": "Draw by fifty-move rule"
+  },
+  {
+    "name": "mate at 100 halfmoves",
+    "fen": "7k/8/5KQ1/8/8/8/8/8 w - - 99 51",
+    "moves": [
+      "g6g7"
+    ],
+    "outcome": "White wins by checkmate"
+  },
+  {
+    "name": "stalemate",
+    "fen": "7k/5K2/6Q1/8/8/8/8/8 b - - 0 1",
+    "moves": [],
+    "outcome": "Draw by stalemate"
+  },
+  {
+    "name": "insufficient",
+    "fen": "7k/8/8/8/8/8/8/K7 w - - 0 1",
+    "moves": [],
+    "outcome": "Draw by insufficient material"
+  },
+  {
+    "name": "pinned en passant does not distinguish repetitions",
+    "moves": [
+      "e2e4",
+      "e7e5",
+      "d2d4",
+      "e5d4",
+      "e4e5",
+      "d8e7",
+      "g1f3",
+      "d7d5",
+      "b1c3",
+      "b8c6",
+      "c3b1",
+      "c6b8",
+      "b1c3",
+      "b8c6",
+      "c3b1",
+      "c6b8"
+    ],
+    "outcome": "Draw by threefold repetition"
+  }
+]
