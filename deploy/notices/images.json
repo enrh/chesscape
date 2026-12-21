@@ -1,0 +1,1268 @@
+{
+  "frontend": {
+    "platform": "linux/amd64",
+    "bases": [
+      {
+        "ref": "node:24.16.0-bookworm-slim@sha256:2c87ef9bd3c6a3bd4b472b4bec2ce9d16354b0c574f736c476489d09f560a203",
+        "origin": "https://hub.docker.com/_/node",
+        "id": "sha256:2c87ef9bd3c6a3bd4b472b4bec2ce9d16354b0c574f736c476489d09f560a203",
+        "platform": "linux/amd64"
+      },
+      {
+        "ref": "nginx:stable-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce",
+        "origin": "https://hub.docker.com/_/nginx",
+        "id": "sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce",
+        "platform": "linux/amd64"
+      }
+    ],
+    "licenses": {
+      "path": "nginx-licenses.tar.gz",
+      "sha256": "f2e3168a69128038a0f7d909ce222daf4ef46d2cea943d220f20a61ea23e81a6"
+    },
+    "apk": [
+      {
+        "name": "alpine-baselayout",
+        "version": "3.7.2-r1",
+        "origin": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/master/main/alpine-baselayout",
+        "license": "GPL-2.0-only",
+        "apk_checksum": "Q18Pz9wvTaBYr2RzvEXE6rYpFiJbI=",
+        "source_package": "alpine-baselayout",
+        "build_commit": "60a7585bbab2fa0f762504eb617dbca90216e31f"
+      },
+      {
+        "name": "alpine-baselayout-data",
+        "version": "3.7.2-r1",
+        "origin": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/master/main/alpine-baselayout",
+        "license": "GPL-2.0-only",
+        "apk_checksum": "Q1xvm97RfYRLbxsLtXZtLDXA1chQg=",
+        "source_package": "alpine-baselayout",
+        "build_commit": "60a7585bbab2fa0f762504eb617dbca90216e31f"
+      },
+      {
+        "name": "alpine-keys",
+        "version": "2.6-r0",
+        "origin": "https://alpinelinux.org",
+        "license": "MIT",
+        "apk_checksum": "Q12Na4DlPAWad+SRXaeLqWTz/+okA=",
+        "source_package": "alpine-keys",
+        "build_commit": "b9f23becced4d7b3ccc0fa0f28530243ccd314a0"
+      },
+      {
+        "name": "alpine-release",
+        "version": "3.24.4-r0",
+        "origin": "https://alpinelinux.org",
+        "license": "MIT",
+        "apk_checksum": "Q1h7+HsQcocLeEQ30mu7t6tN+FFZA=",
+        "source_package": "alpine-base",
+        "build_commit": "105b835acd9971b9770fb61f5a1ddcc133c180dc"
+      },
+      {
+        "name": "aom-libs",
+        "version": "3.14.1-r0",
+        "origin": "https://aomedia.org/",
+        "license": "BSD-2-Clause AND custom",
+        "apk_checksum": "Q1+owZ+EjlRnyn+TuagGVfzNRP3fQ=",
+        "source_package": "aom",
+        "build_commit": "ca6a710df98ad5e2b596cf06b44cd82a5ceefc4e"
+      },
+      {
+        "name": "apk-tools",
+        "version": "3.0.9-r0",
+        "origin": "https://gitlab.alpinelinux.org/alpine/apk-tools",
+        "license": "GPL-2.0-only",
+        "apk_checksum": "Q1J7x4ZnVPz2sesSd0tcjmwIQjkNY=",
+        "source_package": "apk-tools",
+        "build_commit": "13685e8f2cf1c103cbba2fb9efcfcf19f4918df0"
+      },
+      {
+        "name": "brotli-libs",
+        "version": "1.2.1-r0",
+        "origin": "https://github.com/google/brotli",
+        "license": "MIT",
+        "apk_checksum": "Q19ILQ4/bsNv1JEDWEcsa0i+Y4hYQ=",
+        "source_package": "brotli",
+        "build_commit": "8313352127992a9d82e2c2024494f6c38a4dffb4"
+      },
+      {
+        "name": "busybox",
+        "version": "1.37.0-r31",
+        "origin": "https://busybox.net/",
+        "license": "GPL-2.0-only",
+        "apk_checksum": "Q1tUBevAL33YvpW2JlxUskPVRWq48=",
+        "source_package": "busybox",
+        "build_commit": "c3ef5d10e6ef6528852c51f0564963e2f8c1be19"
+      },
+      {
+        "name": "busybox-binsh",
+        "version": "1.37.0-r31",
+        "origin": "https://busybox.net/",
+        "license": "GPL-2.0-only",
+        "apk_checksum": "Q1XL0UrMbxgExbrGx33CxJLwELD8c=",
+        "source_package": "busybox",
+        "build_commit": "c3ef5d10e6ef6528852c51f0564963e2f8c1be19"
+      },
+      {
+        "name": "c-ares",
+        "version": "1.34.9-r0",
+        "origin": "https://c-ares.org/",
+        "license": "MIT",
+        "apk_checksum": "Q17RXrqEwqOyT57+GUGh3XDItYJdI=",
+        "source_package": "c-ares",
+        "build_commit": "50f178d7a4c30ea44b54b7d4731ab58558c38b14"
+      },
+      {
+        "name": "ca-certificates",
+        "version": "20261020-r0",
+        "origin": "https://www.mozilla.org/en-US/about/governance/policies/security-group/certs/",
+        "license": "MPL-2.0 AND MIT",
+        "apk_checksum": "Q1u5EAmbDnuKr2yRSXmG/co6uxPTU=",
+        "source_package": "ca-certificates",
+        "build_commit": "e78f5987166c6ffbe23f6472e2e8f040298fe2da"
+      },
+      {
+        "name": "ca-certificates-bundle",
+        "version": "20261020-r0",
+        "origin": "https://www.mozilla.org/en-US/about/governance/policies/security-group/certs/",
+        "license": "MPL-2.0 AND MIT",
+        "apk_checksum": "Q1fG5jX4aq+0bLOwFdhQWzpfYRVr0=",
+        "source_package": "ca-certificates",
+        "build_commit": "e78f5987166c6ffbe23f6472e2e8f040298fe2da"
+      },
+      {
+        "name": "curl",
+        "version": "8.23.0-r0",
+        "origin": "https://curl.se/",
+        "license": "curl",
+        "apk_checksum": "Q1k3m4nZR17Catv0Y97/QQ0BpafYA=",
+        "source_package": "curl",
+        "build_commit": "c65a7b3f6d6bc4b3c0a8a6fff759d8fd05a167ce"
+      },
+      {
+        "name": "fontconfig",
+        "version": "2.17.1-r1",
+        "origin": "https://www.freedesktop.org/wiki/Software/fontconfig",
+        "license": "MIT",
+        "apk_checksum": "Q1KigEPCtTgE7pePNWEk/JYw0I71s=",
+        "source_package": "fontconfig",
+        "build_commit": "07061cb5a28861b108b09adc09ebd4fd962e549f"
+      },
+      {
+        "name": "freetype",
+        "version": "2.14.3-r0",
+        "origin": "https://www.freetype.org/",
+        "license": "FTL OR GPL-2.0-or-later",
+        "apk_checksum": "Q1inTeCTllWaiIzsEB0gXPSI2KScY=",
+        "source_package": "freetype",
+        "build_commit": "ad16b0afc1a315c4095a75ff72ebbe3cfa29b671"
+      },
+      {
+        "name": "geoip",
+        "version": "1.6.12-r6",
+        "origin": "http://www.maxmind.com/app/ip-location",
+        "license": "LGPL-2.1-or-later",
+        "apk_checksum": "Q1mkib0a0p0aADr0NacGlJVgtT1jo=",
+        "source_package": "geoip",
+        "build_commit": "6db81e6559d66572861f28962c24459c4a583da1"
+      },
+      {
+        "name": "gettext-envsubst",
+        "version": "1.0-r0",
+        "origin": "https://www.gnu.org/software/gettext/gettext.html",
+        "license": "GPL-3.0-or-later AND LGPL-2.1-or-later AND MIT",
+        "apk_checksum": "Q1omJxCpEwLBiPA4LB85gXJM5jmzk=",
+        "source_package": "gettext",
+        "build_commit": "a0b12dbf67fb047e79a1b76c6dfe6f2904d0d391"
+      },
+      {
+        "name": "libapk",
+        "version": "3.0.9-r0",
+        "origin": "https://gitlab.alpinelinux.org/alpine/apk-tools",
+        "license": "GPL-2.0-only",
+        "apk_checksum": "Q1qU9Nf2fuR7pcUYWGSvHUsWETxZg=",
+        "source_package": "apk-tools",
+        "build_commit": "13685e8f2cf1c103cbba2fb9efcfcf19f4918df0"
+      },
+      {
+        "name": "libavif",
+        "version": "1.4.1-r0",
+        "origin": "https://aomediacodec.github.io/av1-avif/",
+        "license": "BSD-2-Clause",
+        "apk_checksum": "Q1JB+v1cBXvVXlQqgzLnQ9LL8QYYM=",
+        "source_package": "libavif",
+        "build_commit": "7c091e42619c47958002c5de53dd7f02dd4c83ac"
+      },
+      {
+        "name": "libbsd",
+        "version": "0.12.2-r0",
+        "origin": "https://libbsd.freedesktop.org/",
+        "license": "BSD-3-Clause",
+        "apk_checksum": "Q1gkX/ff7mAMnaZ+N1ehVr2FJ2QlE=",
+        "source_package": "libbsd",
+        "build_commit": "02365e78d654a7beb23fd35d7d69f4a649009ede"
+      },
+      {
+        "name": "libbz2",
+        "version": "1.0.8-r6",
+        "origin": "https://sourceware.org/bzip2/",
+        "license": "bzip2-1.0.6",
+        "apk_checksum": "Q1CFZrpcevl8JUdL6LJOi0jwEWtn0=",
+        "source_package": "bzip2",
+        "build_commit": "33283848034c9885d984c8e8697c645c57324938"
+      },
+      {
+        "name": "libcrypto3",
+        "version": "3.5.10-r0",
+        "origin": "https://www.openssl.org/",
+        "license": "Apache-2.0",
+        "apk_checksum": "Q12DIotz1BRwXHvzuX/0smESEbadw=",
+        "source_package": "openssl",
+        "build_commit": "cfb6d6707229d0229667025f983ba271d3c02bec"
+      },
+      {
+        "name": "libcurl",
+        "version": "8.23.0-r0",
+        "origin": "https://curl.se/",
+        "license": "curl",
+        "apk_checksum": "Q1etqr/7fR+stc096aUitDvGM3O9Q=",
+        "source_package": "curl",
+        "build_commit": "c65a7b3f6d6bc4b3c0a8a6fff759d8fd05a167ce"
+      },
+      {
+        "name": "libdav1d",
+        "version": "1.5.3-r0",
+        "origin": "https://code.videolan.org/videolan/dav1d",
+        "license": "BSD-2-Clause",
+        "apk_checksum": "Q19QMIkG43lvBAaJ48gBGbWDlGvKY=",
+        "source_package": "dav1d",
+        "build_commit": "6a13170ddff8fdf27712aa7d0e5437aa2407ff56"
+      },
+      {
+        "name": "libedit",
+        "version": "20260508.3.1-r1",
+        "origin": "https://www.thrysoee.dk/editline",
+        "license": "BSD-3-Clause",
+        "apk_checksum": "Q1QIT4/46D/hfODJ7D8xNgTWrcdIE=",
+        "source_package": "libedit",
+        "build_commit": "7c805161e588c028cdee3f19f500849fb2c75d42"
+      },
+      {
+        "name": "libexpat",
+        "version": "2.11.0-r0",
+        "origin": "https://libexpat.github.io/",
+        "license": "MIT",
+        "apk_checksum": "Q1SIkwd1A0L0JkLzL6ZhtEEzKhlGg=",
+        "source_package": "expat",
+        "build_commit": "e3335f476c69ffe92817447e265ce2f18323e4ae"
+      },
+      {
+        "name": "libgcc",
+        "version": "15.2.0-r5",
+        "origin": "https://gcc.gnu.org",
+        "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+        "apk_checksum": "Q1N5wVbFPgzBQOh8ecCj3SK27lFVI=",
+        "source_package": "gcc",
+        "build_commit": "423a8ad043d07f2c7546c8ec3e2b0384cda360ae"
+      },
+      {
+        "name": "libgd",
+        "version": "2.3.3-r10",
+        "origin": "https://libgd.github.io/",
+        "license": "GD",
+        "apk_checksum": "Q1kWLikI3vZbo+rk2WpjPdC46aSJg=",
+        "source_package": "gd",
+        "build_commit": "bf4ebac970366eda6cc26aa61c8dddae0d6916ee"
+      },
+      {
+        "name": "libice",
+        "version": "1.1.2-r0",
+        "origin": "https://xorg.freedesktop.org/",
+        "license": "X11",
+        "apk_checksum": "Q1gqfVlQBMOcjx70za4Vc8eRaQoF0=",
+        "source_package": "libice",
+        "build_commit": "d4941e833167c30aa1172e6d8420d084698254ab"
+      },
+      {
+        "name": "libidn2",
+        "version": "2.3.8-r0",
+        "origin": "https://www.gnu.org/software/libidn#libidn2",
+        "license": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+        "apk_checksum": "Q1WADRTOieFhSPTMwt90I1znrt+AA=",
+        "source_package": "libidn2",
+        "build_commit": "8240e09aa2fdd8f9979b2016be082273965aff0c"
+      },
+      {
+        "name": "libintl",
+        "version": "1.0-r0",
+        "origin": "https://www.gnu.org/software/gettext/gettext.html",
+        "license": "LGPL-2.1-or-later",
+        "apk_checksum": "Q1KC1mQsyshyN+Q6hkFZ1zz1q+dVA=",
+        "source_package": "gettext",
+        "build_commit": "a0b12dbf67fb047e79a1b76c6dfe6f2904d0d391"
+      },
+      {
+        "name": "libjpeg-turbo",
+        "version": "3.1.3-r0",
+        "origin": "https://libjpeg-turbo.org/",
+        "license": "BSD-3-Clause AND IJG AND Zlib",
+        "apk_checksum": "Q1XoUYPAUnQ5Fs2YfIwwW3cJrMu9k=",
+        "source_package": "libjpeg-turbo",
+        "build_commit": "5fe6bebf850fc964a8525c81548397c39cb6f7cd"
+      },
+      {
+        "name": "libmd",
+        "version": "1.2.0-r0",
+        "origin": "https://www.hadrons.org/software/libmd/",
+        "license": "BSD-3-Clause AND BSD-2-Clause AND ISC AND Beerware AND Public Domain",
+        "apk_checksum": "Q1NHil8cK7mbjgH+nwTRdcKuhuC/M=",
+        "source_package": "libmd",
+        "build_commit": "87b78bc6890645c317d3167bdbb0187502d0cda9"
+      },
+      {
+        "name": "libncursesw",
+        "version": "6.6_p20260516-r0",
+        "origin": "https://invisible-island.net/ncurses/",
+        "license": "X11",
+        "apk_checksum": "Q1nzGObjJNaCcnSCkZTPasavut7RI=",
+        "source_package": "ncurses",
+        "build_commit": "2cee8a7328d061418336ad327b512d96bcd7bc5e"
+      },
+      {
+        "name": "libpng",
+        "version": "1.6.59-r0",
+        "origin": "http://www.libpng.org",
+        "license": "Libpng",
+        "apk_checksum": "Q1qtsPrh9nP39XxYLvdXFAUOykO5I=",
+        "source_package": "libpng",
+        "build_commit": "8f222b50cd6e31c83f7dd69ab7c00e7471e11d4b"
+      },
+      {
+        "name": "libpsl",
+        "version": "0.21.5-r3",
+        "origin": "https://rockdaboot.github.io/libpsl",
+        "license": "MIT",
+        "apk_checksum": "Q1pVHd1dbLORPhofR7AvIa4Gi16Qo=",
+        "source_package": "libpsl",
+        "build_commit": "6bd45b53fb316dc01bda59f5feaf1e127eb64f22"
+      },
+      {
+        "name": "libsharpyuv",
+        "version": "1.6.0-r0",
+        "origin": "https://developers.google.com/speed/webp",
+        "license": "BSD-3-Clause",
+        "apk_checksum": "Q1trZ9j68zMdqH8tS/RCaKY/wYkkk=",
+        "source_package": "libwebp",
+        "build_commit": "af8b48fabd19b69b00f5efe192f461896a38cf74"
+      },
+      {
+        "name": "libsm",
+        "version": "1.2.6-r0",
+        "origin": "https://xorg.freedesktop.org/",
+        "license": "MIT",
+        "apk_checksum": "Q1rBqHA6oP4lVu2xMwkpIbuQ+JxsM=",
+        "source_package": "libsm",
+        "build_commit": "4eaa957537767ad0344894ad0e609068b26bf85d"
+      },
+      {
+        "name": "libssl3",
+        "version": "3.5.10-r0",
+        "origin": "https://www.openssl.org/",
+        "license": "Apache-2.0",
+        "apk_checksum": "Q1IFFMjb8Nw35w9C5uz7N2tpnl970=",
+        "source_package": "openssl",
+        "build_commit": "cfb6d6707229d0229667025f983ba271d3c02bec"
+      },
+      {
+        "name": "libstdc++",
+        "version": "15.2.0-r5",
+        "origin": "https://gcc.gnu.org",
+        "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+        "apk_checksum": "Q1X3oq12RhKLoCzA1vuUZytoRWSNU=",
+        "source_package": "gcc",
+        "build_commit": "423a8ad043d07f2c7546c8ec3e2b0384cda360ae"
+      },
+      {
+        "name": "libunistring",
+        "version": "1.4.2-r0",
+        "origin": "https://www.gnu.org/software/libunistring/",
+        "license": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+        "apk_checksum": "Q19QnIAdBw+OqfdADVCTyIj/H+4C4=",
+        "source_package": "libunistring",
+        "build_commit": "30d9f19340385b2cd16eaf1cc6a9a8b30c4afe1c"
+      },
+      {
+        "name": "libuuid",
+        "version": "2.42.3-r1",
+        "origin": "https://git.kernel.org/cgit/utils/util-linux/util-linux.git",
+        "license": "BSD-3-Clause",
+        "apk_checksum": "Q1jwQe9jetdfOBzAwDTyr7uwMDJk4=",
+        "source_package": "util-linux",
+        "build_commit": "d98c55af59055e6ca60fbe36e171546918709965"
+      },
+      {
+        "name": "libwebp",
+        "version": "1.6.0-r0",
+        "origin": "https://developers.google.com/speed/webp",
+        "license": "BSD-3-Clause",
+        "apk_checksum": "Q1R8iOacTO/eYdlBdKzosRtSmHEso=",
+        "source_package": "libwebp",
+        "build_commit": "af8b48fabd19b69b00f5efe192f461896a38cf74"
+      },
+      {
+        "name": "libx11",
+        "version": "1.8.14-r0",
+        "origin": "https://xorg.freedesktop.org/",
+        "license": "X11",
+        "apk_checksum": "Q1kDu5mR77njHr1I5zgjN/hT6p4QE=",
+        "source_package": "libx11",
+        "build_commit": "e129d974905f6cf078e41390b58241a73519f572"
+      },
+      {
+        "name": "libxau",
+        "version": "1.0.12-r0",
+        "origin": "https://xorg.freedesktop.org/",
+        "license": "MIT",
+        "apk_checksum": "Q1T7YttHMkJFjfa81G/zrQjSqogDg=",
+        "source_package": "libxau",
+        "build_commit": "6bd45b53fb316dc01bda59f5feaf1e127eb64f22"
+      },
+      {
+        "name": "libxcb",
+        "version": "1.17.0-r2",
+        "origin": "https://xcb.freedesktop.org/",
+        "license": "MIT",
+        "apk_checksum": "Q1jKp0ng0vxHiOBwaTAmKsgdnNDhA=",
+        "source_package": "libxcb",
+        "build_commit": "5e1b822309fb17cc2ebd46d6fbacb1763acbcdd1"
+      },
+      {
+        "name": "libxdmcp",
+        "version": "1.1.5-r1",
+        "origin": "https://xorg.freedesktop.org/",
+        "license": "MIT",
+        "apk_checksum": "Q1IE5BPAIitq56lK3FO5BX01Nv0gA=",
+        "source_package": "libxdmcp",
+        "build_commit": "614e9166706cec427fc3d907b8d981390a42e088"
+      },
+      {
+        "name": "libxext",
+        "version": "1.3.7-r0",
+        "origin": "https://xorg.freedesktop.org/",
+        "license": "MIT",
+        "apk_checksum": "Q1b2MeKzO2ZKVGs6Gn3WWAW4d2vvA=",
+        "source_package": "libxext",
+        "build_commit": "4ec252fa3e6e8edf16d0d6da3fe6dd39e2263942"
+      },
+      {
+        "name": "libxml2",
+        "version": "2.13.9-r5",
+        "origin": "https://gitlab.gnome.org/GNOME/libxml2",
+        "license": "MIT",
+        "apk_checksum": "Q1d0+wT1nmDtNCjdn3JK1mU6uofbo=",
+        "source_package": "libxml2",
+        "build_commit": "ec25eb188b4f924b346a39bbb40c15c5d384459f"
+      },
+      {
+        "name": "libxpm",
+        "version": "3.5.20-r0",
+        "origin": "https://xorg.freedesktop.org/",
+        "license": "X11",
+        "apk_checksum": "Q1+KCKT30eYG12lZ+Wk/y10MjQFEU=",
+        "source_package": "libxpm",
+        "build_commit": "f5d3a71d8949514ce4a8057ae2002180a6f42321"
+      },
+      {
+        "name": "libxslt",
+        "version": "1.1.43-r4",
+        "origin": "http://xmlsoft.org/XSLT/",
+        "license": "X11",
+        "apk_checksum": "Q1cyIvzxFSSOgmbmCMwIZKhazZCRw=",
+        "source_package": "libxslt",
+        "build_commit": "e85ecba78539486bd0a685963ca5da3e1652fbd0"
+      },
+      {
+        "name": "libxt",
+        "version": "1.3.1-r0",
+        "origin": "https://xorg.freedesktop.org/",
+        "license": "MIT",
+        "apk_checksum": "Q1GxlGTAr4L6FAk1RUQPVVXWfIq7o=",
+        "source_package": "libxt",
+        "build_commit": "60222ebeadec75e483e49194130c6963d0fcbf75"
+      },
+      {
+        "name": "libyuv",
+        "version": "0.0.1928-r0",
+        "origin": "https://chromium.googlesource.com/libyuv/libyuv/",
+        "license": "BSD-3-Clause",
+        "apk_checksum": "Q13MXzWFdDE6yRn5ZCgTgx7zABbbA=",
+        "source_package": "libyuv",
+        "build_commit": "6d055fa770a2fbbd807ee496c4dc8c69d00fbee4"
+      },
+      {
+        "name": "musl",
+        "version": "1.2.6-r3",
+        "origin": "https://musl.libc.org/",
+        "license": "MIT",
+        "apk_checksum": "Q1dw6DBNlY3O2Y12mX356Podtcoy8=",
+        "source_package": "musl",
+        "build_commit": "8f79d39391b46d6dbf1800fb68b8212a21d5ee2e"
+      },
+      {
+        "name": "musl-utils",
+        "version": "1.2.6-r3",
+        "origin": "https://musl.libc.org/",
+        "license": "MIT AND BSD-2-Clause AND GPL-2.0-or-later",
+        "apk_checksum": "Q1UTctqvsjRkaWDspNehP3BjJPJNY=",
+        "source_package": "musl",
+        "build_commit": "8f79d39391b46d6dbf1800fb68b8212a21d5ee2e"
+      },
+      {
+        "name": "ncurses-terminfo-base",
+        "version": "6.6_p20260516-r0",
+        "origin": "https://invisible-island.net/ncurses/",
+        "license": "X11",
+        "apk_checksum": "Q1nVUdgo6cjuUsWAHB1gRoKOvxV1I=",
+        "source_package": "ncurses",
+        "build_commit": "2cee8a7328d061418336ad327b512d96bcd7bc5e"
+      },
+      {
+        "name": "nghttp2-libs",
+        "version": "1.70.0-r0",
+        "origin": "https://nghttp2.org",
+        "license": "MIT",
+        "apk_checksum": "Q1Y70xm5rxw9PHMMlrBKiJlkaW82c=",
+        "source_package": "nghttp2",
+        "build_commit": "d5a34efc88bbe8d18737fda28125071c4aef8517"
+      },
+      {
+        "name": "nginx",
+        "version": "1.30.9-r1",
+        "origin": "https://nginx.org/",
+        "license": "2-clause BSD-like license",
+        "apk_checksum": "Q1xP1UeU2xsh0vtpmK1jQolOUSXJg=",
+        "source_package": "nginx",
+        "build_commit": null
+      },
+      {
+        "name": "nginx-module-acme",
+        "version": "1.30.9.0.4.2-r1",
+        "origin": "https://nginx.org/",
+        "license": "2-clause BSD-like license",
+        "apk_checksum": "Q1uxIKdMqxkYM/NapbUdWJISPR6ok=",
+        "source_package": "nginx-module-acme",
+        "build_commit": null
+      },
+      {
+        "name": "nginx-module-geoip",
+        "version": "1.30.9-r1",
+        "origin": "https://nginx.org/",
+        "license": "2-clause BSD-like license",
+        "apk_checksum": "Q1jgHmE+WZVBNh86xBhcsn3CLfn+k=",
+        "source_package": "nginx-module-geoip",
+        "build_commit": null
+      },
+      {
+        "name": "nginx-module-image-filter",
+        "version": "1.30.9-r1",
+        "origin": "https://nginx.org/",
+        "license": "2-clause BSD-like license",
+        "apk_checksum": "Q1vcWDb0qZ+HeOVFkd8wJLwd1TDv8=",
+        "source_package": "nginx-module-image-filter",
+        "build_commit": null
+      },
+      {
+        "name": "nginx-module-njs",
+        "version": "1.30.9.1.0.2-r1",
+        "origin": "https://nginx.org/",
+        "license": "2-clause BSD-like license",
+        "apk_checksum": "Q147m7J+4bh6+FssaF3Q3avsem4GU=",
+        "source_package": "nginx-module-njs",
+        "build_commit": null
+      },
+      {
+        "name": "nginx-module-xslt",
+        "version": "1.30.9-r1",
+        "origin": "https://nginx.org/",
+        "license": "2-clause BSD-like license",
+        "apk_checksum": "Q1/i+osIdxykY9kq39ZzzlqTWI/QU=",
+        "source_package": "nginx-module-xslt",
+        "build_commit": null
+      },
+      {
+        "name": "pcre2",
+        "version": "10.49-r0",
+        "origin": "https://pcre.org/",
+        "license": "BSD-3-Clause",
+        "apk_checksum": "Q17JkrALr3G7od2eIXlhP5IzrzXI0=",
+        "source_package": "pcre2",
+        "build_commit": "3d497cbb3217749c4fb85f90f3b6f7908b0c1f95"
+      },
+      {
+        "name": "scanelf",
+        "version": "1.3.9-r1",
+        "origin": "https://wiki.gentoo.org/wiki/Hardened/PaX_Utilities",
+        "license": "GPL-2.0-only",
+        "apk_checksum": "Q1AT+QPQuiGWc6673QT3S7XtgrAfA=",
+        "source_package": "pax-utils",
+        "build_commit": "c61801eeacb3ffcd9c2025b09e402153bb93fb39"
+      },
+      {
+        "name": "ssl_client",
+        "version": "1.37.0-r31",
+        "origin": "https://busybox.net/",
+        "license": "GPL-2.0-only",
+        "apk_checksum": "Q1wiD0pRJaMTr3M+mN75QTK7Hp1A0=",
+        "source_package": "busybox",
+        "build_commit": "c3ef5d10e6ef6528852c51f0564963e2f8c1be19"
+      },
+      {
+        "name": "tiff",
+        "version": "4.7.2-r0",
+        "origin": "https://gitlab.com/libtiff/libtiff",
+        "license": "libtiff",
+        "apk_checksum": "Q1AY4bcGkZnF1kFKnDGRsLDnuZVGw=",
+        "source_package": "tiff",
+        "build_commit": "bbcfbafeadf5dac4744d065ac69338c1b58fc0d1"
+      },
+      {
+        "name": "tzdata",
+        "version": "2026f-r0",
+        "origin": "https://www.iana.org/time-zones",
+        "license": "Public-Domain",
+        "apk_checksum": "Q1CLOCf1X5zFaR4n9o0D10G/lCKgs=",
+        "source_package": "tzdata",
+        "build_commit": "63faba7f731ad47f4cd60d3ff34ff1aadd49c091"
+      },
+      {
+        "name": "xz-libs",
+        "version": "5.8.5-r0",
+        "origin": "https://tukaani.org/xz/",
+        "license": "GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later",
+        "apk_checksum": "Q1btLXdWB46JxnAGpZblb8wdCnwOg=",
+        "source_package": "xz",
+        "build_commit": "5504df8c8b316d71b6c1aa4eae2d6f9665326536"
+      },
+      {
+        "name": "zlib",
+        "version": "1.3.2-r1",
+        "origin": "https://zlib.net/",
+        "license": "Zlib",
+        "apk_checksum": "Q1T1JcjMIE+EuLTKQNs744mVjwVsY=",
+        "source_package": "zlib",
+        "build_commit": "0afa2da0e8c8051c6f8f64a7a388e5a259904245"
+      },
+      {
+        "name": "zstd-libs",
+        "version": "1.6.0-r1",
+        "origin": "https://facebook.github.io/zstd/",
+        "license": "BSD-3-Clause OR GPL-2.0-or-later",
+        "apk_checksum": "Q1fLMwmWWcSjOk9r1kOMGqtDkLkJA=",
+        "source_package": "zstd",
+        "build_commit": "8875de0237da8c118a74218f07ab60adf722e419"
+      }
+    ]
+  },
+  "api": {
+    "platform": "linux/amd64",
+    "bases": [
+      {
+        "ref": "python:3.14-slim@sha256:f184ac0582d6fbb935f7398493e0e2dc0a378afb0ee0ce9fe9cf42529e419f76",
+        "origin": "https://hub.docker.com/_/python",
+        "id": "sha256:f184ac0582d6fbb935f7398493e0e2dc0a378afb0ee0ce9fe9cf42529e419f76",
+        "platform": "linux/amd64"
+      }
+    ],
+    "licenses": {
+      "path": "api-licenses.tar.gz",
+      "sha256": "125684e521b077d1aac5b9a1f4ba93edf85638d3228af3c40db75a54614485e8"
+    },
+    "debian": [
+      {
+        "name": "adduser",
+        "version": "3.152",
+        "source": "https://sources.debian.org/src/adduser/3.152/"
+      },
+      {
+        "name": "apt",
+        "version": "3.0.4",
+        "source": "https://sources.debian.org/src/apt/3.0.4/"
+      },
+      {
+        "name": "base-files",
+        "version": "13.8+deb13u8",
+        "source": "https://sources.debian.org/src/base-files/13.8+deb13u8/"
+      },
+      {
+        "name": "base-passwd",
+        "version": "3.6.7",
+        "source": "https://sources.debian.org/src/base-passwd/3.6.7/"
+      },
+      {
+        "name": "bash",
+        "version": "5.2.37-2+b10",
+        "source": "https://sources.debian.org/src/bash/5.2.37-2/"
+      },
+      {
+        "name": "bsdutils",
+        "version": "1:2.41.5-0+deb13u1",
+        "source": "https://sources.debian.org/src/util-linux/2.41.5-0+deb13u1/"
+      },
+      {
+        "name": "ca-certificates",
+        "version": "20250419+deb13u1",
+        "source": "https://sources.debian.org/src/ca-certificates/20250419+deb13u1/"
+      },
+      {
+        "name": "coreutils",
+        "version": "9.7-3",
+        "source": "https://sources.debian.org/src/coreutils/9.7-3/"
+      },
+      {
+        "name": "dash",
+        "version": "0.5.12-12",
+        "source": "https://sources.debian.org/src/dash/0.5.12-12/"
+      },
+      {
+        "name": "debconf",
+        "version": "1.5.91",
+        "source": "https://sources.debian.org/src/debconf/1.5.91/"
+      },
+      {
+        "name": "debian-archive-keyring",
+        "version": "2025.1",
+        "source": "https://sources.debian.org/src/debian-archive-keyring/2025.1/"
+      },
+      {
+        "name": "debianutils",
+        "version": "5.23.2",
+        "source": "https://sources.debian.org/src/debianutils/5.23.2/"
+      },
+      {
+        "name": "diffutils",
+        "version": "1:3.10-4",
+        "source": "https://sources.debian.org/src/diffutils/1:3.10-4/"
+      },
+      {
+        "name": "dpkg",
+        "version": "1.22.22",
+        "source": "https://sources.debian.org/src/dpkg/1.22.22/"
+      },
+      {
+        "name": "findutils",
+        "version": "4.10.0-3",
+        "source": "https://sources.debian.org/src/findutils/4.10.0-3/"
+      },
+      {
+        "name": "gcc-14-base:amd64",
+        "version": "14.2.0-19",
+        "source": "https://sources.debian.org/src/gcc-14/14.2.0-19/"
+      },
+      {
+        "name": "grep",
+        "version": "3.11-4",
+        "source": "https://sources.debian.org/src/grep/3.11-4/"
+      },
+      {
+        "name": "gzip",
+        "version": "1.13-1+deb13u1",
+        "source": "https://sources.debian.org/src/gzip/1.13-1+deb13u1/"
+      },
+      {
+        "name": "hostname",
+        "version": "3.25",
+        "source": "https://sources.debian.org/src/hostname/3.25/"
+      },
+      {
+        "name": "init-system-helpers",
+        "version": "1.69~deb13u1",
+        "source": "https://sources.debian.org/src/init-system-helpers/1.69~deb13u1/"
+      },
+      {
+        "name": "libacl1:amd64",
+        "version": "2.3.2-2+b1",
+        "source": "https://sources.debian.org/src/acl/2.3.2-2/"
+      },
+      {
+        "name": "libapt-pkg7.0:amd64",
+        "version": "3.0.4",
+        "source": "https://sources.debian.org/src/apt/3.0.4/"
+      },
+      {
+        "name": "libattr1:amd64",
+        "version": "1:2.5.2-3",
+        "source": "https://sources.debian.org/src/attr/1:2.5.2-3/"
+      },
+      {
+        "name": "libaudit-common",
+        "version": "1:4.0.2-2+deb13u1",
+        "source": "https://sources.debian.org/src/audit/1:4.0.2-2+deb13u1/"
+      },
+      {
+        "name": "libaudit1:amd64",
+        "version": "1:4.0.2-2+deb13u1",
+        "source": "https://sources.debian.org/src/audit/1:4.0.2-2+deb13u1/"
+      },
+      {
+        "name": "libblkid1:amd64",
+        "version": "2.41.5-0+deb13u1",
+        "source": "https://sources.debian.org/src/util-linux/2.41.5-0+deb13u1/"
+      },
+      {
+        "name": "libbsd0:amd64",
+        "version": "0.12.2-2",
+        "source": "https://sources.debian.org/src/libbsd/0.12.2-2/"
+      },
+      {
+        "name": "libbz2-1.0:amd64",
+        "version": "1.0.8-6",
+        "source": "https://sources.debian.org/src/bzip2/1.0.8-6/"
+      },
+      {
+        "name": "libc-bin",
+        "version": "2.41-12+deb13u6",
+        "source": "https://sources.debian.org/src/glibc/2.41-12+deb13u6/"
+      },
+      {
+        "name": "libc6:amd64",
+        "version": "2.41-12+deb13u6",
+        "source": "https://sources.debian.org/src/glibc/2.41-12+deb13u6/"
+      },
+      {
+        "name": "libcap-ng0:amd64",
+        "version": "0.8.5-4+b1",
+        "source": "https://sources.debian.org/src/libcap-ng/0.8.5-4/"
+      },
+      {
+        "name": "libcap2:amd64",
+        "version": "1:2.75-10+deb13u1+b3",
+        "source": "https://sources.debian.org/src/libcap2/1:2.75-10+deb13u1/"
+      },
+      {
+        "name": "libcrypt1:amd64",
+        "version": "1:4.4.38-1",
+        "source": "https://sources.debian.org/src/libxcrypt/1:4.4.38-1/"
+      },
+      {
+        "name": "libdb5.3t64:amd64",
+        "version": "5.3.28+dfsg2-9",
+        "source": "https://sources.debian.org/src/db5.3/5.3.28+dfsg2-9/"
+      },
+      {
+        "name": "libdebconfclient0:amd64",
+        "version": "0.280",
+        "source": "https://sources.debian.org/src/cdebconf/0.280/"
+      },
+      {
+        "name": "libffi8:amd64",
+        "version": "3.4.8-2",
+        "source": "https://sources.debian.org/src/libffi/3.4.8-2/"
+      },
+      {
+        "name": "libgcc-s1:amd64",
+        "version": "14.2.0-19",
+        "source": "https://sources.debian.org/src/gcc-14/14.2.0-19/"
+      },
+      {
+        "name": "libgdbm6t64:amd64",
+        "version": "1.24-2",
+        "source": "https://sources.debian.org/src/gdbm/1.24-2/"
+      },
+      {
+        "name": "libgmp10:amd64",
+        "version": "2:6.3.0+dfsg-3",
+        "source": "https://sources.debian.org/src/gmp/2:6.3.0+dfsg-3/"
+      },
+      {
+        "name": "libhogweed6t64:amd64",
+        "version": "3.10.1-1",
+        "source": "https://sources.debian.org/src/nettle/3.10.1-1/"
+      },
+      {
+        "name": "liblastlog2-2:amd64",
+        "version": "2.41.5-0+deb13u1",
+        "source": "https://sources.debian.org/src/util-linux/2.41.5-0+deb13u1/"
+      },
+      {
+        "name": "liblz4-1:amd64",
+        "version": "1.10.0-4",
+        "source": "https://sources.debian.org/src/lz4/1.10.0-4/"
+      },
+      {
+        "name": "liblzma5:amd64",
+        "version": "5.8.1-1+deb13u2",
+        "source": "https://sources.debian.org/src/xz-utils/5.8.1-1+deb13u2/"
+      },
+      {
+        "name": "libmd0:amd64",
+        "version": "1.1.0-2+b1",
+        "source": "https://sources.debian.org/src/libmd/1.1.0-2/"
+      },
+      {
+        "name": "libmount1:amd64",
+        "version": "2.41.5-0+deb13u1",
+        "source": "https://sources.debian.org/src/util-linux/2.41.5-0+deb13u1/"
+      },
+      {
+        "name": "libncursesw6:amd64",
+        "version": "6.5+20250216-2",
+        "source": "https://sources.debian.org/src/ncurses/6.5+20250216-2/"
+      },
+      {
+        "name": "libnettle8t64:amd64",
+        "version": "3.10.1-1",
+        "source": "https://sources.debian.org/src/nettle/3.10.1-1/"
+      },
+      {
+        "name": "libpam-modules:amd64",
+        "version": "1.7.0-5",
+        "source": "https://sources.debian.org/src/pam/1.7.0-5/"
+      },
+      {
+        "name": "libpam-modules-bin",
+        "version": "1.7.0-5",
+        "source": "https://sources.debian.org/src/pam/1.7.0-5/"
+      },
+      {
+        "name": "libpam-runtime",
+        "version": "1.7.0-5",
+        "source": "https://sources.debian.org/src/pam/1.7.0-5/"
+      },
+      {
+        "name": "libpam0g:amd64",
+        "version": "1.7.0-5",
+        "source": "https://sources.debian.org/src/pam/1.7.0-5/"
+      },
+      {
+        "name": "libpcre2-8-0:amd64",
+        "version": "10.46-1~deb13u3",
+        "source": "https://sources.debian.org/src/pcre2/10.46-1~deb13u3/"
+      },
+      {
+        "name": "libreadline8t64:amd64",
+        "version": "8.2-6",
+        "source": "https://sources.debian.org/src/readline/8.2-6/"
+      },
+      {
+        "name": "libseccomp2:amd64",
+        "version": "2.6.0-2",
+        "source": "https://sources.debian.org/src/libseccomp/2.6.0-2/"
+      },
+      {
+        "name": "libselinux1:amd64",
+        "version": "3.8.1-1",
+        "source": "https://sources.debian.org/src/libselinux/3.8.1-1/"
+      },
+      {
+        "name": "libsemanage-common",
+        "version": "3.8.1-1",
+        "source": "https://sources.debian.org/src/libsemanage/3.8.1-1/"
+      },
+      {
+        "name": "libsemanage2:amd64",
+        "version": "3.8.1-1",
+        "source": "https://sources.debian.org/src/libsemanage/3.8.1-1/"
+      },
+      {
+        "name": "libsepol2:amd64",
+        "version": "3.8.1-1",
+        "source": "https://sources.debian.org/src/libsepol/3.8.1-1/"
+      },
+      {
+        "name": "libsmartcols1:amd64",
+        "version": "2.41.5-0+deb13u1",
+        "source": "https://sources.debian.org/src/util-linux/2.41.5-0+deb13u1/"
+      },
+      {
+        "name": "libsqlite3-0:amd64",
+        "version": "3.46.1-7+deb13u2",
+        "source": "https://sources.debian.org/src/sqlite3/3.46.1-7+deb13u2/"
+      },
+      {
+        "name": "libssl3t64:amd64",
+        "version": "3.5.10-1~deb13u1",
+        "source": "https://sources.debian.org/src/openssl/3.5.10-1~deb13u1/"
+      },
+      {
+        "name": "libstdc++6:amd64",
+        "version": "14.2.0-19",
+        "source": "https://sources.debian.org/src/gcc-14/14.2.0-19/"
+      },
+      {
+        "name": "libsystemd0:amd64",
+        "version": "257.13-1~deb13u1",
+        "source": "https://sources.debian.org/src/systemd/257.13-1~deb13u1/"
+      },
+      {
+        "name": "libtinfo6:amd64",
+        "version": "6.5+20250216-2",
+        "source": "https://sources.debian.org/src/ncurses/6.5+20250216-2/"
+      },
+      {
+        "name": "libudev1:amd64",
+        "version": "257.13-1~deb13u1",
+        "source": "https://sources.debian.org/src/systemd/257.13-1~deb13u1/"
+      },
+      {
+        "name": "libuuid1:amd64",
+        "version": "2.41.5-0+deb13u1",
+        "source": "https://sources.debian.org/src/util-linux/2.41.5-0+deb13u1/"
+      },
+      {
+        "name": "libxxhash0:amd64",
+        "version": "0.8.3-2",
+        "source": "https://sources.debian.org/src/xxhash/0.8.3-2/"
+      },
+      {
+        "name": "libzstd1:amd64",
+        "version": "1.5.7+dfsg-1+deb13u1",
+        "source": "https://sources.debian.org/src/libzstd/1.5.7+dfsg-1+deb13u1/"
+      },
+      {
+        "name": "login",
+        "version": "1:4.16.0-2+really2.41.5-0+deb13u1",
+        "source": "https://sources.debian.org/src/util-linux/2.41.5-0+deb13u1/"
+      },
+      {
+        "name": "login.defs",
+        "version": "1:4.17.5-0+deb13u1",
+        "source": "https://sources.debian.org/src/shadow/1:4.17.5-0+deb13u1/"
+      },
+      {
+        "name": "mawk",
+        "version": "1.3.4.20250131-1",
+        "source": "https://sources.debian.org/src/mawk/1.3.4.20250131-1/"
+      },
+      {
+        "name": "mount",
+        "version": "2.41.5-0+deb13u1",
+        "source": "https://sources.debian.org/src/util-linux/2.41.5-0+deb13u1/"
+      },
+      {
+        "name": "ncurses-base",
+        "version": "6.5+20250216-2",
+        "source": "https://sources.debian.org/src/ncurses/6.5+20250216-2/"
+      },
+      {
+        "name": "ncurses-bin",
+        "version": "6.5+20250216-2",
+        "source": "https://sources.debian.org/src/ncurses/6.5+20250216-2/"
+      },
+      {
+        "name": "netbase",
+        "version": "6.5",
+        "source": "https://sources.debian.org/src/netbase/6.5/"
+      },
+      {
+        "name": "openssl",
+        "version": "3.5.10-1~deb13u1",
+        "source": "https://sources.debian.org/src/openssl/3.5.10-1~deb13u1/"
+      },
+      {
+        "name": "openssl-provider-legacy",
+        "version": "3.5.10-1~deb13u1",
+        "source": "https://sources.debian.org/src/openssl/3.5.10-1~deb13u1/"
+      },
+      {
+        "name": "passwd",
+        "version": "1:4.17.5-0+deb13u1",
+        "source": "https://sources.debian.org/src/shadow/1:4.17.5-0+deb13u1/"
+      },
+      {
+        "name": "perl-base",
+        "version": "5.40.1-6+deb13u1",
+        "source": "https://sources.debian.org/src/perl/5.40.1-6+deb13u1/"
+      },
+      {
+        "name": "readline-common",
+        "version": "8.2-6",
+        "source": "https://sources.debian.org/src/readline/8.2-6/"
+      },
+      {
+        "name": "sed",
+        "version": "4.9-2+deb13u1",
+        "source": "https://sources.debian.org/src/sed/4.9-2+deb13u1/"
+      },
+      {
+        "name": "sqv",
+        "version": "1.3.0-3+b2",
+        "source": "https://sources.debian.org/src/rust-sequoia-sqv/1.3.0-3/"
+      },
+      {
+        "name": "stockfish",
+        "version": "17-1",
+        "source": "https://sources.debian.org/src/stockfish/17-1/"
+      },
+      {
+        "name": "sysvinit-utils",
+        "version": "3.14-4",
+        "source": "https://sources.debian.org/src/sysvinit/3.14-4/"
+      },
+      {
+        "name": "tar",
+        "version": "1.35+dfsg-3.1",
+        "source": "https://sources.debian.org/src/tar/1.35+dfsg-3.1/"
+      },
+      {
+        "name": "tzdata",
+        "version": "2026f-0+deb13u1",
+        "source": "https://sources.debian.org/src/tzdata/2026f-0+deb13u1/"
+      },
+      {
+        "name": "util-linux",
+        "version": "2.41.5-0+deb13u1",
+        "source": "https://sources.debian.org/src/util-linux/2.41.5-0+deb13u1/"
+      },
+      {
+        "name": "zlib1g:amd64",
+        "version": "1:1.3.dfsg+really1.3.1-1+deb13u1",
+        "source": "https://sources.debian.org/src/zlib/1:1.3.dfsg+really1.3.1-1+deb13u1/"
+      }
+    ],
+    "python": [
+      {
+        "name": "annotated-doc",
+        "version": "0.0.7"
+      },
+      {
+        "name": "annotated-types",
+        "version": "0.8.0"
+      },
+      {
+        "name": "anthropic",
+        "version": "2.23.0"
+      },
+      {
+        "name": "anyio",
+        "version": "4.16.0"
+      },
+      {
+        "name": "certifi",
+        "version": "2026.11.20"
+      },
+      {
+        "name": "charset-normalizer",
+        "version": "3.5.3"
+      },
+      {
+        "name": "chess",
+        "version": "1.11.2"
+      },
+      {
+        "name": "click",
+        "version": "8.5.1"
+      },
+      {
+        "name": "docstring_parser",
+        "version": "0.18.0"
+      },
+      {
+        "name": "fastapi",
+        "version": "0.168.4"
+      },
+      {
+        "name": "genai-prices",
+        "version": "0.4.0"
+      },
+      {
+        "name": "griffelib",
+        "version": "2.4.1"
+      },
+      {
+        "name": "h11",
+        "version": "0.16.0"
+      },
+      {
+        "name": "httpcore2",
+        "version": "2.18.1"
+      },
+      {
+        "name": "httpx2",
+        "version": "2.18.1"
+      },
+      {
+        "name": "idna",
+        "version": "3.22"
+      },
+      {
+        "name": "jiter",
+        "version": "0.21.0"
+      },
+      {
+        "name": "logfire-api",
+        "version": "6.3.0"
+      },
+      {
+        "name": "openai",
+        "version": "3.74.1"
+      },
+      {
+        "name": "opentelemetry-api",
+        "version": "1.46.2"
+      },
+      {
+        "name": "pip",
+        "version": "26.3"
+      },
+      {
+        "name": "pydantic",
+        "version": "2.14.4"
+      },
+      {
+        "name": "pydantic-ai-slim",
+        "version": "2.83.0"
+      },
+      {
+        "name": "pydantic_core",
+        "version": "2.50.5"
+      },
+      {
+        "name": "pydantic-graph",
+        "version": "2.83.0"
+      },
+      {
+        "name": "python-chess",
+        "version": "1.999"
+      },
+      {
+        "name": "regex",
+        "version": "2026.12.19"
+      },
+      {
+        "name": "requests",
+        "version": "2.34.2"
+      },
+      {
+        "name": "sniffio",
+        "version": "1.3.1"
+      },
+      {
+        "name": "starlette",
+        "version": "1.11.2"
+      },
+      {
+        "name": "tiktoken",
+        "version": "0.14.0"
+      },
+      {
+        "name": "truststore",
+        "version": "0.10.5"
+      },
+      {
+        "name": "typing_extensions",
+        "version": "4.16.0"
+      },
+      {
+        "name": "typing-inspection",
+        "version": "0.4.5"
+      },
+      {
+        "name": "urllib3",
+        "version": "2.8.1"
+      },
+      {
+        "name": "uvicorn",
+        "version": "0.58.0"
+      }
+    ],
+    "stockfish_sha256": "38faa5883b03652f847a87ed168b1bfee81b361db9584dae59a51cb91e69d9d6"
+  }
+}

@@ -1,0 +1,71 @@
+button {
+  font: inherit;
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+.sq {
+  border: 0;
+  padding: 0;
+  touch-action: none;
+  user-select: none;
+}
+.sq > * {
+  pointer-events: none;
+}
+.sq:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+  z-index: 2;
+}
+.switch,
+.clear {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  padding: 0;
+}
+.switch {
+  width: 100%;
+}
+.switch:disabled {
+  opacity: 0.55;
+}
+.clear {
+  color: var(--muted);
+  align-self: start;
+}
+.history {
+  overflow: auto;
+  max-height: 13rem;
+}
+.sq.legal:after {
+  z-index: 1;
+}
+.piece {
+  will-change: transform;
+}
+.square-overlay {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.board .sq.sliding {
+  z-index: 4;
+  overflow: visible;
+}
+
+.distribution {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .4rem 1rem;
+  padding: 1rem;
+  font-size: .875rem;
+  color: var(--muted);
+}
+.distribution a { color: inherit; }

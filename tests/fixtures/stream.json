@@ -1,0 +1,104 @@
+[
+  {
+    "name": "interleaved",
+    "moves": [],
+    "wire": "{\"event\": \"tool\", \"tool\": \"stockfish\", \"status\": \"started\"}\n{\"event\": \"tool\", \"tool\": \"legal_moves\", \"status\": \"started\"}\n{\"event\": \"tool\", \"tool\": \"stockfish\", \"status\": \"complete\"}\n{\"event\": \"tool\", \"tool\": \"legal_moves\", \"status\": \"complete\"}\n{\"event\": \"result\", \"move\": \"e2e4\", \"about\": \"The centre’s open.\"}\n",
+    "expected": "result"
+  },
+  {
+    "name": "direct",
+    "moves": [],
+    "wire": "{\"event\": \"result\", \"move\": \"e2e4\", \"about\": \"The centre’s open.\"}\n",
+    "expected": "result"
+  },
+  {
+    "name": "failed engine",
+    "moves": [],
+    "wire": "{\"event\": \"tool\", \"tool\": \"stockfish\", \"status\": \"started\"}\n{\"event\": \"error\", \"category\": \"tool_execution\"}\n",
+    "expected": "error"
+  },
+  {
+    "name": "unfinished",
+    "moves": [],
+    "wire": "{\"event\": \"tool\", \"tool\": \"stockfish\", \"status\": \"started\"}\n{\"event\": \"result\", \"move\": \"e2e4\", \"about\": \"The centre’s open.\"}\n",
+    "expected": "invalid"
+  },
+  {
+    "name": "orphan complete",
+    "moves": [],
+    "wire": "{\"event\": \"tool\", \"tool\": \"stockfish\", \"status\": \"complete\"}\n{\"event\": \"result\", \"move\": \"e2e4\", \"about\": \"The centre’s open.\"}\n",
+    "expected": "invalid"
+  },
+  {
+    "name": "duplicate open",
+    "moves": [],
+    "wire": "{\"event\": \"tool\", \"tool\": \"stockfish\", \"status\": \"started\"}\n{\"event\": \"tool\", \"tool\": \"stockfish\", \"status\": \"started\"}\n{\"event\": \"tool\", \"tool\": \"stockfish\", \"status\": \"complete\"}\n{\"event\": \"result\", \"move\": \"e2e4\", \"about\": \"The centre’s open.\"}\n",
+    "expected": "invalid"
+  },
+  {
+    "name": "trailing",
+    "moves": [],
+    "wire": "{\"event\": \"result\", \"move\": \"e2e4\", \"about\": \"The centre’s open.\"}\n{\"event\": \"tool\", \"tool\": \"stockfish\", \"status\": \"started\"}\n{\"event\": \"tool\", \"tool\": \"legal_moves\", \"status\": \"complete\"}\n",
+    "expected": "invalid"
+  },
+  {
+    "name": "two terminals",
+    "moves": [],
+    "wire": "{\"event\": \"result\", \"move\": \"e2e4\", \"about\": \"The centre’s open.\"}\n{\"event\": \"result\", \"move\": \"e2e4\", \"about\": \"The centre’s open.\"}\n",
+    "expected": "invalid"
+  },
+  {
+    "name": "missing terminal",
+    "moves": [],
+    "wire": "{\"event\": \"tool\", \"tool\": \"legal_moves\", \"status\": \"started\"}\n{\"event\": \"tool\", \"tool\": \"legal_moves\", \"status\": \"complete\"}\n",
+    "expected": "invalid"
+  },
+  {
+    "name": "truncated",
+    "moves": [],
+    "wire": "{\"event\": \"result\", \"move\": \"e2e4\", \"about\": \"The centre\\u2019s open.\"}",
+    "expected": "invalid"
+  },
+  {
+    "name": "malformed",
+    "moves": [],
+    "wire": "{\n",
+    "expected": "invalid"
+  },
+  {
+    "name": "extra field",
+    "moves": [],
+    "wire": "{\"event\": \"result\", \"move\": \"e2e4\", \"about\": \"The centre\\u2019s open.\", \"score\": 1}\n",
+    "expected": "invalid"
+  },
+  {
+    "name": "illegal move",
+    "moves": [],
+    "wire": "{\"event\": \"result\", \"move\": \"0000\", \"about\": \"The centre\\u2019s open.\"}\n",
+    "expected": "invalid"
+  },
+  {
+    "name": "mate distance disclosure",
+    "moves": [],
+    "wire": "{\"event\": \"result\", \"move\": \"e2e4\", \"about\": \"The engine says mate in this line, mate 3.\"}\n",
+    "expected": "invalid"
+  },
+  {
+    "name": "centipawn abbreviation disclosure",
+    "moves": [],
+    "wire": "{\"event\": \"result\", \"move\": \"e2e4\", \"about\": \"That is 40 cp.\"}\n",
+    "expected": "invalid"
+  },
+  {
+    "name": "mate in distance disclosure",
+    "moves": [],
+    "wire": "{\"event\": \"result\", \"move\": \"e2e4\", \"about\": \"The engine sees mate in 3.\"}\n",
+    "expected": "invalid"
+  },
+  {
+    "name": "attached centipawn abbreviation",
+    "moves": [],
+    "wire": "{\"event\": \"result\", \"move\": \"e2e4\", \"about\": \"Pressure, 40cp.\"}\n",
+    "expected": "invalid"
+  }
+]

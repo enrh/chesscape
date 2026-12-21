@@ -1,0 +1,8 @@
+.agent-roster .agent-entry { min-width: 0; }
+.agent-roster .card { width: 100%; border: 0; height: auto; color: var(--text); text-align: left; }
+.agent-roster .card strong { display: block; font: 700 1.2rem var(--display-font); }
+.agent-roster .card span span { display: block; margin-top: 3px; }
+.agent-roster .agent-details { background: var(--panel); border: 1px solid var(--rule); padding: 16px; }
+.agent-roster .agent-details img { display: block; margin: auto; }
+.agent-roster dt { font-weight: bold; }
+.agent-roster dd { margin: 2px 0 12px; color: var(--muted); }

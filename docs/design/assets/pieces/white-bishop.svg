@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="White bishop">
+  <defs>
+    <path id="white-bishop" d="M18 85V78L32 69 36 57Q14 44 38 24L46 18A7 7 0 1 1 54 18L62 24Q86 44 64 57L68 69 82 78V85Z"/>
+  </defs>
+  <use href="#white-bishop" fill="#e9e9e9"/>
+  <path fill="#b7b7b7" d="M49 56Q66 46 64 28Q83 45 62 57L67 69 81 78V84H70L57 71 54 57Z"/>
+  <use href="#white-bishop" fill="none" stroke="#0d0d0d" stroke-width="4.5"/>
+  <path fill="none" stroke="#151515" stroke-width="4" d="M32 57H68M34 66H66M20 78H58M57 22L43 39"/>
+</svg>

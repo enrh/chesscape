@@ -1,0 +1,101 @@
+#!/usr/bin/env bash
+set -euo pipefail
+unset OPENAI_API_KEY ANTHROPIC_API_KEY COMPOSE_ENV_FILES COMPOSE_FILE
+export COMPOSE_DISABLE_ENV_FILE=1 DOCKER_BUILDKIT=0
+cd "$(dirname "$0")/../.."
+: "${COMPOSE_PROJECT_NAME:?}" "${API_PORT:?}" "${FRONTEND_PORT:?}" "${DEV_PORT:?}" "${STATIC_PORT:?}" "${CHESSCAPE_MODEL:?}" "${CHESSCAPE_EFFORT:?}"
+[[ $COMPOSE_PROJECT_NAME =~ ^chesscape-[a-z0-9-]+$ ]]
+compose=tests/deployment/compose-test
+work=$(mktemp -d)
+step=initialization
+owned=false
+cleanup() {
+  code=$?
+  trap - EXIT
+  set +e
+  if [[ -n ${static_pid:-} ]]; then kill "$static_pid"; wait "$static_pid"; fi
+  if [[ -n ${vite_pid:-} ]]; then kill "$vite_pid"; wait "$vite_pid"; fi
+  if $owned; then
+    "$compose" down
+    teardown_code=$?
+    if ((code == 0 && teardown_code != 0)); then
+      code=$teardown_code
+      step=teardown
+    fi
+  fi
+  rm -rf -- "$work"
+  echo "Qualification exit=$code step=$step"
+  exit "$code"
+}
+trap cleanup EXIT
+mark() { step="$*"; echo "== $step =="; }
+front() { (cd frontend && "$@"); }
+export BUILD_DIR="$work/project" TEST_OUTPUT_DIR="$work/results"
+mark 'dedicated loopback ports'
+python - "$API_PORT" "$FRONTEND_PORT" "$DEV_PORT" "$STATIC_PORT" <<'PYTHON'
+import sys
+from preflight import check_port
+
+api, frontend, dev, static = map(int, sys.argv[1:])
+if len({api, frontend, dev, static}) != 4:
+    raise ValueError("qualification requires four distinct ports")
+check_port("development", dev, "")
+check_port("static", static, "")
+PYTHON
+mark 'preflight port tests'
+python -m unittest discover -s tests/deployment -p test_preflight.py
+mark 'local preflight'
+key=OPENAI_API_KEY
+if [[ $CHESSCAPE_MODEL == anthropic:* ]]; then key=ANTHROPIC_API_KEY; fi
+env "$key=local-preflight-placeholder" "${PREFLIGHT_PYTHON:-.venv/bin/python}" preflight.py \
+  --project "$COMPOSE_PROJECT_NAME" --frontend-port "$FRONTEND_PORT" --api-port "$API_PORT" \
+  --model "$CHESSCAPE_MODEL" --effort "$CHESSCAPE_EFFORT"
+mark 'Compose configuration'
+"$compose" config -q
+mark 'npm ci'
+front npm ci --no-audit --no-fund
+mark 'TypeScript and input checks'
+front npm run check
+mark 'static production build'
+front npm run build
+mark 'Vitest and shared fixtures'
+front npm test
+for service in api frontend; do
+  mark "production Docker build $service"
+  docker build -t "$COMPOSE_PROJECT_NAME-$service" -f "deploy/$service.Dockerfile" .
+done
+mark 'pytest with native Stockfish'
+args=()
+if [[ -n ${PYTEST_WHEELHOUSE:-} ]]; then
+  args=(-v "$PYTEST_WHEELHOUSE:/wheels:ro" -e PIP_NO_INDEX=1 -e PIP_FIND_LINKS=/wheels)
+fi
+docker run --rm "${args[@]}" -v "$PWD/backend:/app/backend:ro" -v "$PWD/tests/fixtures:/app/tests/fixtures:ro" \
+  "$COMPOSE_PROJECT_NAME-api" sh -ec 'pip install --require-hashes -r backend/requirements-test.lock && python -m pytest -p no:cacheprovider -q backend/tests'
+mark 'scripted stack start and release comparison'
+owned=true
+"$compose" up -d --no-build
+"$compose" exec -T api python -c 'import os; assert all(k not in os.environ for k in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY"))'
+docker cp "$("$compose" ps -q frontend):/usr/share/nginx/html" "$work/docker"
+diff -qr "$BUILD_DIR" "$work/docker"
+mark 'development proxy diagnostics'
+python tests/deployment/dev_proxy.py
+mark 'direct, Nginx and development streams'
+(cd frontend && exec node_modules/.bin/vite --host 127.0.0.1 --port "$DEV_PORT" --strictPort) >"$work/vite.log" 2>&1 &
+vite_pid=$!
+export COMPOSE_URL="http://127.0.0.1:$FRONTEND_PORT/" STATIC_URL="http://127.0.0.1:$STATIC_PORT/project/"
+python tests/deployment/stream.py "http://127.0.0.1:$API_PORT" "${COMPOSE_URL}api" "http://127.0.0.1:$DEV_PORT/api"
+kill -0 "$vite_pid"
+kill "$vite_pid"
+wait "$vite_pid" || true
+unset vite_pid
+mark 'production browser suite'
+TEST_BASE_URL="$COMPOSE_URL" front npx --no-install playwright test --workers=2
+mark 'static subpath and scripted Compose qualification'
+mkdir "$work/static"
+ln -s "$BUILD_DIR" "$work/static/project"
+python -m http.server "$STATIC_PORT" --bind 127.0.0.1 --directory "$work/static" >"$work/static.log" 2>&1 &
+static_pid=$!
+curl -fsS --retry 5 --retry-connrefused "$STATIC_URL" -o /dev/null
+kill -0 "$static_pid"
+TEST_BASE_URL="$COMPOSE_URL" front npx --no-install playwright test -c qualification.config.ts --workers=1
+mark complete

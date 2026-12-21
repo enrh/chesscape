@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Visual mockups · Chesscape</title>
+  <link rel="icon" href="assets/favicon.svg"/>
+  <link rel="apple-touch-icon" href="assets/app-icon.svg"/>
+  <link rel="stylesheet" href="tokens.css"/>
+  <link rel="stylesheet" href="mockups.css"/>
+</head>
+<body id="top">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-board" viewBox="0 0 24 24"><path d="M3 3H21V21H3ZM3 9H21M3 15H21M9 3V21M15 3V21"/></symbol>
+  <symbol id="i-vision" viewBox="0 0 24 24"><path d="M2 12Q12 -4 22 12Q12 28 2 12ZM9 12A3 3 0 1 0 15 12A3 3 0 1 0 9 12"/></symbol>
+  <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M4 4H10A3 3 0 1 1 16 4H20V10A3 3 0 1 0 20 16V20H14A3 3 0 1 0 8 20H4V15A3 3 0 1 1 4 9Z"/></symbol>
+  <symbol id="i-agents" viewBox="0 0 24 24"><path d="M3 8H21V19H3ZM12 8V4M10 4H14M8 12V15M16 12V15M1 12V15M23 12V15"/></symbol>
+  <symbol id="i-flip" viewBox="0 0 24 24"><path d="M3 12V8Q3 5 6 5H18L15 2M18 5L15 8M21 12V16Q21 19 18 19H6L9 16M6 19L9 22"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 4V10H10M4 10A8.4 8.4 0 1 1 5 17"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6H21M9 6V3H15V6M5 6L6 21H18L19 6M10 10V17M14 10V17"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12H20M14 6L20 12L14 18"/></symbol>
+  <symbol id="i-diagonal" viewBox="0 0 24 24"><path d="M5 5L19 19M8 19H19V8"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9L12 15L18 9"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4M6 10L12 4L18 10"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M4 12L10 18L21 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M3 12A9 9 0 1 0 21 12A9 9 0 1 0 3 12M8 12L11 15L16 9"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3L22 20H2ZM12 10V13M12 16V16.2"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M3 12A9 9 0 1 0 21 12A9 9 0 1 0 3 12M9 9L15 15M15 9L9 15"/></symbol>
+  <symbol id="i-loading" viewBox="0 0 24 24"><path d="M4 12A8 8 0 1 0 12 4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4V20L20 12Z"/></symbol>
+  <symbol id="i-tools" viewBox="0 0 24 24"><path d="M8 5L15 12L8 19M14 19H21"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M3 4H21V17H10L5 21V17H3ZM8 9H16M8 12H13"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4H20V20H4ZM4 9H20M4 14H20"/></symbol>
+  <symbol id="i-excellent" viewBox="0 0 24 24"><path d="M12 4V13M12 18V19"/></symbol>
+  <symbol id="i-good" viewBox="0 0 24 24"><path d="M4 12L10 18L20 6"/></symbol>
+  <symbol id="i-inaccuracy" viewBox="0 0 24 24"><path d="M3 8A4 4 0 1 1 10 11L7 14M7 18V19M18 5V14M18 18V19"/></symbol>
+  <symbol id="i-mistake" viewBox="0 0 24 24"><path d="M7 9A5 5 0 1 1 15 12L12 14M12 18V19"/></symbol>
+  <symbol id="i-blunder" viewBox="0 0 24 24"><path d="M2 8A4 4 0 1 1 9 11L6 14M6 18V19M14 8A4 4 0 1 1 21 11L18 14M18 18V19"/></symbol>
+</svg>
+<header>
+  <img src="assets/logo.svg" alt="Chesscape" width="152"/>
+  <div>Visual mockups <a href="#pieces">Piece set <svg class="icon" aria-hidden="true"><use href="#i-diagonal"/></svg></a></div>
+</header>
+<main>
+  <section id="open-board">
+    <nav aria-label="Open Board mode navigation">
+      <a href="#open-board" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-board"/></svg>Open Board</a>
+      <a href="#vision"><svg class="icon" aria-hidden="true"><use href="#i-vision"/></svg>Vision</a>
+      <a href="#puzzles"><svg class="icon" aria-hidden="true"><use href="#i-puzzle"/></svg>Puzzles</a>
+      <a href="#agents"><svg class="icon" aria-hidden="true"><use href="#i-agents"/></svg>Agents</a>
+    </nav>
+    <h1>Open Board</h1>
+    <div class="layout">
+      <div class="board" role="img" aria-label="Italian Game after 3…Bc5, a book move. White’s d2 pawn is selected with d3 and d4 available.">
+        <div class="sq light"><sup>8</sup><img class="piece rook" alt="Black rook" src="assets/pieces/black-rook.svg"/></div>
+        <div class="sq dark"></div>
+        <div class="sq light"><img class="piece bishop" alt="Black bishop" src="assets/pieces/black-bishop.svg"/></div>
+        <div class="sq dark"><img class="piece queen" alt="Black queen" src="assets/pieces/black-queen.svg"/></div>
+        <div class="sq light"><img class="piece king" alt="Black king" src="assets/pieces/black-king.svg"/></div>
+        <div class="sq dark origin"></div>
+        <div class="sq light"><img class="piece knight" alt="Black knight" src="assets/pieces/black-knight.svg"/></div>
+        <div class="sq dark"><img class="piece rook" alt="Black rook" src="assets/pieces/black-rook.svg"/></div>
+        <div class="sq dark"><sup>7</sup><img class="piece pawn" alt="Black pawn" src="assets/pieces/black-pawn.svg"/></div>
+        <div class="sq light"><img class="piece pawn" alt="Black pawn" src="assets/pieces/black-pawn.svg"/></div>
+        <div class="sq dark"><img class="piece pawn" alt="Black pawn" src="assets/pieces/black-pawn.svg"/></div>
+        <div class="sq light"><img class="piece pawn" alt="Black pawn" src="assets/pieces/black-pawn.svg"/></div>
+        <div class="sq dark"></div>
+        <div class="sq light"><img class="piece pawn" alt="Black pawn" src="assets/pieces/black-pawn.svg"/></div>
+        <div class="sq dark"><img class="piece pawn" alt="Black pawn" src="assets/pieces/black-pawn.svg"/></div>
+        <div class="sq light"><img class="piece pawn" alt="Black pawn" src="assets/pieces/black-pawn.svg"/></div>
+        <div class="sq light"><sup>6</sup></div>
+        <div class="sq dark"></div>
+        <div class="sq light"><img class="piece knight" alt="Black knight" src="assets/pieces/black-knight.svg"/></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq dark"><sup>5</sup></div>
+        <div class="sq light"></div>
+        <div class="sq dark destination"><img class="piece bishop" alt="Black bishop" src="assets/pieces/black-bishop.svg"/><span class="quality" role="img" style="--q:var(--book)" aria-label="Book"><b><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></b></span></div>
+        <div class="sq light"></div>
+        <div class="sq dark"><img class="piece pawn" alt="Black pawn" src="assets/pieces/black-pawn.svg"/></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq light"><sup>4</sup></div>
+        <div class="sq dark"></div>
+        <div class="sq light"><img class="piece bishop" alt="White bishop" src="assets/pieces/white-bishop.svg"/></div>
+        <div class="sq dark legal"></div>
+        <div class="sq light"><img class="piece pawn" alt="White pawn" src="assets/pieces/white-pawn.svg"/></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq dark"><sup>3</sup></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light legal"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"><img class="piece knight" alt="White knight" src="assets/pieces/white-knight.svg"/></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq light"><sup>2</sup><img class="piece pawn" alt="White pawn" src="assets/pieces/white-pawn.svg"/></div>
+        <div class="sq dark"><img class="piece pawn" alt="White pawn" src="assets/pieces/white-pawn.svg"/></div>
+        <div class="sq light"><img class="piece pawn" alt="White pawn" src="assets/pieces/white-pawn.svg"/></div>
+        <div class="sq dark selected"><img class="piece pawn" alt="White pawn" src="assets/pieces/white-pawn.svg"/></div>
+        <div class="sq light"></div>
+        <div class="sq dark"><img class="piece pawn" alt="White pawn" src="assets/pieces/white-pawn.svg"/></div>
+        <div class="sq light"><img class="piece pawn" alt="White pawn" src="assets/pieces/white-pawn.svg"/></div>
+        <div class="sq dark"><img class="piece pawn" alt="White pawn" src="assets/pieces/white-pawn.svg"/></div>
+        <div class="sq dark"><sub>a</sub><sup>1</sup><img class="piece rook" alt="White rook" src="assets/pieces/white-rook.svg"/></div>
+        <div class="sq light"><sub>b</sub><img class="piece knight" alt="White knight" src="assets/pieces/white-knight.svg"/></div>
+        <div class="sq dark"><sub>c</sub><img class="piece bishop" alt="White bishop" src="assets/pieces/white-bishop.svg"/></div>
+        <div class="sq light"><sub>d</sub><img class="piece queen" alt="White queen" src="assets/pieces/white-queen.svg"/></div>
+        <div class="sq dark"><sub>e</sub><img class="piece king" alt="White king" src="assets/pieces/white-king.svg"/></div>
+        <div class="sq light"><sub>f</sub></div>
+        <div class="sq dark"><sub>g</sub></div>
+        <div class="sq light"><sub>h</sub><img class="piece rook" alt="White rook" src="assets/pieces/white-rook.svg"/></div>
+      </div>
+      <aside>
+        <div><small>Local game</small>
+        <h2>White to move</h2></div>
+        <div>
+        <h3>Move history</h3>
+        <table aria-label="Move history">
+          <tr><th>1.</th><td>e4</td><td>e5</td><td></td></tr>
+          <tr><th>2.</th><td>Nf3</td><td>Nc6</td><td></td></tr>
+          <tr><th>3.</th><td>Bc4</td><td>Bc5</td><td><span class="quality" role="img" style="--q:var(--book)" aria-label="Book"><b><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></b>Book</span></td></tr>
+        </table>
+        </div>
+        <div>
+          <h3>Rules</h3>
+          <div class="switch">Validate moves<span class="on">On</span></div>
+          <p>Turn off to move any piece to an empty square.</p>
+        </div>
+        <div class="options">
+          <h3>Board options</h3>
+          <div class="actions">
+            <span class="button"><svg class="icon" aria-hidden="true"><use href="#i-flip"/></svg>Flip board</span>
+            <span class="button"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>Reset board</span>
+          </div>
+          <div class="switch">Coordinates<span class="on">On</span></div>
+          <div class="switch">Move evaluation<span class="on">On</span></div>
+        </div>
+        <div class="clear"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Clear saved activity</div>
+      </aside>
+    </div>
+    <div class="alternatives">
+      <small>Alternate panel states</small>
+      <div class="states">
+        <article>
+          <small>Free play</small>
+          <h3>Move any piece</h3>
+          <div class="switch">Validate moves<span class="off">Off</span></div>
+          <div class="switch disabled">Move evaluation<span class="off">Off</span></div>
+          <p>Evaluation is paused until you restore standard rules.</p>
+        </article>
+        <article>
+          <small>Returning to standard rules</small>
+          <h3>Discard free moves?</h3>
+          <p>Restore the position after 3…Bc5 and its move history. White will be next to move.</p>
+          <div class="actions">
+            <span class="button primary">Restore position</span>
+            <span class="button">Keep exploring</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="vision">
+    <nav aria-label="Vision mode navigation">
+      <a href="#open-board"><svg class="icon" aria-hidden="true"><use href="#i-board"/></svg>Open Board</a>
+      <a href="#vision" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-vision"/></svg>Vision</a>
+      <a href="#puzzles"><svg class="icon" aria-hidden="true"><use href="#i-puzzle"/></svg>Puzzles</a>
+      <a href="#agents"><svg class="icon" aria-hidden="true"><use href="#i-agents"/></svg>Agents</a>
+    </nav>
+    <h1>Vision</h1>
+    <div class="layout">
+      <div class="board" role="img" aria-label="Empty practice board with White at the bottom.">
+        <div class="sq light"><sup>8</sup></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq dark"><sup>7</sup></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq light"><sup>6</sup></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq dark"><sup>5</sup></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq light"><sup>4</sup></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq dark"><sup>3</sup></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq light"><sup>2</sup></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq dark"><sub>a</sub><sup>1</sup></div>
+        <div class="sq light"><sub>b</sub></div>
+        <div class="sq dark"><sub>c</sub></div>
+        <div class="sq light"><sub>d</sub></div>
+        <div class="sq dark"><sub>e</sub></div>
+        <div class="sq light"><sub>f</sub></div>
+        <div class="sq dark"><sub>g</sub></div>
+        <div class="sq light"><sub>h</sub></div>
+      </div>
+      <aside>
+        <div><small>Vision practice</small>
+        <h2>Find the square</h2></div>
+        <div class="target">
+          <div class="tile light">d5</div>
+          <div><h3>Score</h3><strong>4 / 6</strong>
+            <p class="check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Previous square correct</span></p>
+          </div>
+        </div>
+        <div>
+          <h3>Starting orientation</h3>
+          <div class="actions">
+            <span class="button choice"><svg class="icon" aria-hidden="true"><use href="#i-ok"/></svg>White</span>
+            <span class="button">Black</span>
+            <span class="button">Random</span>
+          </div>
+          <p>Orientation stays fixed until you flip the board.</p>
+          <div class="actions">
+            <span class="button primary">New session</span>
+          </div>
+        </div>
+        <div class="options">
+          <h3>Board options</h3>
+          <div class="actions">
+            <span class="button"><svg class="icon" aria-hidden="true"><use href="#i-flip"/></svg>Flip board</span>
+          </div>
+          <div class="switch">Coordinates<span class="on">On</span></div>
+
+        </div>
+        <div class="clear"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Clear saved activity</div>
+      </aside>
+    </div>
+    <div class="alternatives">
+      <small>Alternate panel states</small>
+      <div class="states">
+        <article>
+          <small>Dark square</small>
+          <div class="target">
+            <div class="tile dark">f6</div>
+            <div><h3>Score</h3><strong>4 / 7</strong>
+              <p class="alert"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span>Try again</span></p>
+            </div>
+          </div>
+        </article>
+        <article>
+          <small>Session setup</small>
+          <h3>Starting orientation</h3>
+          <div class="actions">
+            <span class="button">White</span>
+            <span class="button">Black</span>
+            <span class="button choice"><svg class="icon" aria-hidden="true"><use href="#i-ok"/></svg>Random</span>
+          </div>
+          <p>Random picks a side once at the start of your session.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="puzzles">
+    <nav aria-label="Puzzles mode navigation">
+      <a href="#open-board"><svg class="icon" aria-hidden="true"><use href="#i-board"/></svg>Open Board</a>
+      <a href="#vision"><svg class="icon" aria-hidden="true"><use href="#i-vision"/></svg>Vision</a>
+      <a href="#puzzles" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-puzzle"/></svg>Puzzles</a>
+      <a href="#agents"><svg class="icon" aria-hidden="true"><use href="#i-agents"/></svg>Agents</a>
+    </nav>
+    <h1>Puzzles</h1>
+    <div class="layout">
+      <div class="board" role="img" aria-label="Puzzle haGiN after 18…Bxd5. White to play.">
+        <div class="sq light"><sup>8</sup></div>
+        <div class="sq dark"></div>
+        <div class="sq light"><img class="piece rook" alt="Black rook" src="assets/pieces/black-rook.svg"/></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"><img class="piece rook" alt="Black rook" src="assets/pieces/black-rook.svg"/></div>
+        <div class="sq light"><img class="piece king" alt="Black king" src="assets/pieces/black-king.svg"/></div>
+        <div class="sq dark"></div>
+        <div class="sq dark"><sup>7</sup><img class="piece pawn" alt="Black pawn" src="assets/pieces/black-pawn.svg"/></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"><img class="piece knight" alt="Black knight" src="assets/pieces/black-knight.svg"/></div>
+        <div class="sq dark"><img class="piece queen" alt="Black queen" src="assets/pieces/black-queen.svg"/></div>
+        <div class="sq light"><img class="piece pawn" alt="Black pawn" src="assets/pieces/black-pawn.svg"/></div>
+        <div class="sq dark"><img class="piece pawn" alt="Black pawn" src="assets/pieces/black-pawn.svg"/></div>
+        <div class="sq light"><img class="piece pawn" alt="Black pawn" src="assets/pieces/black-pawn.svg"/></div>
+        <div class="sq light"><sup>6</sup></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light origin"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq dark"><sup>5</sup></div>
+        <div class="sq light"><img class="piece pawn" alt="Black pawn" src="assets/pieces/black-pawn.svg"/></div>
+        <div class="sq dark"></div>
+        <div class="sq light destination"><img class="piece bishop" alt="Black bishop" src="assets/pieces/black-bishop.svg"/></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq light"><sup>4</sup></div>
+        <div class="sq dark"><img class="piece pawn" alt="White pawn" src="assets/pieces/white-pawn.svg"/></div>
+        <div class="sq light"></div>
+        <div class="sq dark"><img class="piece queen" alt="White queen" src="assets/pieces/white-queen.svg"/></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq dark"><sup>3</sup><img class="piece pawn" alt="White pawn" src="assets/pieces/white-pawn.svg"/></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"><img class="piece pawn" alt="White pawn" src="assets/pieces/white-pawn.svg"/></div>
+        <div class="sq light"></div>
+        <div class="sq light"><sup>2</sup></div>
+        <div class="sq dark"><img class="piece bishop" alt="White bishop" src="assets/pieces/white-bishop.svg"/></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"><img class="piece pawn" alt="White pawn" src="assets/pieces/white-pawn.svg"/></div>
+        <div class="sq dark"><img class="piece pawn" alt="White pawn" src="assets/pieces/white-pawn.svg"/></div>
+        <div class="sq light"></div>
+        <div class="sq dark"><img class="piece pawn" alt="White pawn" src="assets/pieces/white-pawn.svg"/></div>
+        <div class="sq dark"><sub>a</sub><sup>1</sup><img class="piece rook" alt="White rook" src="assets/pieces/white-rook.svg"/></div>
+        <div class="sq light"><sub>b</sub></div>
+        <div class="sq dark"><sub>c</sub></div>
+        <div class="sq light"><sub>d</sub></div>
+        <div class="sq dark"><sub>e</sub></div>
+        <div class="sq light"><sub>f</sub><img class="piece rook" alt="White rook" src="assets/pieces/white-rook.svg"/></div>
+        <div class="sq dark"><sub>g</sub><img class="piece king" alt="White king" src="assets/pieces/white-king.svg"/></div>
+        <div class="sq light"><sub>h</sub></div>
+      </div>
+      <aside>
+        <div><small>Puzzle · <code>haGiN</code></small>
+        <h2>White to play</h2></div>
+        <div>
+          <h3>Find the next move</h3>
+          <p>Black played <code>18…Bxd5</code>. Follow the puzzle line from this position.</p>
+          <p class="alert"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span>That move is outside the puzzle line. Try again.</span></p>
+        </div>
+        <div>
+          <h3>Puzzle difficulty</h3>
+          <div class="rating">Target rating <span class="button select"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>500</span></div>
+          <div class="actions">
+            <span class="button primary">New puzzle</span>
+          </div>
+        </div>
+        <div class="options">
+          <h3>Board options</h3>
+          <div class="actions">
+            <span class="button"><svg class="icon" aria-hidden="true"><use href="#i-flip"/></svg>Flip board</span>
+          </div>
+          <div class="switch">Coordinates<span class="on">On</span></div>
+          <div class="switch">Move evaluation<span class="on">On</span></div>
+        </div>
+        <div class="clear"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Clear saved activity</div>
+      </aside>
+    </div>
+    <div class="alternatives">
+      <small>Alternate panel states</small>
+      <div class="states">
+        <article>
+          <small>New puzzle</small>
+          <h3>White to play</h3>
+          <p>Black played <code>18…Bxd5</code>. Find the next move in the puzzle line.</p>
+          <p>Your opponent’s replies play automatically.</p>
+        </article>
+        <article>
+          <small>End of the line</small>
+          <h3 class="check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Puzzle solved</h3>
+          <p>Checkmate with <code>19. Qxg7#</code>.</p>
+          <div class="actions">
+            <span class="button primary forward"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>Next puzzle</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="agents">
+    <nav aria-label="Agents mode navigation">
+      <a href="#open-board"><svg class="icon" aria-hidden="true"><use href="#i-board"/></svg>Open Board</a>
+      <a href="#vision"><svg class="icon" aria-hidden="true"><use href="#i-vision"/></svg>Vision</a>
+      <a href="#puzzles"><svg class="icon" aria-hidden="true"><use href="#i-puzzle"/></svg>Puzzles</a>
+      <a href="#agents" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-agents"/></svg>Agents</a>
+    </nav>
+    <h1>Agents</h1>
+    <div class="roster">
+      <h2>Choose an opponent</h2>
+      <div class="flow">
+        <article>
+          <small>Saved game</small>
+          <h3>Pip to move</h3>
+          <p>Playing White · Last move <code>1. e4</code></p>
+          <a class="button" href="#game"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Resume game</a>
+        </article>
+        <article>
+          <small>Selected opponent</small>
+          <h3>Juno · Target Elo 1550</h3>
+          <p>A confident rival with an eye for forks and pins.</p>
+          <div class="actions">
+            <span class="button primary"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Start game with Juno</span>
+          </div>
+        </article>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <img class="portrait" width="62" height="62" alt="" src="assets/agents/pip-portrait.png"/>
+          <div>
+            <h3>Pip</h3>
+            <code>Target Elo 800</code>
+            <p>Impulsive attacks</p>
+          </div>
+        </div>
+        <div class="card">
+          <img class="portrait" width="62" height="62" alt="" src="assets/agents/patch-portrait.png"/>
+          <div>
+            <h3>Patch</h3>
+            <code>Target Elo 950</code>
+            <p>Inventive sacrifices</p>
+          </div>
+        </div>
+        <div class="card">
+          <img class="portrait" width="62" height="62" alt="" src="assets/agents/kite-portrait.png"/>
+          <div>
+            <h3>Kite</h3>
+            <code>Target Elo 1100</code>
+            <p>Rapid development</p>
+          </div>
+        </div>
+        <div class="card">
+          <img class="portrait" width="62" height="62" alt="" src="assets/agents/mica-portrait.png"/>
+          <div>
+            <h3>Mica</h3>
+            <code>Target Elo 1250</code>
+            <p>Careful king safety</p>
+          </div>
+        </div>
+        <div class="card">
+          <img class="portrait" width="62" height="62" alt="" src="assets/agents/rivet-portrait.png"/>
+          <div>
+            <h3>Rivet</h3>
+            <code>Target Elo 1400</code>
+            <p>Practical exchanges</p>
+          </div>
+        </div>
+        <div class="card chosen">
+          <img class="portrait" width="62" height="62" alt="" src="assets/agents/juno-portrait.png"/>
+          <div>
+            <h3>Juno<svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></h3>
+            <code>Target Elo 1550</code>
+            <p>Tactical combinations</p>
+          </div>
+        </div>
+        <div class="card">
+          <img class="portrait" width="62" height="62" alt="" src="assets/agents/flint-portrait.png"/>
+          <div>
+            <h3>Flint</h3>
+            <code>Target Elo 1700</code>
+            <p>Bold attacks</p>
+          </div>
+        </div>
+        <div class="card">
+          <img class="portrait" width="62" height="62" alt="" src="assets/agents/nyx-portrait.png"/>
+          <div>
+            <h3>Nyx</h3>
+            <code>Target Elo 1850</code>
+            <p>Elusive counterplay</p>
+          </div>
+        </div>
+        <div class="card">
+          <img class="portrait" width="62" height="62" alt="" src="assets/agents/sable-portrait.png"/>
+          <div>
+            <h3>Sable</h3>
+            <code>Target Elo 2000</code>
+            <p>Patient positional play</p>
+          </div>
+        </div>
+        <div class="card">
+          <img class="portrait" width="62" height="62" alt="" src="assets/agents/cipher-portrait.png"/>
+          <div>
+            <h3>Cipher</h3>
+            <code>Target Elo 2150</code>
+            <p>Precise calculation</p>
+          </div>
+        </div>
+        <div class="card">
+          <img class="portrait" width="62" height="62" alt="" src="assets/agents/vesper-portrait.png"/>
+          <div>
+            <h3>Vesper</h3>
+            <code>Target Elo 2300</code>
+            <p>Endgame technique</p>
+          </div>
+        </div>
+        <div class="card">
+          <img class="portrait" width="62" height="62" alt="" src="assets/agents/axiom-portrait.png"/>
+          <div>
+            <h3>Axiom</h3>
+            <code>Target Elo 2400</code>
+            <p>Adaptive play</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="alternatives">
+      <small>Alternate panel states</small>
+      <div class="states">
+        <article>
+          <small>Game confirmation</small>
+          <h3>Replace saved game?</h3>
+          <p>Starting a game with Juno replaces your game against Pip.</p>
+          <div class="actions">
+            <span class="button primary">Replace and start</span>
+            <span class="button">Keep Pip game</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="offline">
+    <nav aria-label="Agents mode navigation">
+      <a href="#open-board"><svg class="icon" aria-hidden="true"><use href="#i-board"/></svg>Open Board</a>
+      <a href="#vision"><svg class="icon" aria-hidden="true"><use href="#i-vision"/></svg>Vision</a>
+      <a href="#puzzles"><svg class="icon" aria-hidden="true"><use href="#i-puzzle"/></svg>Puzzles</a>
+      <a href="#agents" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-agents"/></svg>Agents</a>
+    </nav>
+    <h1>Agents</h1>
+    <div class="roster">
+      <h2>Opponent roster</h2>
+      <p class="cross"><svg class="icon" aria-hidden="true"><use href="#i-cross"/></svg><span>API unavailable</span></p>
+      <p>Browse all twelve opponents. Your saved game stays in this browser.</p>
+      <div class="cards">
+        <div class="card">
+          <img class="portrait" width="62" height="62" alt="" src="assets/agents/pip-portrait.png"/>
+          <div>
+            <h3>Pip</h3>
+            <code>Target Elo 800</code>
+            <p>Impulsive attacks</p>
+          </div>
+        </div>
+        <div class="card">
+          <img class="portrait" width="62" height="62" alt="" src="assets/agents/patch-portrait.png"/>
+          <div>
+            <h3>Patch</h3>
+            <code>Target Elo 950</code>
+            <p>Inventive sacrifices</p>
+          </div>
+        </div>
+        <div class="card">
+          <img class="portrait" width="62" height="62" alt="" src="assets/agents/kite-portrait.png"/>
+          <div>
+            <h3>Kite</h3>
+            <code>Target Elo 1100</code>
+            <p>Rapid development</p>
+          </div>
+        </div>
+        <div class="card">
+          <img class="portrait" width="62" height="62" alt="" src="assets/agents/mica-portrait.png"/>
+          <div>
+            <h3>Mica</h3>
+            <code>Target Elo 1250</code>
+            <p>Careful king safety</p>
+          </div>
+        </div>
+        <div class="card">
+          <img class="portrait" width="62" height="62" alt="" src="assets/agents/rivet-portrait.png"/>
+          <div>
+            <h3>Rivet</h3>
+            <code>Target Elo 1400</code>
+            <p>Practical exchanges</p>
+          </div>
+        </div>
+        <div class="card">
+          <img class="portrait" width="62" height="62" alt="" src="assets/agents/juno-portrait.png"/>
+          <div>
+            <h3>Juno</h3>
+            <code>Target Elo 1550</code>
+            <p>Tactical combinations</p>
+          </div>
+        </div>
+        <div class="card">
+          <img class="portrait" width="62" height="62" alt="" src="assets/agents/flint-portrait.png"/>
+          <div>
+            <h3>Flint</h3>
+            <code>Target Elo 1700</code>
+            <p>Bold attacks</p>
+          </div>
+        </div>
+        <div class="card">
+          <img class="portrait" width="62" height="62" alt="" src="assets/agents/nyx-portrait.png"/>
+          <div>
+            <h3>Nyx</h3>
+            <code>Target Elo 1850</code>
+            <p>Elusive counterplay</p>
+          </div>
+        </div>
+        <div class="card">
+          <img class="portrait" width="62" height="62" alt="" src="assets/agents/sable-portrait.png"/>
+          <div>
+            <h3>Sable</h3>
+            <code>Target Elo 2000</code>
+            <p>Patient positional play</p>
+          </div>
+        </div>
+        <div class="card">
+          <img class="portrait" width="62" height="62" alt="" src="assets/agents/cipher-portrait.png"/>
+          <div>
+            <h3>Cipher</h3>
+            <code>Target Elo 2150</code>
+            <p>Precise calculation</p>
+          </div>
+        </div>
+        <div class="card">
+          <img class="portrait" width="62" height="62" alt="" src="assets/agents/vesper-portrait.png"/>
+          <div>
+            <h3>Vesper</h3>
+            <code>Target Elo 2300</code>
+            <p>Endgame technique</p>
+          </div>
+        </div>
+        <div class="card">
+          <img class="portrait" width="62" height="62" alt="" src="assets/agents/axiom-portrait.png"/>
+          <div>
+            <h3>Axiom</h3>
+            <code>Target Elo 2400</code>
+            <p>Adaptive play</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="game">
+    <nav aria-label="Agents mode navigation">
+      <a href="#open-board"><svg class="icon" aria-hidden="true"><use href="#i-board"/></svg>Open Board</a>
+      <a href="#vision"><svg class="icon" aria-hidden="true"><use href="#i-vision"/></svg>Vision</a>
+      <a href="#puzzles"><svg class="icon" aria-hidden="true"><use href="#i-puzzle"/></svg>Puzzles</a>
+      <a href="#agents" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-agents"/></svg>Agents</a>
+    </nav>
+    <h1>Agents</h1>
+    <div class="layout">
+      <div class="board" role="img" aria-label="Pip to move after 1. e4, a book move.">
+        <div class="sq light"><sup>8</sup><img class="piece rook" alt="Black rook" src="assets/pieces/black-rook.svg"/></div>
+        <div class="sq dark"><img class="piece knight" alt="Black knight" src="assets/pieces/black-knight.svg"/></div>
+        <div class="sq light"><img class="piece bishop" alt="Black bishop" src="assets/pieces/black-bishop.svg"/></div>
+        <div class="sq dark"><img class="piece queen" alt="Black queen" src="assets/pieces/black-queen.svg"/></div>
+        <div class="sq light"><img class="piece king" alt="Black king" src="assets/pieces/black-king.svg"/></div>
+        <div class="sq dark"><img class="piece bishop" alt="Black bishop" src="assets/pieces/black-bishop.svg"/></div>
+        <div class="sq light"><img class="piece knight" alt="Black knight" src="assets/pieces/black-knight.svg"/></div>
+        <div class="sq dark"><img class="piece rook" alt="Black rook" src="assets/pieces/black-rook.svg"/></div>
+        <div class="sq dark"><sup>7</sup><img class="piece pawn" alt="Black pawn" src="assets/pieces/black-pawn.svg"/></div>
+        <div class="sq light"><img class="piece pawn" alt="Black pawn" src="assets/pieces/black-pawn.svg"/></div>
+        <div class="sq dark"><img class="piece pawn" alt="Black pawn" src="assets/pieces/black-pawn.svg"/></div>
+        <div class="sq light"><img class="piece pawn" alt="Black pawn" src="assets/pieces/black-pawn.svg"/></div>
+        <div class="sq dark"><img class="piece pawn" alt="Black pawn" src="assets/pieces/black-pawn.svg"/></div>
+        <div class="sq light"><img class="piece pawn" alt="Black pawn" src="assets/pieces/black-pawn.svg"/></div>
+        <div class="sq dark"><img class="piece pawn" alt="Black pawn" src="assets/pieces/black-pawn.svg"/></div>
+        <div class="sq light"><img class="piece pawn" alt="Black pawn" src="assets/pieces/black-pawn.svg"/></div>
+        <div class="sq light"><sup>6</sup></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq dark"><sup>5</sup></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq light"><sup>4</sup></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light destination"><img class="piece pawn" alt="White pawn" src="assets/pieces/white-pawn.svg"/><span class="quality" role="img" style="--q:var(--book)" aria-label="Book"><b><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></b></span></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq dark"><sup>3</sup></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq light"><sup>2</sup><img class="piece pawn" alt="White pawn" src="assets/pieces/white-pawn.svg"/></div>
+        <div class="sq dark"><img class="piece pawn" alt="White pawn" src="assets/pieces/white-pawn.svg"/></div>
+        <div class="sq light"><img class="piece pawn" alt="White pawn" src="assets/pieces/white-pawn.svg"/></div>
+        <div class="sq dark"><img class="piece pawn" alt="White pawn" src="assets/pieces/white-pawn.svg"/></div>
+        <div class="sq light origin"></div>
+        <div class="sq dark"><img class="piece pawn" alt="White pawn" src="assets/pieces/white-pawn.svg"/></div>
+        <div class="sq light"><img class="piece pawn" alt="White pawn" src="assets/pieces/white-pawn.svg"/></div>
+        <div class="sq dark"><img class="piece pawn" alt="White pawn" src="assets/pieces/white-pawn.svg"/></div>
+        <div class="sq dark"><sub>a</sub><sup>1</sup><img class="piece rook" alt="White rook" src="assets/pieces/white-rook.svg"/></div>
+        <div class="sq light"><sub>b</sub><img class="piece knight" alt="White knight" src="assets/pieces/white-knight.svg"/></div>
+        <div class="sq dark"><sub>c</sub><img class="piece bishop" alt="White bishop" src="assets/pieces/white-bishop.svg"/></div>
+        <div class="sq light"><sub>d</sub><img class="piece queen" alt="White queen" src="assets/pieces/white-queen.svg"/></div>
+        <div class="sq dark"><sub>e</sub><img class="piece king" alt="White king" src="assets/pieces/white-king.svg"/></div>
+        <div class="sq light"><sub>f</sub><img class="piece bishop" alt="White bishop" src="assets/pieces/white-bishop.svg"/></div>
+        <div class="sq dark"><sub>g</sub><img class="piece knight" alt="White knight" src="assets/pieces/white-knight.svg"/></div>
+        <div class="sq light"><sub>h</sub><img class="piece rook" alt="White rook" src="assets/pieces/white-rook.svg"/></div>
+      </div>
+      <aside>
+        <div class="opponent">
+          <img class="portrait" width="62" height="62" alt="" src="assets/agents/pip-portrait.png"/>
+          <div><small>Pip · Target Elo 800</small>
+            <h2>Pip to move</h2>
+          </div>
+        </div>
+        <div><div>
+        <h3>Move history</h3>
+        <table aria-label="Move history">
+          <tr><th>1.</th><td>e4</td><td></td><td><span class="quality" role="img" style="--q:var(--book)" aria-label="Book"><b><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></b>Book</span></td></tr>
+        </table>
+        </div>
+          <p class="loading"><svg class="icon" aria-hidden="true"><use href="#i-loading"/></svg><span>Pip is thinking…</span></p>
+        </div>
+        <div>
+          <div class="switch"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Commentary<span class="off">Off</span></div>
+
+        </div>
+        <div>
+          <div class="switch"><svg class="icon" aria-hidden="true"><use href="#i-tools"/></svg>Tool activity<span class="on">On</span></div>
+          <p class="loading"><svg class="icon" aria-hidden="true"><use href="#i-loading"/></svg><span>Legal move lookup in progress</span></p>
+        </div>
+        <div class="options">
+          <h3>Board options</h3>
+          <div class="actions">
+            <span class="button"><svg class="icon" aria-hidden="true"><use href="#i-flip"/></svg>Flip board</span>
+          </div>
+          <div class="switch">Coordinates<span class="on">On</span></div>
+          <div class="switch">Move evaluation<span class="on">On</span></div>
+        </div>
+        <div class="clear"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Clear saved activity</div>
+      </aside>
+    </div>
+    <div class="alternatives">
+      <small>Alternate panel states</small>
+      <div class="states">
+        <article>
+          <small>Interrupted turn</small>
+          <h3>Pip to move</h3>
+          <p class="cross"><svg class="icon" aria-hidden="true"><use href="#i-cross"/></svg><span>Pip’s reply was interrupted.</span></p>
+          <p>Your move <code>1. e4</code> is saved. Retry from this position.</p>
+          <div class="actions">
+            <span class="button primary"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>Retry turn</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="reply">
+    <nav aria-label="Agents mode navigation">
+      <a href="#open-board"><svg class="icon" aria-hidden="true"><use href="#i-board"/></svg>Open Board</a>
+      <a href="#vision"><svg class="icon" aria-hidden="true"><use href="#i-vision"/></svg>Vision</a>
+      <a href="#puzzles"><svg class="icon" aria-hidden="true"><use href="#i-puzzle"/></svg>Puzzles</a>
+      <a href="#agents" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-agents"/></svg>Agents</a>
+    </nav>
+    <h1>Agents</h1>
+    <div class="layout">
+      <div class="board" role="img" aria-label="White to play after 1. e4 e5, a book move.">
+        <div class="sq light"><sup>8</sup><img class="piece rook" alt="Black rook" src="assets/pieces/black-rook.svg"/></div>
+        <div class="sq dark"><img class="piece knight" alt="Black knight" src="assets/pieces/black-knight.svg"/></div>
+        <div class="sq light"><img class="piece bishop" alt="Black bishop" src="assets/pieces/black-bishop.svg"/></div>
+        <div class="sq dark"><img class="piece queen" alt="Black queen" src="assets/pieces/black-queen.svg"/></div>
+        <div class="sq light"><img class="piece king" alt="Black king" src="assets/pieces/black-king.svg"/></div>
+        <div class="sq dark"><img class="piece bishop" alt="Black bishop" src="assets/pieces/black-bishop.svg"/></div>
+        <div class="sq light"><img class="piece knight" alt="Black knight" src="assets/pieces/black-knight.svg"/></div>
+        <div class="sq dark"><img class="piece rook" alt="Black rook" src="assets/pieces/black-rook.svg"/></div>
+        <div class="sq dark"><sup>7</sup><img class="piece pawn" alt="Black pawn" src="assets/pieces/black-pawn.svg"/></div>
+        <div class="sq light"><img class="piece pawn" alt="Black pawn" src="assets/pieces/black-pawn.svg"/></div>
+        <div class="sq dark"><img class="piece pawn" alt="Black pawn" src="assets/pieces/black-pawn.svg"/></div>
+        <div class="sq light"><img class="piece pawn" alt="Black pawn" src="assets/pieces/black-pawn.svg"/></div>
+        <div class="sq dark origin"></div>
+        <div class="sq light"><img class="piece pawn" alt="Black pawn" src="assets/pieces/black-pawn.svg"/></div>
+        <div class="sq dark"><img class="piece pawn" alt="Black pawn" src="assets/pieces/black-pawn.svg"/></div>
+        <div class="sq light"><img class="piece pawn" alt="Black pawn" src="assets/pieces/black-pawn.svg"/></div>
+        <div class="sq light"><sup>6</sup></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq dark"><sup>5</sup></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark destination"><img class="piece pawn" alt="Black pawn" src="assets/pieces/black-pawn.svg"/><span class="quality" role="img" style="--q:var(--book)" aria-label="Book"><b><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></b></span></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq light"><sup>4</sup></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"><img class="piece pawn" alt="White pawn" src="assets/pieces/white-pawn.svg"/></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq dark"><sup>3</sup></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq dark"></div>
+        <div class="sq light"></div>
+        <div class="sq light"><sup>2</sup><img class="piece pawn" alt="White pawn" src="assets/pieces/white-pawn.svg"/></div>
+        <div class="sq dark"><img class="piece pawn" alt="White pawn" src="assets/pieces/white-pawn.svg"/></div>
+        <div class="sq light"><img class="piece pawn" alt="White pawn" src="assets/pieces/white-pawn.svg"/></div>
+        <div class="sq dark"><img class="piece pawn" alt="White pawn" src="assets/pieces/white-pawn.svg"/></div>
+        <div class="sq light"></div>
+        <div class="sq dark"><img class="piece pawn" alt="White pawn" src="assets/pieces/white-pawn.svg"/></div>
+        <div class="sq light"><img class="piece pawn" alt="White pawn" src="assets/pieces/white-pawn.svg"/></div>
+        <div class="sq dark"><img class="piece pawn" alt="White pawn" src="assets/pieces/white-pawn.svg"/></div>
+        <div class="sq dark"><sub>a</sub><sup>1</sup><img class="piece rook" alt="White rook" src="assets/pieces/white-rook.svg"/></div>
+        <div class="sq light"><sub>b</sub><img class="piece knight" alt="White knight" src="assets/pieces/white-knight.svg"/></div>
+        <div class="sq dark"><sub>c</sub><img class="piece bishop" alt="White bishop" src="assets/pieces/white-bishop.svg"/></div>
+        <div class="sq light"><sub>d</sub><img class="piece queen" alt="White queen" src="assets/pieces/white-queen.svg"/></div>
+        <div class="sq dark"><sub>e</sub><img class="piece king" alt="White king" src="assets/pieces/white-king.svg"/></div>
+        <div class="sq light"><sub>f</sub><img class="piece bishop" alt="White bishop" src="assets/pieces/white-bishop.svg"/></div>
+        <div class="sq dark"><sub>g</sub><img class="piece knight" alt="White knight" src="assets/pieces/white-knight.svg"/></div>
+        <div class="sq light"><sub>h</sub><img class="piece rook" alt="White rook" src="assets/pieces/white-rook.svg"/></div>
+      </div>
+      <aside>
+        <div class="opponent">
+          <img class="portrait" width="62" height="62" alt="" src="assets/agents/pip-portrait.png"/>
+          <div><small>Pip · Target Elo 800</small>
+            <h2>Your move</h2>
+          </div>
+        </div>
+        <div>
+        <h3>Move history</h3>
+        <table aria-label="Move history">
+          <tr><th>1.</th><td>e4</td><td>e5</td><td><span class="quality" role="img" style="--q:var(--book)" aria-label="Book"><b><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></b>Book</span></td></tr>
+        </table>
+        </div>
+        <div>
+          <div class="switch"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Commentary<span class="on">On</span></div>
+          <blockquote>“Two pawns nose to nose already! I love a scrap in the center.”</blockquote>
+        </div>
+        <div>
+          <div class="switch"><svg class="icon" aria-hidden="true"><use href="#i-tools"/></svg>Tool activity<span class="on">On</span></div>
+          <p class="check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Legal move lookup completed</span></p>
+        </div>
+        <div class="options">
+          <h3>Board options</h3>
+          <div class="actions">
+            <span class="button"><svg class="icon" aria-hidden="true"><use href="#i-flip"/></svg>Flip board</span>
+          </div>
+          <div class="switch">Coordinates<span class="on">On</span></div>
+          <div class="switch">Move evaluation<span class="on">On</span></div>
+        </div>
+        <div class="clear"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Clear saved activity</div>
+      </aside>
+    </div>
+  </section>
+  <section id="pieces">
+    <small>Design assets</small>
+    <h1>Piece set</h1>
+    <div class="sheet">
+      <figure>
+        <div class="swatch">
+          <div class="sq light"><img class="piece king" alt="White king" src="assets/pieces/white-king.svg"/></div>
+          <div class="sq dark"><img class="piece king" alt="White king" src="assets/pieces/white-king.svg"/></div>
+          <div class="sq dark"><img class="piece king" alt="Black king" src="assets/pieces/black-king.svg"/></div>
+          <div class="sq light"><img class="piece king" alt="Black king" src="assets/pieces/black-king.svg"/></div>
+        </div>
+        <figcaption>King</figcaption>
+      </figure>
+      <figure>
+        <div class="swatch">
+          <div class="sq light"><img class="piece queen" alt="White queen" src="assets/pieces/white-queen.svg"/></div>
+          <div class="sq dark"><img class="piece queen" alt="White queen" src="assets/pieces/white-queen.svg"/></div>
+          <div class="sq dark"><img class="piece queen" alt="Black queen" src="assets/pieces/black-queen.svg"/></div>
+          <div class="sq light"><img class="piece queen" alt="Black queen" src="assets/pieces/black-queen.svg"/></div>
+        </div>
+        <figcaption>Queen</figcaption>
+      </figure>
+      <figure>
+        <div class="swatch">
+          <div class="sq light"><img class="piece rook" alt="White rook" src="assets/pieces/white-rook.svg"/></div>
+          <div class="sq dark"><img class="piece rook" alt="White rook" src="assets/pieces/white-rook.svg"/></div>
+          <div class="sq dark"><img class="piece rook" alt="Black rook" src="assets/pieces/black-rook.svg"/></div>
+          <div class="sq light"><img class="piece rook" alt="Black rook" src="assets/pieces/black-rook.svg"/></div>
+        </div>
+        <figcaption>Rook</figcaption>
+      </figure>
+      <figure>
+        <div class="swatch">
+          <div class="sq light"><img class="piece bishop" alt="White bishop" src="assets/pieces/white-bishop.svg"/></div>
+          <div class="sq dark"><img class="piece bishop" alt="White bishop" src="assets/pieces/white-bishop.svg"/></div>
+          <div class="sq dark"><img class="piece bishop" alt="Black bishop" src="assets/pieces/black-bishop.svg"/></div>
+          <div class="sq light"><img class="piece bishop" alt="Black bishop" src="assets/pieces/black-bishop.svg"/></div>
+        </div>
+        <figcaption>Bishop</figcaption>
+      </figure>
+      <figure>
+        <div class="swatch">
+          <div class="sq light"><img class="piece knight" alt="White knight" src="assets/pieces/white-knight.svg"/></div>
+          <div class="sq dark"><img class="piece knight" alt="White knight" src="assets/pieces/white-knight.svg"/></div>
+          <div class="sq dark"><img class="piece knight" alt="Black knight" src="assets/pieces/black-knight.svg"/></div>
+          <div class="sq light"><img class="piece knight" alt="Black knight" src="assets/pieces/black-knight.svg"/></div>
+        </div>
+        <figcaption>Knight</figcaption>
+      </figure>
+      <figure>
+        <div class="swatch">
+          <div class="sq light"><img class="piece pawn" alt="White pawn" src="assets/pieces/white-pawn.svg"/></div>
+          <div class="sq dark"><img class="piece pawn" alt="White pawn" src="assets/pieces/white-pawn.svg"/></div>
+          <div class="sq dark"><img class="piece pawn" alt="Black pawn" src="assets/pieces/black-pawn.svg"/></div>
+          <div class="sq light"><img class="piece pawn" alt="Black pawn" src="assets/pieces/black-pawn.svg"/></div>
+        </div>
+        <figcaption>Pawn</figcaption>
+      </figure>
+    </div>
+    <h2 id="quality">Move quality</h2>
+    <div class="sheet badges">
+      <figure>
+        <div class="sq light"><img class="piece bishop" alt="Black bishop" src="assets/pieces/black-bishop.svg"/><span class="quality" role="img" style="--q:var(--book)" aria-label="Book"><b><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></b></span></div>
+        <figcaption>Book</figcaption>
+      </figure>
+      <figure>
+        <div class="sq dark"><img class="piece queen" alt="White queen" src="assets/pieces/white-queen.svg"/><span class="quality" role="img" style="--q:var(--excellent)" aria-label="Excellent"><b><svg class="icon" aria-hidden="true"><use href="#i-excellent"/></svg></b></span></div>
+        <figcaption>Excellent</figcaption>
+      </figure>
+      <figure>
+        <div class="sq light"><img class="piece king" alt="Black king" src="assets/pieces/black-king.svg"/><span class="quality" role="img" style="--q:var(--good)" aria-label="Good"><b><svg class="icon" aria-hidden="true"><use href="#i-good"/></svg></b></span></div>
+        <figcaption>Good</figcaption>
+      </figure>
+      <figure>
+        <div class="sq dark"><img class="piece rook" alt="White rook" src="assets/pieces/white-rook.svg"/><span class="quality" role="img" style="--q:var(--inaccuracy)" aria-label="Inaccuracy"><b><svg class="icon" aria-hidden="true"><use href="#i-inaccuracy"/></svg></b></span></div>
+        <figcaption>Inaccuracy</figcaption>
+      </figure>
+      <figure>
+        <div class="sq light"><img class="piece knight" alt="Black knight" src="assets/pieces/black-knight.svg"/><span class="quality" role="img" style="--q:var(--mistake)" aria-label="Mistake"><b><svg class="icon" aria-hidden="true"><use href="#i-mistake"/></svg></b></span></div>
+        <figcaption>Mistake</figcaption>
+      </figure>
+      <figure>
+        <div class="sq dark"><img class="piece pawn" alt="White pawn" src="assets/pieces/white-pawn.svg"/><span class="quality" role="img" style="--q:var(--blunder)" aria-label="Blunder"><b><svg class="icon" aria-hidden="true"><use href="#i-blunder"/></svg></b></span></div>
+        <figcaption>Blunder</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+<footer>Chesscape · Visual mockups <a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a></footer>
+</body>
+</html>

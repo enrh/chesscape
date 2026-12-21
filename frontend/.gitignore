@@ -1,0 +1,7 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+public/assets/
+public/mockups.css
+public/tokens.css

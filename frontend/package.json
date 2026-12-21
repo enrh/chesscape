@@ -1,0 +1,30 @@
+{
+  "name": "chesscape-frontend",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "vitest run",
+    "prepare": "node scripts/hooks.mjs prepare",
+    "check": "tsc && node scripts/hooks.mjs check",
+    "build": "node scripts/hooks.mjs prepare && vite build && node scripts/hooks.mjs postbuild",
+    "e2e": "playwright test",
+    "dev": "vite --host 127.0.0.1",
+    "preview": "vite preview"
+  },
+  "type": "module",
+  "dependencies": {
+    "chess.js": "1.4.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "stockfish": "19.0.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vitest": "4.1.12"
+  },
+  "private": true
+}

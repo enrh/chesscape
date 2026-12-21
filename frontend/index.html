@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="./assets/favicon.svg" />
+    <link rel="stylesheet" href="/tokens.css" />
+    <link rel="stylesheet" href="/mockups.css" />
+    <title>Chesscape</title>
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-board" viewBox="0 0 24 24">
+        <path d="M3 3H21V21H3ZM3 9H21M3 15H21M9 3V21M15 3V21" />
+      </symbol>
+      <symbol id="i-vision" viewBox="0 0 24 24">
+        <path
+          d="M2 12Q12 -4 22 12Q12 28 2 12ZM9 12A3 3 0 1 0 15 12A3 3 0 1 0 9 12"
+        />
+      </symbol>
+      <symbol id="i-puzzle" viewBox="0 0 24 24">
+        <path
+          d="M4 4H10A3 3 0 1 1 16 4H20V10A3 3 0 1 0 20 16V20H14A3 3 0 1 0 8 20H4V15A3 3 0 1 1 4 9Z"
+        />
+      </symbol>
+      <symbol id="i-agents" viewBox="0 0 24 24">
+        <path
+          d="M3 8H21V19H3ZM12 8V4M10 4H14M8 12V15M16 12V15M1 12V15M23 12V15"
+        />
+      </symbol>
+      <symbol id="i-flip" viewBox="0 0 24 24">
+        <path
+          d="M3 12V8Q3 5 6 5H18L15 2M18 5L15 8M21 12V16Q21 19 18 19H6L9 16M6 19L9 22"
+        />
+      </symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24">
+        <path d="M4 4V10H10M4 10A8.4 8.4 0 1 1 5 17" />
+      </symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24">
+        <path d="M3 6H21M9 6V3H15V6M5 6L6 21H18L19 6M10 10V17M14 10V17" />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M4 12H20M14 6L20 12L14 18" />
+      </symbol>
+      <symbol id="i-diagonal" viewBox="0 0 24 24">
+        <path d="M5 5L19 19M8 19H19V8" />
+      </symbol>
+      <symbol id="i-down" viewBox="0 0 24 24">
+        <path d="M6 9L12 15L18 9" />
+      </symbol>
+      <symbol id="i-up" viewBox="0 0 24 24">
+        <path d="M12 20V4M6 10L12 4L18 10" />
+      </symbol>
+      <symbol id="i-ok" viewBox="0 0 24 24">
+        <path d="M4 12L10 18L21 6" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M3 12A9 9 0 1 0 21 12A9 9 0 1 0 3 12M8 12L11 15L16 9" />
+      </symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24">
+        <path d="M12 3L22 20H2ZM12 10V13M12 16V16.2" />
+      </symbol>
+      <symbol id="i-cross" viewBox="0 0 24 24">
+        <path d="M3 12A9 9 0 1 0 21 12A9 9 0 1 0 3 12M9 9L15 15M15 9L9 15" />
+      </symbol>
+      <symbol id="i-loading" viewBox="0 0 24 24">
+        <path d="M4 12A8 8 0 1 0 12 4" />
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <path d="M6 4V20L20 12Z" />
+      </symbol>
+      <symbol id="i-tools" viewBox="0 0 24 24">
+        <path d="M8 5L15 12L8 19M14 19H21" />
+      </symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24">
+        <path d="M3 4H21V17H10L5 21V17H3ZM8 9H16M8 12H13" />
+      </symbol>
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <path d="M4 4H20V20H4ZM4 9H20M4 14H20" />
+      </symbol>
+      <symbol id="i-excellent" viewBox="0 0 24 24">
+        <path d="M12 4V13M12 18V19" />
+      </symbol>
+      <symbol id="i-good" viewBox="0 0 24 24">
+        <path d="M4 12L10 18L20 6" />
+      </symbol>
+      <symbol id="i-inaccuracy" viewBox="0 0 24 24">
+        <path d="M3 8A4 4 0 1 1 10 11L7 14M7 18V19M18 5V14M18 18V19" />
+      </symbol>
+      <symbol id="i-mistake" viewBox="0 0 24 24">
+        <path d="M7 9A5 5 0 1 1 15 12L12 14M12 18V19" />
+      </symbol>
+      <symbol id="i-blunder" viewBox="0 0 24 24">
+        <path
+          d="M2 8A4 4 0 1 1 9 11L6 14M6 18V19M14 8A4 4 0 1 1 21 11L18 14M18 18V19"
+        />
+      </symbol>
+    </svg>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

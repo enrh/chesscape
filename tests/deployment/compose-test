@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")/../.."
+files=(-f compose.yaml)
+if [[ -f compose.override.yaml ]]; then files+=(-f compose.override.yaml); fi
+exec docker compose "${files[@]}" -f tests/deployment/compose.scripted.yaml "$@"

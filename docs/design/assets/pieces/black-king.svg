@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="Black king">
+  <defs>
+    <path id="black-king" d="M18 85V77L27 69 31 56 19 43Q9 26 25 24Q34 23 45 36V19H38V12H45V5H55V12H62V19H55V36Q66 23 75 24Q91 26 81 43L69 56 73 69 82 77V85Z"/>
+  </defs>
+  <use href="#black-king" fill="none" stroke="#b7b7b7" stroke-width="7"/>
+  <use href="#black-king" fill="#151515"/>
+  <path fill="#313131" d="M55 53L70 35Q75 29 81 33L79 43 67 56 72 69 80 77V84H69V78L60 70 58 56Z"/>
+  <use href="#black-king" fill="none" stroke="#0d0d0d" stroke-width="4.5"/>
+  <path fill="none" stroke="#e9e9e9" stroke-width="3.5" d="M29 55H71M31 69H69M19 77H59M43 34L50 44 57 34"/>
+</svg>

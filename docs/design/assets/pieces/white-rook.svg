@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="White rook">
+  <defs>
+    <path id="white-rook" d="M19 85V76L27 69 31 42 21 34V15H34V25H43V15H57V25H66V15H79V34L69 42 73 69 81 76V85Z"/>
+  </defs>
+  <use href="#white-rook" fill="#e9e9e9"/>
+  <path fill="#b7b7b7" d="M53 43L67 34V27H76V17H78V34L68 42 72 69 80 76V84H68V78L60 70 57 43Z"/>
+  <use href="#white-rook" fill="none" stroke="#0d0d0d" stroke-width="4.5"/>
+  <path fill="none" stroke="#151515" stroke-width="4" d="M21 34H58M31 42H69M30 69H70M21 77H58"/>
+</svg>

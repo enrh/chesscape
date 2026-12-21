@@ -1,0 +1,18 @@
+Stockfish.js 19.0.2 lite single-threaded browser engine
+
+The matching source download contains the unmodified v19.0.2 tree, upstream
+scripts, this file, and the original network at src/nn-61e7af4bb97d.nnue.
+Engine and network changes by Chesscape: none.
+Source: https://github.com/nmrugg/stockfish.js/tree/v19.0.2
+Network: Chris Bao (sscg13); sha256
+61e7af4bb97d51eeeb25d322916f86513b5cd3a827ce189c98c6e31946f99e5b
+
+Extract the matching archive with tar -xzf. Enter stockfish.js-19.0.2.
+Install GNU make, Node.js (Chesscape uses 24.16.0), and the Emscripten SDK.
+In emsdk run ./emsdk install 6.0.9 and ./emsdk activate 6.0.9, then source
+emsdk_env.sh in the build shell. Verify emcc --version reports 6.0.9.
+In the extracted source directory run:
+  npm install --ignore-scripts
+  npm run build-single-lite
+The upstream package pins Terser 5.51.2. See README.md and build.js for
+upstream build options and output. See AUTHORS and Copying.txt for GPLv3.

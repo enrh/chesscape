@@ -1,0 +1,320 @@
+{
+  "positions": {
+    "italian": {
+      "name": "Italian Game",
+      "san": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5",
+      "moves": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5"
+      ]
+    },
+    "exchange": {
+      "name": "Ruy Lopez, Exchange Variation",
+      "san": "1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 dxc6",
+      "moves": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "a7a6",
+        "b5c6",
+        "d7c6"
+      ]
+    }
+  },
+  "agents": [
+    {
+      "id": "pip",
+      "name": "Pip",
+      "elo": 800,
+      "intro": "Race you to the middle!",
+      "about": "Pip gets pieces into the attack as soon as a target appears. Threats on the other side of the board often go unnoticed.",
+      "voice": "Enthusiastic and impulsive. Blurts out discoveries in short bursts, even when the discovery comes a move late.",
+      "tactics": "Quick checks and attacks on f7.",
+      "strategy": "Develops toward the enemy king and keeps a favorite attacker busy.",
+      "commonMistake": "Spends a tempo chasing a target while a piece hangs.",
+      "appearance": "Round brass glasses, untidy copper hair and a sand-colored utility jacket with deep pockets.",
+      "portrait": "assets/agents/pip-portrait.png",
+      "fullBody": "assets/agents/pip-full.png",
+      "commentary": [
+        {
+          "position": "italian",
+          "text": "Both bishops are out already! Mine’s got a great view of f7."
+        },
+        {
+          "position": "exchange",
+          "text": "Whoa, the bishop’s gone already? I was still looking at e5!"
+        }
+      ]
+    },
+    {
+      "id": "patch",
+      "name": "Patch",
+      "elo": 950,
+      "intro": "I’ve got an idea. Let’s see if it holds.",
+      "about": "Patch treats an awkward position like an unfinished machine. A pawn is a small price for an experiment.",
+      "voice": "Curious and inventive. Asks small, concrete questions and delights in unexpected trade-offs.",
+      "tactics": "Speculative pawn sacrifices and unusual discoveries.",
+      "strategy": "Opens lines to see which pieces can work together.",
+      "commonMistake": "Gives up material for compensation that never arrives.",
+      "appearance": "Patched teal workwear, a backwards cap and a modular steel arm bent at its brass joint.",
+      "portrait": "assets/agents/patch-portrait.png",
+      "fullBody": "assets/agents/patch-full.png",
+      "commentary": [
+        {
+          "position": "italian",
+          "text": "Two bishops pointing past each other. Funny how the same setup works from either end."
+        },
+        {
+          "position": "exchange",
+          "text": "Black’s d-pawn wound up on c6. Look what that did for the bishop on c8."
+        }
+      ]
+    },
+    {
+      "id": "kite",
+      "name": "Kite",
+      "elo": 1100,
+      "intro": "Ready? There’s a whole board out there.",
+      "about": "Kite races to develop and likes open diagonals. The lead pieces sometimes travel beyond their support.",
+      "voice": "Adventurous and optimistic. Talks about space, direction and momentum in easy, buoyant phrases.",
+      "tactics": "Fast bishop sorties and knight jumps with tempo.",
+      "strategy": "Claims open routes early and values quick mobilization.",
+      "commonMistake": "Pushes the most active piece too far ahead.",
+      "appearance": "Brass-rimmed aviator goggles, a lightweight flight jacket and a windblown orange scarf.",
+      "portrait": "assets/agents/kite-portrait.png",
+      "fullBody": "assets/agents/kite-full.png",
+      "commentary": [
+        {
+          "position": "italian",
+          "text": "Clear air on both long runs to f2 and f7. That came together fast."
+        },
+        {
+          "position": "exchange",
+          "text": "That bishop ranged all the way to c6. Quite a trip for a piece just out of the gate."
+        }
+      ]
+    },
+    {
+      "id": "mica",
+      "name": "Mica",
+      "elo": 1250,
+      "intro": "Give me a moment to look around.",
+      "about": "Mica keeps the king sheltered and the pieces defended. A fleeting attacking chance can pass during the preparations.",
+      "voice": "Quiet and cautious. Names a single concern in a low-key, measured sentence.",
+      "tactics": "Interpositions and defensive exchanges.",
+      "strategy": "Secures the king and keeps a steady pawn cover.",
+      "commonMistake": "Uses a move on extra protection when the initiative is available.",
+      "appearance": "Short silver hair, angular wire glasses and a mauve sweater gathered at the cuffs.",
+      "portrait": "assets/agents/mica-portrait.png",
+      "fullBody": "assets/agents/mica-full.png",
+      "commentary": [
+        {
+          "position": "italian",
+          "text": "I keep noticing f2. Only the king is looking after it."
+        },
+        {
+          "position": "exchange",
+          "text": "The queens are still here. Neither king has left the middle."
+        }
+      ]
+    },
+    {
+      "id": "rivet",
+      "name": "Rivet",
+      "elo": 1400,
+      "intro": "Let’s see what we’ve got to work with.",
+      "about": "Rivet trades readily when the count looks favorable. An open line or an active piece can be worth more than the ledger suggests.",
+      "voice": "Practical and good-humored. Counts what changed and adds a dry aside.",
+      "tactics": "Simple captures, exchanges and removal of defenders.",
+      "strategy": "Converts material by reducing the number of pieces.",
+      "commonMistake": "Trades off a strong piece and overlooks the activity gained by the opponent.",
+      "appearance": "Stocky bearded mechanic in rolled sleeves, a work apron and heavy boots, holding a steel wrench.",
+      "portrait": "assets/agents/rivet-portrait.png",
+      "fullBody": "assets/agents/rivet-full.png",
+      "commentary": [
+        {
+          "position": "italian",
+          "text": "No pieces missing. Plenty of hands on the job, though."
+        },
+        {
+          "position": "exchange",
+          "text": "Bishop for knight. Books balance, even if those c-pawns look a little crooked."
+        }
+      ]
+    },
+    {
+      "id": "juno",
+      "name": "Juno",
+      "elo": 1550,
+      "intro": "Give me two targets and I’m happy.",
+      "about": "Juno spots forks and pins quickly and looks for ways to connect them. A quiet improvement can lose out to the thrill of a combination.",
+      "voice": "Competitive and confident. Uses clipped observations and names the piece under pressure.",
+      "tactics": "Knight forks, pins and linked threats.",
+      "strategy": "Develops pieces onto squares where they can attack multiple targets.",
+      "commonMistake": "Forces a combination after the opponent has covered its point.",
+      "appearance": "Swept asymmetric fringe, a brass drop earring and a fitted burgundy jacket with a diagonal zipper.",
+      "portrait": "assets/agents/juno-portrait.png",
+      "fullBody": "assets/agents/juno-full.png",
+      "commentary": [
+        {
+          "position": "italian",
+          "text": "Two bishops out. Two weak points on f2 and f7. Now it’s a contest."
+        },
+        {
+          "position": "exchange",
+          "text": "The knight on c6 is off. Black’s e5-pawn just lost its defender."
+        }
+      ]
+    },
+    {
+      "id": "flint",
+      "name": "Flint",
+      "elo": 1700,
+      "intro": "Let’s find out who can keep the initiative.",
+      "about": "Flint stakes material on attacking time. Forcing play feels natural, even when the attack is beginning to run out.",
+      "voice": "Bold and uncompromising. Speaks in short declarations about time and exposed targets.",
+      "tactics": "Clearance sacrifices and forcing checks.",
+      "strategy": "Keeps threats coming before the defender can regroup.",
+      "commonMistake": "Invests another pawn after the initiative has faded.",
+      "appearance": "Broad shoulders, a shaved head with a pale brow scar and a double-breasted charcoal coat.",
+      "portrait": "assets/agents/flint-portrait.png",
+      "fullBody": "assets/agents/flint-full.png",
+      "commentary": [
+        {
+          "position": "italian",
+          "text": "Both kings are still in the center. Time counts already."
+        },
+        {
+          "position": "exchange",
+          "text": "A knight is gone and the d-file has opened above Black’s queen. That exchange moved more than material."
+        }
+      ]
+    },
+    {
+      "id": "nyx",
+      "name": "Nyx",
+      "elo": 1850,
+      "intro": "Go on. I’m interested.",
+      "about": "Nyx leaves just enough room for an opponent to commit, then uses the space left behind. Sometimes the invitation is too generous.",
+      "voice": "Witty and elusive. Uses understatement and lets the second half of a line change its meaning.",
+      "tactics": "Counterattacks and intermediate moves.",
+      "strategy": "Allows apparent threats while keeping resources in reserve.",
+      "commonMistake": "Waits one tempo too long for an opponent to overreach.",
+      "appearance": "Folded violet hood, a high wraparound collar and a single illuminated visor above the mask.",
+      "portrait": "assets/agents/nyx-portrait.png",
+      "fullBody": "assets/agents/nyx-full.png",
+      "commentary": [
+        {
+          "position": "italian",
+          "text": "Lovely view of f7 from c4. The view from c5 is rather similar."
+        },
+        {
+          "position": "exchange",
+          "text": "The bishop collected a knight. Black’s other bishop seems pleased with the arrangement."
+        }
+      ]
+    },
+    {
+      "id": "sable",
+      "name": "Sable",
+      "elo": 2000,
+      "intro": "Small concessions add up.",
+      "about": "Sable builds pressure on pawn weaknesses and takes favorable exchanges. Patience can cost time when the board demands immediate action.",
+      "voice": "Reserved and disciplined. Gives one economical assessment and avoids theatrics.",
+      "tactics": "Restraining moves and favorable exchanges.",
+      "strategy": "Fixes weaknesses and improves the least effective piece.",
+      "commonMistake": "Continues a slow plan while the opponent’s initiative grows.",
+      "appearance": "Slicked-back dark hair, a tailored blue-black suit, a linen pocket square and metallic gloves.",
+      "portrait": "assets/agents/sable-portrait.png",
+      "fullBody": "assets/agents/sable-full.png",
+      "commentary": [
+        {
+          "position": "italian",
+          "text": "Both central pawns still hold their ground. The bishops have developed around them."
+        },
+        {
+          "position": "exchange",
+          "text": "Black now has doubled c-pawns. The bishop pair is the compensation."
+        }
+      ]
+    },
+    {
+      "id": "cipher",
+      "name": "Cipher",
+      "elo": 2150,
+      "intro": "Let’s establish the facts.",
+      "about": "Cipher follows forcing sequences precisely and tracks which defenders disappear. Quiet moves can receive too little attention.",
+      "voice": "Methodical and analytical. States a board fact, then its immediate consequence.",
+      "tactics": "Deflections, discovered attacks and forcing sequences.",
+      "strategy": "Tracks lines and defenders through complications.",
+      "commonMistake": "Spends too much attention on forcing moves in a quiet position.",
+      "appearance": "A geometric temple implant with a mint optic and a minimalist pale laboratory coat.",
+      "portrait": "assets/agents/cipher-portrait.png",
+      "fullBody": "assets/agents/cipher-full.png",
+      "commentary": [
+        {
+          "position": "italian",
+          "text": "The bishop on c5 attacks f2. Its counterpart on c4 attacks f7. Each pawn has one defender."
+        },
+        {
+          "position": "exchange",
+          "text": "The recapture moved the d7-pawn off its file. The c8-bishop’s diagonal is clear through f5."
+        }
+      ]
+    },
+    {
+      "id": "vesper",
+      "name": "Vesper",
+      "elo": 2300,
+      "intro": "We have time to get acquainted.",
+      "about": "Vesper maneuvers toward endings with lasting advantages. A taste for clean transitions can let a sharper middlegame chance slip away.",
+      "voice": "Refined and patient. Describes a lasting feature in a complete, unhurried sentence.",
+      "tactics": "Exchanges into favorable endings and restriction of counterplay.",
+      "strategy": "Improves piece placement and anticipates the pawn ending.",
+      "commonMistake": "Prefers an orderly transition to a promising but messy initiative.",
+      "appearance": "Long white hair, a gold clasp and a flowing overcoat woven with stepped diamonds.",
+      "portrait": "assets/agents/vesper-portrait.png",
+      "fullBody": "assets/agents/vesper-full.png",
+      "commentary": [
+        {
+          "position": "italian",
+          "text": "The bishops found fine diagonals without disturbing either side’s kingside pawns."
+        },
+        {
+          "position": "exchange",
+          "text": "The pawns on c6 and c7 may remember this exchange long after the pieces have forgotten it."
+        }
+      ]
+    },
+    {
+      "id": "axiom",
+      "name": "Axiom",
+      "elo": 2400,
+      "intro": "Your move will help define the position.",
+      "about": "Axiom adapts to the position, balancing activity, structure and concrete threats. Closely balanced choices occasionally receive the wrong weighting.",
+      "voice": "Calm and enigmatic. Pairs concise factual observations and leaves space for the player’s interpretation.",
+      "tactics": "Switches between tactical resolution and quiet restraint as the position changes.",
+      "strategy": "Weighs immediate activity against enduring advantages.",
+      "commonMistake": "Can misjudge which of two nearly equal imbalances matters more.",
+      "appearance": "Tall android with segmented joints, an angular porcelain face and a black articulated suit.",
+      "portrait": "assets/agents/axiom-portrait.png",
+      "fullBody": "assets/agents/axiom-full.png",
+      "commentary": [
+        {
+          "position": "italian",
+          "text": "The bishops mirror each other. The knights do not."
+        },
+        {
+          "position": "exchange",
+          "text": "White changed the pawn structure. Black kept both bishops. Each side owns a different consequence."
+        }
+      ]
+    }
+  ]
+}

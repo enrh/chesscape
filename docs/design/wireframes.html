@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    <title>Wireframes · Chesscape</title>
+    <link href="tokens.css" rel="stylesheet"/>
+    <link href="wireframes.css" rel="stylesheet"/>
+    <link href="assets/favicon.svg" rel="icon"/>
+  </head>
+  <body>
+    <header>
+      <div>
+        <img alt="Chesscape" src="assets/logo.svg" width="148"/>
+        <span>Design reference / Wireframes</span>
+      </div>
+    </header>
+    <main>
+      <section id="open-board">
+        <nav aria-label="Open Board mode navigation">
+          <a aria-current="page" href="#open-board">Open Board</a>
+          <a href="#vision">Vision</a>
+          <a href="#puzzles">Puzzles</a>
+          <a href="#agents">Agents</a>
+        </nav>
+        <h1>Open Board</h1>
+        <div class="layout">
+          <div aria-label="Opening position after e2 to e4, marked as a book move" class="board" role="img">
+            <div class="sq light"><small>8</small><span class="piece black">♜</span></div>
+            <div class="sq dark"><span class="piece black">♞</span></div>
+            <div class="sq light"><span class="piece black">♝</span></div>
+            <div class="sq dark"><span class="piece black">♛</span></div>
+            <div class="sq light"><span class="piece black">♚</span></div>
+            <div class="sq dark"><span class="piece black">♝</span></div>
+            <div class="sq light"><span class="piece black">♞</span></div>
+            <div class="sq dark"><span class="piece black">♜</span></div>
+            <div class="sq dark"><small>7</small><span class="piece black">♟</span></div>
+            <div class="sq light"><span class="piece black">♟</span></div>
+            <div class="sq dark"><span class="piece black">♟</span></div>
+            <div class="sq light"><span class="piece black">♟</span></div>
+            <div class="sq dark"><span class="piece black">♟</span></div>
+            <div class="sq light"><span class="piece black">♟</span></div>
+            <div class="sq dark"><span class="piece black">♟</span></div>
+            <div class="sq light"><span class="piece black">♟</span></div>
+            <div class="sq light"><small>6</small></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq dark"><small>5</small></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq light"><small>4</small></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light dest"><span class="piece white">♟</span><b class="badge">▤</b></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq dark"><small>3</small></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq light"><small>2</small><span class="piece white">♟</span></div>
+            <div class="sq dark"><span class="piece white">♟</span></div>
+            <div class="sq light"><span class="piece white">♟</span></div>
+            <div class="sq dark"><span class="piece white">♟</span></div>
+            <div class="sq light origin"></div>
+            <div class="sq dark"><span class="piece white">♟</span></div>
+            <div class="sq light"><span class="piece white">♟</span></div>
+            <div class="sq dark"><span class="piece white">♟</span></div>
+            <div class="sq dark"><small>1</small><em>a</em><span class="piece white">♜</span></div>
+            <div class="sq light"><em>b</em><span class="piece white">♞</span></div>
+            <div class="sq dark"><em>c</em><span class="piece white">♝</span></div>
+            <div class="sq light"><em>d</em><span class="piece white">♛</span></div>
+            <div class="sq dark"><em>e</em><span class="piece white">♚</span></div>
+            <div class="sq light"><em>f</em><span class="piece white">♝</span></div>
+            <div class="sq dark"><em>g</em><span class="piece white">♞</span></div>
+            <div class="sq light"><em>h</em><span class="piece white">♜</span></div>
+          </div>
+          <aside>
+            <small class="label">Local game</small>
+            <h2>Black to move</h2>
+            <div class="group">
+              <h3>Move history</h3>
+              <div class="pair">
+                <span>1. e4</span>
+                <strong>▤ Book</strong>
+              </div>
+            </div>
+            <div class="group">
+              <h3>Rules</h3>
+              <div class="pair">
+                <span>Validate moves</span>
+                <strong>On</strong>
+              </div>
+              <p>Turn off to move any piece to an empty square.</p>
+            </div>
+            <div class="group">
+              <h3>Board options</h3>
+              <div class="actions">
+                <span class="ctrl">Flip board</span>
+                <span class="ctrl">Reset board</span>
+              </div>
+              <div class="pair">
+                <span>Coordinates</span>
+                <strong>On</strong>
+              </div>
+              <div class="pair">
+                <span>Move evaluation</span>
+                <strong>On</strong>
+              </div>
+              <div class="actions">
+                <span class="ctrl">Clear saved activity</span>
+              </div>
+            </div>
+            <div class="group">
+              <h3>Returning from free play</h3>
+              <p>Discard free moves and restore the last standard position and history?</p>
+              <div class="actions">
+                <span class="ctrl">Restore position</span>
+                <span class="ctrl">Keep exploring</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <section id="vision">
+        <nav aria-label="Vision mode navigation">
+          <a href="#open-board">Open Board</a>
+          <a aria-current="page" href="#vision">Vision</a>
+          <a href="#puzzles">Puzzles</a>
+          <a href="#agents">Agents</a>
+        </nav>
+        <h1>Vision</h1>
+        <div class="layout">
+          <div aria-label="Empty practice board oriented with White at the bottom" class="board" role="img">
+            <div class="sq light"><small>8</small></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq dark"><small>7</small></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq light"><small>6</small></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq dark"><small>5</small></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq light"><small>4</small></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq dark"><small>3</small></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq light"><small>2</small></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq dark"><small>1</small><em>a</em></div>
+            <div class="sq light"><em>b</em></div>
+            <div class="sq dark"><em>c</em></div>
+            <div class="sq light"><em>d</em></div>
+            <div class="sq dark"><em>e</em></div>
+            <div class="sq light"><em>f</em></div>
+            <div class="sq dark"><em>g</em></div>
+            <div class="sq light"><em>h</em></div>
+          </div>
+          <aside>
+            <small class="label">Find the square</small>
+            <h2>Your target</h2>
+            <div class="target">d5</div>
+            <div class="group">
+              <h3>Practice</h3>
+              <div class="pair">
+                <span>Score</span>
+                <strong>4 / 6</strong>
+              </div>
+              <p>✓ Correct square on your last attempt.</p>
+            </div>
+            <div class="group">
+              <h3>Starting orientation</h3>
+              <div class="actions">
+                <span class="ctrl">White ✓</span>
+                <span class="ctrl">Black</span>
+                <span class="ctrl">Random</span>
+              </div>
+              <p>Orientation stays fixed until you flip the board.</p>
+              <div class="actions">
+                <span class="ctrl">New session</span>
+              </div>
+            </div>
+            <div class="group">
+              <h3>Board options</h3>
+              <div class="actions">
+                <span class="ctrl">Flip board</span>
+                <span class="ctrl">Clear saved activity</span>
+              </div>
+              <div class="pair">
+                <span>Coordinates</span>
+                <strong>On</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <section id="puzzles">
+        <nav aria-label="Puzzles mode navigation">
+          <a href="#open-board">Open Board</a>
+          <a href="#vision">Vision</a>
+          <a aria-current="page" href="#puzzles">Puzzles</a>
+          <a href="#agents">Agents</a>
+        </nav>
+        <h1>Puzzles</h1>
+        <div class="layout">
+          <div aria-label="Puzzle haGiN after the setup move bishop e6 takes d5" class="board" role="img">
+            <div class="sq light"><small>8</small></div>
+            <div class="sq dark"></div>
+            <div class="sq light"><span class="piece black">♜</span></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"><span class="piece black">♜</span></div>
+            <div class="sq light"><span class="piece black">♚</span></div>
+            <div class="sq dark"></div>
+            <div class="sq dark"><small>7</small><span class="piece black">♟</span></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"><span class="piece black">♞</span></div>
+            <div class="sq dark"><span class="piece black">♛</span></div>
+            <div class="sq light"><span class="piece black">♟</span></div>
+            <div class="sq dark"><span class="piece black">♟</span></div>
+            <div class="sq light"><span class="piece black">♟</span></div>
+            <div class="sq light"><small>6</small></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light origin"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq dark"><small>5</small></div>
+            <div class="sq light"><span class="piece black">♟</span></div>
+            <div class="sq dark"></div>
+            <div class="sq light dest"><span class="piece black">♝</span></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq light"><small>4</small></div>
+            <div class="sq dark"><span class="piece white">♟</span></div>
+            <div class="sq light"></div>
+            <div class="sq dark"><span class="piece white">♛</span></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq dark"><small>3</small><span class="piece white">♟</span></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"><span class="piece white">♟</span></div>
+            <div class="sq light"></div>
+            <div class="sq light"><small>2</small></div>
+            <div class="sq dark"><span class="piece white">♝</span></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"><span class="piece white">♟</span></div>
+            <div class="sq dark"><span class="piece white">♟</span></div>
+            <div class="sq light"></div>
+            <div class="sq dark"><span class="piece white">♟</span></div>
+            <div class="sq dark"><small>1</small><em>a</em><span class="piece white">♜</span></div>
+            <div class="sq light"><em>b</em></div>
+            <div class="sq dark"><em>c</em></div>
+            <div class="sq light"><em>d</em></div>
+            <div class="sq dark"><em>e</em></div>
+            <div class="sq light"><em>f</em><span class="piece white">♜</span></div>
+            <div class="sq dark"><em>g</em><span class="piece white">♚</span></div>
+            <div class="sq light"><em>h</em></div>
+          </div>
+          <aside>
+            <small class="label">Solution line</small>
+            <h2>White to play</h2>
+            <p>The setup move has been played. Find the move in the puzzle line.</p>
+            <div class="group">
+              <h3>Puzzle difficulty</h3>
+              <div class="pair">
+                <span>Target rating</span>
+                <strong>500 ▾</strong>
+              </div>
+              <div class="actions">
+                <span class="ctrl">New puzzle</span>
+              </div>
+            </div>
+            <div class="group">
+              <h3>After an off-line attempt</h3>
+              <p>△ That move is outside the puzzle line.</p>
+              <p>Try again from the same position.</p>
+            </div>
+            <div class="group">
+              <h3>At the end of the line</h3>
+              <p>✓ Puzzle solved.</p>
+              <div class="actions">
+                <span class="ctrl">Next puzzle</span>
+              </div>
+            </div>
+            <div class="group">
+              <h3>Board options</h3>
+              <div class="actions">
+                <span class="ctrl">Flip board</span>
+                <span class="ctrl">Clear saved activity</span>
+              </div>
+              <div class="pair">
+                <span>Coordinates</span>
+                <strong>On</strong>
+              </div>
+              <div class="pair">
+                <span>Move evaluation</span>
+                <strong>On</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <section id="agents">
+        <nav aria-label="Agents mode navigation">
+          <a href="#open-board">Open Board</a>
+          <a href="#vision">Vision</a>
+          <a href="#puzzles">Puzzles</a>
+          <a aria-current="page" href="#agents">Agents</a>
+        </nav>
+        <h1>Agents</h1>
+        <div class="roster">
+          <div class="rosterhead">
+            <small class="label">API unavailable</small>
+            <h2>Opponent roster</h2>
+            <p>Browse all twelve opponents. Your saved game stays in this browser.</p>
+          </div>
+          <div class="cards">
+            <article>
+              <div aria-hidden="true" class="portrait"></div>
+              <div>
+                <h3>Pip</h3>
+                <small>Target Elo 800</small>
+                <p>Impulsive attacks</p>
+              </div>
+            </article>
+            <article>
+              <div aria-hidden="true" class="portrait"></div>
+              <div>
+                <h3>Patch</h3>
+                <small>Target Elo 950</small>
+                <p>Inventive sacrifices</p>
+              </div>
+            </article>
+            <article>
+              <div aria-hidden="true" class="portrait"></div>
+              <div>
+                <h3>Kite</h3>
+                <small>Target Elo 1100</small>
+                <p>Rapid development</p>
+              </div>
+            </article>
+            <article>
+              <div aria-hidden="true" class="portrait"></div>
+              <div>
+                <h3>Mica</h3>
+                <small>Target Elo 1250</small>
+                <p>Cautious king safety</p>
+              </div>
+            </article>
+            <article>
+              <div aria-hidden="true" class="portrait"></div>
+              <div>
+                <h3>Rivet</h3>
+                <small>Target Elo 1400</small>
+                <p>Practical exchanges</p>
+              </div>
+            </article>
+            <article>
+              <div aria-hidden="true" class="portrait"></div>
+              <div>
+                <h3>Juno</h3>
+                <small>Target Elo 1550</small>
+                <p>Confident combinations</p>
+              </div>
+            </article>
+            <article>
+              <div aria-hidden="true" class="portrait"></div>
+              <div>
+                <h3>Flint</h3>
+                <small>Target Elo 1700</small>
+                <p>Bold attacks</p>
+              </div>
+            </article>
+            <article>
+              <div aria-hidden="true" class="portrait"></div>
+              <div>
+                <h3>Nyx</h3>
+                <small>Target Elo 1850</small>
+                <p>Elusive counterplay</p>
+              </div>
+            </article>
+            <article>
+              <div aria-hidden="true" class="portrait"></div>
+              <div>
+                <h3>Sable</h3>
+                <small>Target Elo 2000</small>
+                <p>Disciplined positional play</p>
+              </div>
+            </article>
+            <article>
+              <div aria-hidden="true" class="portrait"></div>
+              <div>
+                <h3>Cipher</h3>
+                <small>Target Elo 2150</small>
+                <p>Methodical calculation</p>
+              </div>
+            </article>
+            <article>
+              <div aria-hidden="true" class="portrait"></div>
+              <div>
+                <h3>Vesper</h3>
+                <small>Target Elo 2300</small>
+                <p>Patient endgames</p>
+              </div>
+            </article>
+            <article>
+              <div aria-hidden="true" class="portrait"></div>
+              <div>
+                <h3>Axiom</h3>
+                <small>Target Elo 2400</small>
+                <p>Adaptive play</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="available">
+        <nav aria-label="available mode navigation">
+          <a href="#open-board">Open Board</a>
+          <a href="#vision">Vision</a>
+          <a href="#puzzles">Puzzles</a>
+          <a aria-current="page" href="#agents">Agents</a>
+        </nav>
+        <h1>Agents</h1>
+        <div class="roster">
+          <small class="label">API available</small>
+          <h2>Choose an opponent</h2>
+          <p>Select any roster profile to start a game.</p>
+          <div class="cards">
+            <article>
+              <div aria-hidden="true" class="portrait"></div>
+              <div>
+                <h3>Pip</h3>
+                <small>Target Elo 800</small>
+                <p>Impulsive attacks</p>
+              </div>
+            </article>
+            <article>
+              <div aria-hidden="true" class="portrait"></div>
+              <div>
+                <h3>Patch</h3>
+                <small>Target Elo 950</small>
+                <p>Inventive sacrifices</p>
+              </div>
+            </article>
+            <article>
+              <div aria-hidden="true" class="portrait"></div>
+              <div>
+                <h3>Kite</h3>
+                <small>Target Elo 1100</small>
+                <p>Rapid development</p>
+              </div>
+            </article>
+            <article>
+              <div aria-hidden="true" class="portrait"></div>
+              <div>
+                <h3>Mica</h3>
+                <small>Target Elo 1250</small>
+                <p>Cautious king safety</p>
+              </div>
+            </article>
+            <article>
+              <div aria-hidden="true" class="portrait"></div>
+              <div>
+                <h3>Rivet</h3>
+                <small>Target Elo 1400</small>
+                <p>Practical exchanges</p>
+              </div>
+            </article>
+            <article class="selected">
+              <div aria-hidden="true" class="portrait"></div>
+              <div>
+                <h3>Juno <small>✓ Selected</small></h3>
+                <small>Target Elo 1550</small>
+                <p>Confident combinations</p>
+              </div>
+            </article>
+            <article>
+              <div aria-hidden="true" class="portrait"></div>
+              <div>
+                <h3>Flint</h3>
+                <small>Target Elo 1700</small>
+                <p>Bold attacks</p>
+              </div>
+            </article>
+            <article>
+              <div aria-hidden="true" class="portrait"></div>
+              <div>
+                <h3>Nyx</h3>
+                <small>Target Elo 1850</small>
+                <p>Elusive counterplay</p>
+              </div>
+            </article>
+            <article>
+              <div aria-hidden="true" class="portrait"></div>
+              <div>
+                <h3>Sable</h3>
+                <small>Target Elo 2000</small>
+                <p>Disciplined positional play</p>
+              </div>
+            </article>
+            <article>
+              <div aria-hidden="true" class="portrait"></div>
+              <div>
+                <h3>Cipher</h3>
+                <small>Target Elo 2150</small>
+                <p>Methodical calculation</p>
+              </div>
+            </article>
+            <article>
+              <div aria-hidden="true" class="portrait"></div>
+              <div>
+                <h3>Vesper</h3>
+                <small>Target Elo 2300</small>
+                <p>Patient endgames</p>
+              </div>
+            </article>
+            <article>
+              <div aria-hidden="true" class="portrait"></div>
+              <div>
+                <h3>Axiom</h3>
+                <small>Target Elo 2400</small>
+                <p>Adaptive play</p>
+              </div>
+            </article>
+          </div>
+          <div class="flow">
+            <div class="group">
+              <h3>Saved game</h3>
+              <p>Pip · 1. e4 · Pip to move</p>
+              <a class="ctrl" href="#game">Resume game ↗</a>
+            </div>
+            <div class="group">
+              <h3>Selected profile</h3>
+              <p>Juno · Target Elo 1550</p>
+              <div class="actions">
+                <span class="ctrl">Start game with Juno</span>
+              </div>
+            </div>
+            <div class="group">
+              <h3>Replace saved game?</h3>
+              <p>Starting a game with Juno replaces your game against Pip.</p>
+              <div class="actions">
+                <span class="ctrl">Replace and start</span>
+                <span class="ctrl">Keep Pip game</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="game">
+        <nav aria-label="game mode navigation">
+          <a href="#open-board">Open Board</a>
+          <a href="#vision">Vision</a>
+          <a href="#puzzles">Puzzles</a>
+          <a aria-current="page" href="#agents">Agents</a>
+        </nav>
+        <h1>Agents</h1>
+        <div class="layout">
+          <div aria-label="Saved game against Pip after White plays e4" class="board" role="img">
+            <div class="sq light"><small>8</small><span class="piece black">♜</span></div>
+            <div class="sq dark"><span class="piece black">♞</span></div>
+            <div class="sq light"><span class="piece black">♝</span></div>
+            <div class="sq dark"><span class="piece black">♛</span></div>
+            <div class="sq light"><span class="piece black">♚</span></div>
+            <div class="sq dark"><span class="piece black">♝</span></div>
+            <div class="sq light"><span class="piece black">♞</span></div>
+            <div class="sq dark"><span class="piece black">♜</span></div>
+            <div class="sq dark"><small>7</small><span class="piece black">♟</span></div>
+            <div class="sq light"><span class="piece black">♟</span></div>
+            <div class="sq dark"><span class="piece black">♟</span></div>
+            <div class="sq light"><span class="piece black">♟</span></div>
+            <div class="sq dark"><span class="piece black">♟</span></div>
+            <div class="sq light"><span class="piece black">♟</span></div>
+            <div class="sq dark"><span class="piece black">♟</span></div>
+            <div class="sq light"><span class="piece black">♟</span></div>
+            <div class="sq light"><small>6</small></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq dark"><small>5</small></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq light"><small>4</small></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light dest"><span class="piece white">♟</span><b class="badge">▤</b></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq dark"><small>3</small></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq dark"></div>
+            <div class="sq light"></div>
+            <div class="sq light"><small>2</small><span class="piece white">♟</span></div>
+            <div class="sq dark"><span class="piece white">♟</span></div>
+            <div class="sq light"><span class="piece white">♟</span></div>
+            <div class="sq dark"><span class="piece white">♟</span></div>
+            <div class="sq light origin"></div>
+            <div class="sq dark"><span class="piece white">♟</span></div>
+            <div class="sq light"><span class="piece white">♟</span></div>
+            <div class="sq dark"><span class="piece white">♟</span></div>
+            <div class="sq dark"><small>1</small><em>a</em><span class="piece white">♜</span></div>
+            <div class="sq light"><em>b</em><span class="piece white">♞</span></div>
+            <div class="sq dark"><em>c</em><span class="piece white">♝</span></div>
+            <div class="sq light"><em>d</em><span class="piece white">♛</span></div>
+            <div class="sq dark"><em>e</em><span class="piece white">♚</span></div>
+            <div class="sq light"><em>f</em><span class="piece white">♝</span></div>
+            <div class="sq dark"><em>g</em><span class="piece white">♞</span></div>
+            <div class="sq light"><em>h</em><span class="piece white">♜</span></div>
+          </div>
+          <aside>
+            <small class="label">Pip · Target Elo 800</small>
+            <h2>Pip to move</h2>
+            <p>Your move e4 is saved.</p>
+            <div class="group">
+              <h3>Commentary</h3>
+              <div class="pair">
+                <span>Show observations</span>
+                <strong>On</strong>
+              </div>
+              <p>“An open center already? I like this game.”</p>
+            </div>
+            <div class="group">
+              <h3>Tool activity</h3>
+              <div class="pair">
+                <span>Show activity</span>
+                <strong>On</strong>
+              </div>
+              <p>Legal move lookup · Completed</p>
+            </div>
+            <div class="group">
+              <h3>Interrupted turn</h3>
+              <p>Pip’s reply was interrupted. Retry from this position.</p>
+              <div class="actions">
+                <span class="ctrl">Retry turn</span>
+              </div>
+            </div>
+            <div class="group">
+              <h3>Board options</h3>
+              <div class="actions">
+                <span class="ctrl">Flip board</span>
+                <span class="ctrl">Clear saved activity</span>
+              </div>
+              <div class="pair">
+                <span>Coordinates</span>
+                <strong>On</strong>
+              </div>
+              <div class="pair">
+                <span>Move evaluation</span>
+                <strong>On</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <footer>
+        Chesscape · Wireframe reference
+        <a href="#open-board">Back to top ↑</a>
+      </footer>
+    </main>
+  </body>
+</html>
