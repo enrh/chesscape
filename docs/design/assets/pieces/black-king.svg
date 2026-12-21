@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Black king">
+  <title>Black king</title>
+  <g fill="#151515" stroke-linejoin="round">
+    <path d="M19 74V70L26 62 30 50 21 44Q11 36 16 27Q22 18 35 22L44 26V19H36V11H44V5H52V11H60V19H52V26L61 22Q74 18 80 27Q85 36 75 44L66 50 70 62 77 70V74Z"/>
+    <path fill="#444444" d="M55 46Q72 35 69 23Q80 24 80 32T66 50L70 62 77 71 62 70 56 56ZM51 66H30L23 71H54Z"/>
+    <path fill="#E9E9E9" d="M30 46H66V50H30ZM27 62H52L49 66H24ZM44 27 48 29 52 27 48 42Z"/>
+    <path stroke="#B7B7B7" fill="none" stroke-width="1.8" d="M19 74V70L26 62 30 50 21 44Q11 36 16 27Q22 18 35 22L44 26V19H36V11H44V5H52V11H60V19H52V26L61 22Q74 18 80 27Q85 36 75 44L66 50 70 62 77 70V74Z"/>
+    <path stroke="#B7B7B7" stroke-width="1.8" d="M16 74H80L85 84V86H11V84Z"/>
+    <path fill="#444444" d="M67 76H79L83 84H71Z"/>
+  </g>
+</svg>

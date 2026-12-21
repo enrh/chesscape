@@ -1,0 +1,82 @@
+[
+  {
+    "name": "no tools",
+    "valid": true,
+    "stream": "{\"event\":\"result\",\"move\":\"e7e5\",\"about\":\"My pawn takes its place.\"}\n"
+  },
+  {
+    "name": "interleaved",
+    "valid": true,
+    "stream": "{\"event\":\"tool\",\"tool\":\"legal_moves\",\"status\":\"started\"}\n{\"event\":\"tool\",\"tool\":\"stockfish\",\"status\":\"started\"}\n{\"event\":\"tool\",\"tool\":\"legal_moves\",\"status\":\"complete\"}\n{\"event\":\"tool\",\"tool\":\"stockfish\",\"status\":\"complete\"}\n{\"event\":\"result\",\"move\":\"e7e5\",\"about\":\"My pawn takes its place.\"}\n"
+  },
+  {
+    "name": "interrupted tool",
+    "valid": true,
+    "stream": "{\"event\":\"tool\",\"tool\":\"legal_moves\",\"status\":\"started\"}\n{\"event\":\"error\",\"category\":\"engine\"}\n"
+  },
+  {
+    "name": "orphan",
+    "valid": false,
+    "stream": "{\"event\":\"tool\",\"tool\":\"legal_moves\",\"status\":\"complete\"}\n{\"event\":\"result\",\"move\":\"e7e5\",\"about\":\"My pawn takes its place.\"}\n"
+  },
+  {
+    "name": "unfinished",
+    "valid": false,
+    "stream": "{\"event\":\"tool\",\"tool\":\"legal_moves\",\"status\":\"started\"}\n{\"event\":\"result\",\"move\":\"e7e5\",\"about\":\"My pawn takes its place.\"}\n"
+  },
+  {
+    "name": "two results",
+    "valid": false,
+    "stream": "{\"event\":\"result\",\"move\":\"e7e5\",\"about\":\"My pawn takes its place.\"}\n{\"event\":\"result\",\"move\":\"e7e5\",\"about\":\"My pawn takes its place.\"}\n"
+  },
+  {
+    "name": "error after result",
+    "valid": false,
+    "stream": "{\"event\":\"result\",\"move\":\"e7e5\",\"about\":\"My pawn takes its place.\"}\n{\"event\":\"error\",\"category\":\"engine\"}\n"
+  },
+  {
+    "name": "tool after error",
+    "valid": false,
+    "stream": "{\"event\":\"error\",\"category\":\"engine\"}\n{\"event\":\"tool\",\"tool\":\"legal_moves\",\"status\":\"started\"}\n"
+  },
+  {
+    "name": "blank line",
+    "valid": false,
+    "stream": "{\"event\":\"result\",\"move\":\"e7e5\",\"about\":\"My pawn takes its place.\"}\n\n"
+  },
+  {
+    "name": "fragment",
+    "valid": false,
+    "stream": "{\"event\":\"result\",\"move\":\"e7e5\",\"about\":\"My pawn takes its place.\"}"
+  },
+  {
+    "name": "trailing bytes",
+    "valid": false,
+    "stream": "{\"event\":\"result\",\"move\":\"e7e5\",\"about\":\"My pawn takes its place.\"}\n{"
+  },
+  {
+    "name": "empty",
+    "valid": false,
+    "stream": ""
+  },
+  {
+    "name": "wrong field",
+    "valid": false,
+    "stream": "{\"event\":\"result\",\"move\":\"e7e5\",\"about\":\"Hi\",\"extra\":false}\n"
+  },
+  {
+    "name": "wrong type",
+    "valid": false,
+    "stream": "{\"event\":\"error\",\"category\":5}\n"
+  },
+  {
+    "name": "empty about",
+    "valid": false,
+    "stream": "{\"event\":\"result\",\"move\":\"e7e5\",\"about\":\"\"}\n"
+  },
+  {
+    "name": "unknown tool",
+    "valid": false,
+    "stream": "{\"event\":\"tool\",\"tool\":\"engine\",\"status\":\"started\"}\n{\"event\":\"error\",\"category\":\"engine\"}\n"
+  }
+]

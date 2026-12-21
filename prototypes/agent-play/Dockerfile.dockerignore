@@ -1,0 +1,4 @@
+**
+!chesscape/*.py
+!require/install.txt
+!prototypes/agent-play/*.py

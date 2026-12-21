@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="White bishop">
+  <title>White bishop</title>
+  <g fill="#E9E9E9" stroke-linejoin="round">
+    <path d="M19 74V70L31 62 35 54 30 48Q18 37 32 23L43 14 42 11Q42 5 48 5T54 11L53 14 64 23Q78 37 66 48L61 54 65 62 77 70V74Z"/>
+    <path fill="#B7B7B7" d="M46 49Q65 35 59 20Q79 35 66 48L61 54 65 62 77 70H61L55 60V53ZM51 66H27L21 71H54Z"/>
+    <path fill="#151515" d="M32 49H64V53H32ZM44 39 59 20 63 23 48 42ZM33 61H52L49 65H28Z"/>
+    <path stroke="#151515" fill="none" stroke-width="3.75" d="M19 74V70L31 62 35 54 30 48Q18 37 32 23L43 14 42 11Q42 5 48 5T54 11L53 14 64 23Q78 37 66 48L61 54 65 62 77 70V74Z"/>
+    <path stroke="#151515" stroke-width="3.75" d="M16 74H80L85 84V86H11V84Z"/>
+    <path fill="#B7B7B7" d="M67 76H79L83 84H71Z"/>
+  </g>
+</svg>

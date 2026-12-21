@@ -1,0 +1,22 @@
+[
+  {"name":"standard opening","fen":null,"moves":["e2e4","c7c5"],"san":["e4","c5"],"end":null},
+  {"name":"castle both sides","fen":"r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1","moves":["e1g1","e8c8"],"san":["O-O","O-O-O"],"pieces":{"g1":"K","f1":"R","d8":"r","c8":"k"},"end":null},
+  {"name":"en passant","fen":null,"moves":["e2e4","a7a6","e4e5","d7d5","e5d6"],"pieces":{"d6":"P","d5":null},"end":null},
+  {"name":"queen promotion","fen":"7k/P7/8/8/8/8/8/7K w - - 0 1","moves":["a7a8q"],"pieces":{"a8":"Q"},"end":null},
+  {"name":"rook promotion","fen":"7k/P7/8/8/8/8/8/7K w - - 0 1","moves":["a7a8r"],"pieces":{"a8":"R"},"end":null},
+  {"name":"bishop promotion","fen":"7k/P7/8/8/8/8/8/7K w - - 0 1","moves":["a7a8b"],"pieces":{"a8":"B"},"end":"insufficient material"},
+  {"name":"knight promotion","fen":"7k/P7/8/8/8/8/8/7K w - - 0 1","moves":["a7a8n"],"pieces":{"a8":"N"},"end":"insufficient material"},
+  {"name":"missing promotion","fen":"7k/P7/8/8/8/8/8/7K w - - 0 1","moves":["a7a8"],"invalid":true},
+  {"name":"uppercase promotion","fen":"7k/P7/8/8/8/8/8/7K w - - 0 1","moves":["a7a8Q"],"invalid":true},
+  {"name":"mate before fifty-move draw","fen":"7k/5Q2/6K1/8/8/8/8/8 w - - 99 1","moves":["f7f8"],"end":"checkmate"},
+  {"name":"stalemate","fen":"7k/5Q2/6K1/8/8/8/8/8 b - - 0 1","moves":[],"end":"stalemate"},
+  {"name":"fifty-move draw","fen":"7k/8/8/8/8/8/R7/K7 w - - 99 1","moves":["a2a3"],"end":"fifty-move draw"},
+  {"name":"potential fifty-move claim","fen":"7k/8/8/8/8/8/R7/K7 w - - 99 1","moves":[],"end":null},
+  {"name":"potential repetition claim","fen":null,"moves":["g1f3","g8f6","f3g1","f6g8","g1f3","g8f6","f3g1"],"end":null},
+  {"name":"current threefold repetition","fen":null,"moves":["g1f3","g8f6","f3g1","f6g8","g1f3","g8f6","f3g1","f6g8"],"end":"threefold repetition"},
+  {"name":"threefold with pinned en passant pawn","fen":null,"moves":["f2f4","e7e6","f4f5","e6f5","e2e4","g8f6","e4e5","f8c5","d2d4","e8g8","b1c3","f8e8","f1c4","d7d5","g1f3","b8c6","f3g1","c6b8","g1f3","b8c6","f3g1","c6b8"],"end":"threefold repetition"},
+  {"name":"after repetition","fen":null,"moves":["g1f3","g8f6","f3g1","f6g8","g1f3","g8f6","f3g1","f6g8","e2e4"],"invalid":true},
+  {"name":"after mate","fen":null,"moves":["f2f3","e7e5","g2g4","d8h4","g1h3"],"invalid":true},
+  {"name":"noncanonical SAN","fen":null,"moves":["e4"],"invalid":true},
+  {"name":"illegal pawn","fen":null,"moves":["e2e5"],"invalid":true}
+]

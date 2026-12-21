@@ -1,0 +1,2 @@
+.puzzles .puzzle-id { text-transform:none }
+.puzzles select.button { color:var(--text); background-color:var(--panel); cursor:pointer }

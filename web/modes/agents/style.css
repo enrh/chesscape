@@ -1,0 +1,10 @@
+.agent-panel .portrait { width:64px }
+.agent-panel .switch { flex:none }
+.agent-panel .row label { display:flex; align-items:center; gap:8px }
+.agent-panel select { background:var(--surface); color:var(--text); padding:8px }
+.agent-panel .quiet { justify-self:start }
+@media(max-width:760px){
+  .agent-roster+.agent-panel .character-preview img { width:96px }
+  .play:has(.agent-roster) .card .portrait,.agent-roster .card .portrait { width:32px }
+}
+.agent-panel [role=status]:empty,.agent-roster [role=status]:empty { display:none }

@@ -1,0 +1,10 @@
+.vision .sides button {
+  text-transform:capitalize;
+  background:transparent;
+  color:inherit;
+  border:0;
+}
+.vision .sides button.active { background:var(--primary-fill); color:var(--primary-text) }
+.vision .sides button:focus-visible { outline-offset:-3px }
+.vision .sides button.active:focus-visible { outline-color:var(--primary-text) }
+.vision .storage-note { font-size:.94rem }

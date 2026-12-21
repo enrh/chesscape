@@ -1,0 +1,59 @@
+/* Chesscape. Enasis Network colors retain their original hex values.
+   https://github.com/enasisnetwork/pixelena/blob/main/palette.html */
+@font-face {
+  font-family: "Red Hat Display";
+  src: url("assets/fonts/RedHatDisplay-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-display:swap;
+}
+
+@font-face {
+  font-family: "Red Hat Text";
+  src: url("assets/fonts/RedHatText-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-display:swap;
+}
+
+@font-face {
+  font-family: "Source Code Pro";
+  src: url("assets/fonts/SourceCodePro-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-display:swap;
+}
+
+:root {
+  color-scheme:  dark;
+  --canvas:  #151515;
+  --panel:  #181818;
+  --surface:  #272727;
+  --border:  #444444;
+  --control-border:  #888888;
+  --text:  #E9E9E9;
+  --text-secondary:  #B7B7B7;
+  --accent:  #66FFCC;
+  --primary-fill:  var(--accent);
+  --primary-text:  var(--panel);
+  --secondary-fill:  var(--surface);
+  --secondary-text:  var(--text);
+  --focus:  var(--accent);
+  --board-light:  #B7B7B7;
+  --board-dark:  #5B5B5B;
+  --selection:  #66FFCC;
+  --last-move:  #E9E9E9;
+  --legal-dot:  #181818;
+  --indicator-keyline:  #181818;
+  --indicator-halo:  #E9E9E9;
+  --book:  #66CCFF;
+  --excellent:  #66FFCC;
+  --good:  #E9E9E9;
+  --inaccuracy:  #FFFF66;
+  --mistake:  #FF9900;
+  --blunder:  #FF6666;
+  --success:  var(--excellent);
+  --warning:  var(--inaccuracy);
+  --error:  var(--blunder);
+  --display:  "Red Hat Display", sans-serif;
+  --body:  "Red Hat Text", sans-serif;
+  --mono:  "Source Code Pro", monospace;
+}
+

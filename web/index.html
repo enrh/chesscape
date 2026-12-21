@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chesscape</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app.css">
+  <script type="importmap">{"imports":{"chess.js":"./vendor/chess.js"}}</script><script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar wrap">
+      <a href="#open"><img src="assets/logo.svg" width="210" height="28" alt="Chesscape"></a>
+      <nav aria-label="Modes">
+        <a href="#open" aria-current="location">Open Board</a>
+        <a href="#vision">Vision</a>
+        <a href="#puzzles">Puzzles</a>
+        <a href="#agents">Agents</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap"><section><h1>Open Board</h1><div id="activity"></div></section></main>
+  <footer class="wrap"><a href="notices.html">Third-party notices</a> <span id="offline-state" role="status"></span></footer>
+</body></html>

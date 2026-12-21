@@ -1,0 +1,290 @@
+[
+  {
+    "id": "pip",
+    "name": "Pip",
+    "elo": 800,
+    "intro": "You set up? I'm ready!",
+    "about": "Attacks quickly and often overlooks threats at home.",
+    "personality": "Enthusiastic and impulsive. Speaks in quick bursts, especially when a move catches them by surprise.",
+    "tactics": "Grabs loose pawns and gives checks as soon as a line opens.",
+    "strategy": "Brings the queen out early to join the attack.",
+    "weakness": "Leaves pieces undefended while watching the other king.",
+    "appearance": "Round brass glasses, unruly copper hair and a field jacket with room to grow.",
+    "commentary": [
+      {
+        "position": "Early queen sortie",
+        "line": "My queen's all the way out here already!"
+      },
+      {
+        "position": "A defender has been exchanged",
+        "line": "Oh! That bishop was holding my knight together."
+      }
+    ],
+    "portrait": "assets/agents/pip-portrait.png",
+    "body": "assets/agents/pip-body.png"
+  },
+  {
+    "id": "patch",
+    "name": "Patch",
+    "elo": 950,
+    "intro": "Let's see what this thing can do.",
+    "about": "Experiments with unconventional moves and sacrifices.",
+    "personality": "Curious and inventive. Thinks aloud in workshop language and enjoys finding out where a strange idea leads.",
+    "tactics": "Trades material for open lines, sometimes on a hunch.",
+    "strategy": "Builds unusual piece arrangements around a local imbalance.",
+    "weakness": "Overestimates the compensation for an improvised sacrifice.",
+    "appearance": "A backwards cap, visible mending and a mechanical arm with a two-prong grip.",
+    "commentary": [
+      {
+        "position": "Pawn sacrifice opens a file",
+        "line": "One pawn lighter. That file finally has some daylight."
+      },
+      {
+        "position": "Minor pieces crowd one wing",
+        "line": "My pieces fit together funny over here."
+      }
+    ],
+    "portrait": "assets/agents/patch-portrait.png",
+    "body": "assets/agents/patch-body.png"
+  },
+  {
+    "id": "kite",
+    "name": "Kite",
+    "elo": 1100,
+    "intro": "I've been waiting for a little room to fly.",
+    "about": "Develops quickly and can push too far ahead.",
+    "personality": "Adventurous and optimistic. Names the space a piece has gained with the excitement of a pilot spotting clear sky.",
+    "tactics": "Uses developing moves with tempo to gain ground.",
+    "strategy": "Gets minor pieces out quickly and claims space with pawns.",
+    "weakness": "Sends the front line beyond the reach of its defenders.",
+    "appearance": "Flight goggles, a lightweight blue jacket and a wind-whipped orange scarf.",
+    "commentary": [
+      {
+        "position": "Both bishops developed",
+        "line": "Both bishops out. What a view from here!"
+      },
+      {
+        "position": "Pawn chain beyond support",
+        "line": "My pawns have flown quite a way from home."
+      }
+    ],
+    "portrait": "assets/agents/kite-portrait.png",
+    "body": "assets/agents/kite-body.png"
+  },
+  {
+    "id": "mica",
+    "name": "Mica",
+    "elo": 1250,
+    "intro": "Give me a moment to get settled.",
+    "about": "Protects the king first and sometimes lets an opportunity slip.",
+    "personality": "Quiet and cautious. Offers small, self-contained observations after inspecting the king's shelter.",
+    "tactics": "Prefers covered retreats and exchanges of attacking pieces.",
+    "strategy": "Castles early and keeps a compact pawn shield.",
+    "weakness": "Spends a tempo on extra protection while a tactical opening closes.",
+    "appearance": "Cropped silver hair and angular glasses above a roomy heather sweater.",
+    "commentary": [
+      {
+        "position": "Castled behind intact pawns",
+        "line": "Three pawns in front of my king. That's comfortable."
+      },
+      {
+        "position": "Queens exchanged",
+        "line": "It's quieter with the queens gone."
+      }
+    ],
+    "portrait": "assets/agents/mica-portrait.png",
+    "body": "assets/agents/mica-body.png"
+  },
+  {
+    "id": "rivet",
+    "name": "Rivet",
+    "elo": 1400,
+    "intro": "Pull up a chair. I've got the board level.",
+    "about": "Trades readily and likes a clear material advantage.",
+    "personality": "Practical and good-humored. Takes stock in plain language and laughs at the price of a trade.",
+    "tactics": "Uses simple forks and exchanges to win material.",
+    "strategy": "Simplifies when ahead and values a sound pawn structure.",
+    "weakness": "Can exchange an active piece for an equal but idle one.",
+    "appearance": "A stocky mechanic with rolled sleeves, bib overalls and strapped utility boots.",
+    "commentary": [
+      {
+        "position": "A pawn ahead",
+        "line": "One pawn to the good. I'll take it."
+      },
+      {
+        "position": "Recapture activates the opposing rook",
+        "line": "Even swap on paper. Your rook sure came out busier."
+      }
+    ],
+    "portrait": "assets/agents/rivet-portrait.png",
+    "body": "assets/agents/rivet-body.png"
+  },
+  {
+    "id": "juno",
+    "name": "Juno",
+    "elo": 1550,
+    "intro": "All pieces accounted for? Good.",
+    "about": "Hunts for forks and pins. A loose piece rarely goes unnoticed.",
+    "personality": "Competitive and confident. Calls out tactical relationships with clipped, pointed remarks.",
+    "tactics": "Combines pins, forks and attacks on undefended pieces.",
+    "strategy": "Maintains tension until a forcing sequence emerges.",
+    "weakness": "Can fixate on a combination and neglect a quieter positional gain.",
+    "appearance": "A swept asymmetrical undercut and a fitted burgundy tactical jacket.",
+    "commentary": [
+      {
+        "position": "Absolute pin",
+        "line": "That knight is pinned to your king. Awkward."
+      },
+      {
+        "position": "Knight fork",
+        "line": "Two targets, one knight. I like those odds."
+      }
+    ],
+    "portrait": "assets/agents/juno-portrait.png",
+    "body": "assets/agents/juno-body.png"
+  },
+  {
+    "id": "flint",
+    "name": "Flint",
+    "elo": 1700,
+    "intro": "I'll take the initiative.",
+    "about": "Gives up material to keep an attack moving.",
+    "personality": "Bold and uncompromising. Uses spare, declarative sentences about time and pressure.",
+    "tactics": "Sacrifices pawns or an exchange for open lines against the king.",
+    "strategy": "Keeps the initiative even at a material cost.",
+    "weakness": "Can press past the point where the attack justifies the investment.",
+    "appearance": "Shaved head, broad shoulders and a charcoal, double-breasted field coat.",
+    "commentary": [
+      {
+        "position": "Pawn sacrifice clears a file",
+        "line": "A pawn for an open file. Fair price."
+      },
+      {
+        "position": "Opposing king delays castling",
+        "line": "Your king is still in the center. Mine is under cover."
+      }
+    ],
+    "portrait": "assets/agents/flint-portrait.png",
+    "body": "assets/agents/flint-body.png"
+  },
+  {
+    "id": "nyx",
+    "name": "Nyx",
+    "elo": 1850,
+    "intro": "Go on. Take the room you need.",
+    "about": "Invites an attack and waits for a chance to strike back.",
+    "personality": "Witty and elusive. Spots the price of an advance and lets a dry aside do the talking.",
+    "tactics": "Counterattacks exposed pieces and works with newly opened diagonals.",
+    "strategy": "Concedes space to draw the opponent away from mutual support.",
+    "weakness": "Can wait so long for overreach that the opposing space advantage holds.",
+    "appearance": "A cutaway hood and high collar frame a single mint visor.",
+    "commentary": [
+      {
+        "position": "Pieces mass on one wing",
+        "line": "Quite a crowd on this wing. The other looks lonely."
+      },
+      {
+        "position": "A pawn loses its defender",
+        "line": "That pawn had excellent cover. Past tense."
+      }
+    ],
+    "portrait": "assets/agents/nyx-portrait.png",
+    "body": "assets/agents/nyx-body.png"
+  },
+  {
+    "id": "sable",
+    "name": "Sable",
+    "elo": 2000,
+    "intro": "Everything in its place.",
+    "about": "Builds pressure on small weaknesses until the position cracks.",
+    "personality": "Reserved and disciplined. Gives measured, concrete assessments with little embellishment.",
+    "tactics": "Creates a second target while the first ties down a defender.",
+    "strategy": "Restrains pawn breaks and accumulates pressure on weak squares.",
+    "weakness": "May maintain a bind when a timely tactical break would achieve more.",
+    "appearance": "Slicked-back hair, a tailored slate suit and brushed metallic gloves.",
+    "commentary": [
+      {
+        "position": "Rook tied to an isolated pawn",
+        "line": "The isolated pawn now occupies a rook as well."
+      },
+      {
+        "position": "Bishop boxed in by pawns",
+        "line": "Your bishop has one diagonal. A modest estate."
+      }
+    ],
+    "portrait": "assets/agents/sable-portrait.png",
+    "body": "assets/agents/sable-body.png"
+  },
+  {
+    "id": "cipher",
+    "name": "Cipher",
+    "elo": 2150,
+    "intro": "Position received. Let's examine it.",
+    "about": "Calculates long sequences and thrives in complex positions.",
+    "personality": "Methodical and analytical. Describes dependencies and counts defenders precisely.",
+    "tactics": "Calculates forcing captures, deflections and overloaded defenders.",
+    "strategy": "Steers play toward concrete positions with interacting tactical threats.",
+    "weakness": "Sometimes commits to a forcing simplification that yields little lasting pressure.",
+    "appearance": "Geometric temple implants and an asymmetric, frost-colored laboratory coat.",
+    "commentary": [
+      {
+        "position": "Overloaded piece",
+        "line": "One defender has two obligations."
+      },
+      {
+        "position": "Sole defender exchanged",
+        "line": "The exchange removed the only defender of that square."
+      }
+    ],
+    "portrait": "assets/agents/cipher-portrait.png",
+    "body": "assets/agents/cipher-body.png"
+  },
+  {
+    "id": "vesper",
+    "name": "Vesper",
+    "elo": 2300,
+    "intro": "There is time. Shall we begin?",
+    "about": "Maneuvers patiently and excels at precise endgames.",
+    "personality": "Refined and patient. Speaks in complete, unhurried phrases about distance, timing and squares.",
+    "tactics": "Uses opposition and reserve tempi in reduced-material positions.",
+    "strategy": "Improves the least active piece before undertaking a pawn break.",
+    "weakness": "Can defer a dynamic opportunity in favor of a smaller enduring edge.",
+    "appearance": "Long white hair falls over a flowing coat with a stepped geometric border.",
+    "commentary": [
+      {
+        "position": "Queenless ending with active kings",
+        "line": "With the queens gone, the center belongs to the kings."
+      },
+      {
+        "position": "Distant passed pawn",
+        "line": "That outside passer asks a great deal of your king."
+      }
+    ],
+    "portrait": "assets/agents/vesper-portrait.png",
+    "body": "assets/agents/vesper-body.png"
+  },
+  {
+    "id": "axiom",
+    "name": "Axiom",
+    "elo": 2400,
+    "intro": "Begin anywhere.",
+    "about": "Adapts to each opponent and prizes accuracy above all.",
+    "personality": "Calm and enigmatic. Reduces an assessment to one exact relationship on the board.",
+    "tactics": "Switches between prophylaxis and forcing tactics as the position demands.",
+    "strategy": "Chooses between tension and simplification according to the resulting position.",
+    "weakness": "A narrow preference for the cleanest continuation can release practical pressure.",
+    "appearance": "A tall android in tailored black with an angular porcelain face and luminous eyes.",
+    "commentary": [
+      {
+        "position": "Equal material, unequal activity",
+        "line": "The material is level. The activity is not."
+      },
+      {
+        "position": "Separated pawn majorities",
+        "line": "Two wings. One king to defend them."
+      }
+    ],
+    "portrait": "assets/agents/axiom-portrait.png",
+    "body": "assets/agents/axiom-body.png"
+  }
+]

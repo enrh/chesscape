@@ -1,0 +1,4 @@
+services:
+  api:
+    environment:
+      - OPENAI_API_KEY

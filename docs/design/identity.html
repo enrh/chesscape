@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual identity · Chesscape</title>
+<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="identity.css">
+</head>
+<body>
+<header><div class="wrap mast"><a href="#identity" aria-label="Chesscape identity"><img src="assets/logo.svg" width="178" height="25" alt="Chesscape"></a><nav aria-label="Reference sections"><a href="#marks">Marks</a><a href="#palette">Palette</a><a href="#type">Type</a><a href="#board">Board</a></nav></div></header>
+<main id="identity" class="wrap">
+<section class="hero" aria-labelledby="title"><div class="intro"><p class="tag"><i></i> Design reference</p><h1 id="title">Visual <br>identity<span>.</span></h1><p class="lead">A graphite playing field, a mint signal, and a knight cut from a single silhouette.</p></div>
+<figure class="study"><div class="cross tl"></div><div class="cross tr"></div><img src="assets/mark-study.svg" alt="A silver knight in profile with a stepped mane and layered mint edge"><figcaption>KNIGHT <span>/</span> PROFILE STUDY</figcaption></figure></section>
+
+<section id="marks"><div class="section-head"><h2>Marks</h2><p>Use the full signature in navigation. The knight stands alone on app tiles and browser tabs.</p></div>
+<div class="marks"><figure class="signature"><img src="assets/logo.svg" alt="Chesscape primary signature"><figcaption>Primary signature <a href="assets/logo.svg">SVG ↗</a></figcaption></figure><figure class="tile"><div class="icons"><img src="assets/icon.svg" width="74" height="74" alt="Application icon"><img src="assets/icon.svg" width="32" height="32" alt="32 pixel icon"><img src="assets/favicon.svg" width="16" height="16" alt="16 pixel favicon"></div><figcaption><a href="assets/icon.svg">App icon ↗</a><a href="assets/favicon.svg">Favicon ↗</a></figcaption></figure></div>
+<p class="note">Allow one knight-eye width around the signature. Use the simplified favicon at 16 px. <a href="assets/mark.svg">Standalone mark ↗</a></p></section>
+
+<section id="palette"><div class="section-head"><h2>Palette</h2><p>Grayscale sets the depth. Mint identifies the primary action, active selection and keyboard focus.</p></div>
+<div class="swatches">
+<figure style="--swatch:var(--canvas)"><i></i><figcaption>Canvas<code>#151515</code></figcaption></figure>
+<figure style="--swatch:var(--panel)"><i></i><figcaption>Panel<code>#181818</code></figcaption></figure>
+<figure style="--swatch:var(--surface)"><i></i><figcaption>Raised<code>#272727</code></figcaption></figure>
+<figure style="--swatch:var(--border)"><i></i><figcaption>Rule<code>#444444</code></figcaption></figure>
+<figure style="--swatch:var(--text-secondary)"><i></i><figcaption>Secondary<code>#B7B7B7</code></figcaption></figure>
+<figure style="--swatch:var(--text)"><i></i><figcaption>Text<code>#E9E9E9</code></figcaption></figure>
+<figure style="--swatch:var(--accent)"><i></i><figcaption>Mint<code>#66FFCC</code></figcaption></figure>
+</div>
+<div class="controls"><span class="primary">Start practice</span><span class="secondary">Flip board</span><span class="focused">Keyboard focus</span></div>
+<p class="note">Control specimens use solid fill, an outlined edge and a separate focus ring. <a href="https://github.com/enasisnetwork/pixelena/blob/main/palette.html">Enasis Network palette ↗</a> · <a href="tokens.css">Design tokens ↗</a></p></section>
+
+<section id="type"><div class="section-head"><h2>Typography</h2><p>Round counters soften the angular mark. Fixed-width coordinates keep files, ranks and move history aligned.</p></div>
+<div class="type-grid"><figure><figcaption>Display / Red Hat Display Bold</figcaption><p class="display-demo">Open Board</p></figure><figure><figcaption>Body / Red Hat Text Regular</figcaption><p class="body-demo">Find the square. Read the position.</p></figure><figure><figcaption>Notation / Source Code Pro Medium</figcaption><p class="mono-demo">Nf3 d5<br>c4 e6</p></figure></div></section>
+
+<section id="board"><div class="section-head"><h2>Board language</h2><p>Keep the square value visible. Each move state has a distinct shape that survives grayscale.</p></div>
+<div class="board-samples"><figure><div class="square light"></div><figcaption>Light square<code>#B7B7B7</code></figcaption></figure><figure><div class="square dark"></div><figcaption>Dark square<code>#5B5B5B</code></figcaption></figure><figure><div class="square light selected"></div><figcaption>Selected<code>Inset frame</code></figcaption></figure><figure><div class="square dark origin"></div><figcaption>Last origin<code>Open corners</code></figcaption></figure><figure><div class="square light destination"></div><figcaption>Last arrival<code>Solid corners</code></figcaption></figure><figure><div class="square dark legal"></div><figcaption>Legal move<code>Center dot</code></figcaption></figure><figure><div class="square light capture"></div><figcaption>Legal capture<code>Open ring</code></figcaption></figure></div>
+<h3>Move quality</h3><p class="description">Place the symbol at the upper-right of the piece with a dark keyline. Pair it with its name in the panel. A recognized book move takes precedence.</p>
+<div class="quality"><span><b style="--signal:var(--book)">B</b>Book</span><span><b style="--signal:var(--excellent)">!</b>Excellent</span><span><b style="--signal:var(--good)">✓</b>Good</span><span><b style="--signal:var(--inaccuracy)">?!</b>Inaccuracy</span><span><b style="--signal:var(--mistake)">?</b>Mistake</span><span><b style="--signal:var(--blunder)">??</b>Blunder</span></div>
+<h3>Contextual feedback</h3><div class="feedback"><span><b>✓</b> Correct square</span><span><b>△</b> Retry available</span><span><b>×</b> Invalid move</span></div></section>
+</main><footer class="wrap"><img src="assets/mark.svg" width="21" height="21" alt=""><span>Chesscape visual identity</span><a href="#identity">Back to top ↑</a></footer>
+</body></html>

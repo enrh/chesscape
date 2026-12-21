@@ -1,0 +1,17 @@
+name: ${COMPOSE_PROJECT_NAME:?Set a unique Compose project}
+services:
+  web:
+    build:
+      context: .
+      dockerfile: deploy/web.Dockerfile
+    ports:
+      - "127.0.0.1:${WEB_PORT:?Set WEB_PORT}:80"
+  api:
+    build:
+      context: .
+      dockerfile: deploy/api.Dockerfile
+    environment:
+      - CHESSCAPE_MODEL
+      - CHESSCAPE_EFFORT
+    ports:
+      - "127.0.0.1:${API_PORT:?Set API_PORT}:8000"

@@ -1,0 +1,3 @@
+# Static build inputs
+
+Run `sh scripts/fetch-engine.sh` before the first static build, then `npm run build` with dependencies installed. The fetch script caches four pinned Stockfish inputs in `.scratch/engine-cache`. Set `CHESSCAPE_ENGINE_CACHE` for both commands to use a different directory. Every build independently checks the staged bytes against `scripts/engine.sha256`. Preserve the generated `notices.html` and `engine/` downloads with the site. Offline installations need the adjacent `engine/stockfish-19-lite-single.js` and `.wasm` files. The matching archive and standalone network can be served as separate downloads.

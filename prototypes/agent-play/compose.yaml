@@ -1,0 +1,14 @@
+name: ${COMPOSE_PROJECT_NAME:?Set chesscape-agent-play-RUN_ID}
+services:
+  api:
+    build: &build
+      context: ../..
+      dockerfile: prototypes/agent-play/Dockerfile
+    environment:
+      - CHESSCAPE_MODEL
+      - CHESSCAPE_EFFORT
+      - OPENAI_API_KEY
+      - ANTHROPIC_API_KEY
+  smoke:
+    build: *build
+    command: ["python", "smoke.py"]

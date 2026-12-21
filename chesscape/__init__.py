@@ -1,0 +1,1 @@
+"""Chesscape Agent play."""
